@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excursions & Activités touristiques | Parfait Wags</title>
+    <link rel="stylesheet" href="excursion.css">
+    <!-- Même CSS que pour logement.html -->
+</head>
+<body>
+    <!-- Header identique à logement.html -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">Dalal.sn</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="logement.html">Logements</a></li>
+                    <li><a href="excursions.html" class="active">Excursions</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Section Hero -->
+            <section class="hero-section">
+                <h1>Excursions & Activités touristiques</h1>
+                <p>Découvrez nos meilleures expériences et aventures</p>
+            </section>
+
+            <!-- Section Filtres -->
+            <section class="filters-section">
+                <div class="filters-grid">
+                    <!-- Filtre Type d'excursion -->
+                    <div class="filter-group">
+                        <label for="typeExcursion">Type d'activité</label>
+                        <select id="typeExcursion" class="filter-select">
+                            <option value="">Tous les types</option>
+                            <option value="île">Île & Plage</option>
+                            <option value="safari">Safari & Nature</option>
+                            <option value="musée">Musée & Culture</option>
+                            <option value="visite guidée">Visite guidée</option>
+                            <option value="bateau">Bateau & Croisière</option>
+                            <option value="quad">Quad & Aventure</option>
+                            <option value="randonnée">Randonnée</option>
+                            <option value="gastronomie">Gastronomie</option>
+                            <option value="shopping">Shopping</option>
+                        </select>
+                    </div>
+
+                    <!-- Filtre Région -->
+                    <div class="filter-group">
+                        <label for="region">Région</label>
+                        <select id="region" class="filter-select">
+                            <option value="">Toutes les régions</option>
+                            <option value="Nord">Nord</option>
+                            <option value="Sud">Sud</option>
+                            <option value="Est">Est</option>
+                            <option value="Ouest">Ouest</option>
+                            <option value="Centre">Centre</option>
+                            <option value="Côte">Zone côtière</option>
+                        </select>
+                    </div>
+
+                    <!-- Filtre Durée -->
+                    <div class="filter-group">
+                        <label for="duree">Durée</label>
+                        <select id="duree" class="filter-select">
+                            <option value="">Toutes les durées</option>
+                            <option value="1-2h">1-2 heures</option>
+                            <option value="3-4h">3-4 heures</option>
+                            <option value="demi-journée">Demi-journée</option>
+                            <option value="journée">Journée complète</option>
+                            <option value="plusieurs">Plusieurs jours</option>
+                        </select>
+                    </div>
+
+                    <!-- Filtre Prix -->
+                    <div class="filter-group">
+                        <label for="prixMax">Prix maximum</label>
+                        <select id="prixMax" class="filter-select">
+                            <option value="">Tous les prix</option>
+                            <option value="50">Moins de 50€</option>
+                            <option value="100">Moins de 100€</option>
+                            <option value="200">Moins de 200€</option>
+                            <option value="500">Moins de 500€</option>
+                        </select>
+                    </div>
+
+                    <!-- Bouton Réinitialiser -->
+                    <div class="filter-group">
+                        <button id="resetFilters" class="btn-secondary">Réinitialiser</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Résultats -->
+            <section class="results-section">
+                <div class="results-header">
+                    <h2 id="resultsCount">Chargement des excursions...</h2>
+                </div>
+
+                <!-- Loader -->
+                <div id="loader" class="loader">
+                    <div class="spinner"></div>
+                    <p>Chargement des excursions...</p>
+                </div>
+
+                <!-- Message d'erreur -->
+                <div id="errorMessage" class="error-message" style="display: none;">
+                    <p>Une erreur est survenue lors du chargement des excursions. Veuillez réessayer.</p>
+                    <button id="retryBtn" class="btn-primary">Réessayer</button>
+                </div>
+
+                <!-- Aucun résultat -->
+                <div id="noResults" class="no-results" style="display: none;">
+                    <p>Aucune excursion ne correspond à vos critères.</p>
+                </div>
+
+                <!-- Grille des excursions -->
+                <div id="excursionsGrid" class="cards-grid">
+                    <!-- Les cartes d'excursions seront injectées ici par JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer identique à logement.html -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dalal senegal</h3>
+                    <p>Votre guide touristique de confiance</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>contact@parfaitwags.com</p>
+                    <p>+33 1 23 45 67 89</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Parfait Wags. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+<script type="module" src="/principal2.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialisation de la page excursions
+            if (typeof initExcursionsPage === 'function') {
+                initExcursionsPage();
+            }
+            
+            // Gestion du menu mobile
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

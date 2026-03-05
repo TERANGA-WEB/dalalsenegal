@@ -1,0 +1,630 @@
+{
+  "common": {
+    "backButton": "رجوع",
+    "welcome": "مرحبًا بك في دلال السنغال",
+    "testTitle": "اختبار الترجمة الدولية",
+    "testDescription": "نجح الاختبار! نظام الترجمة الدولية يعمل بشكل صحيح.",
+    "namePlaceholder": "اسمك الكامل",
+    "logoAlt": "شعار دلال السنغال",
+    "clickHere": "انقر للمتابعة",
+    "selectOption": "اختر خيارًا",
+    "option1": "الخيار الأول"
+  },
+  
+  "header": {
+    "logoAlt": "شعار دلال برو",
+    "companyName": "دلال السنغال",
+    "nav": {
+      "logement": "السكن",
+      "transport": "المواصلات",
+      "decouverte": "اكتشاف",
+      "plus": "المزيد"
+    },
+    "auth": {
+      "login": "تسجيل الدخول",
+      "signup": "إنشاء حساب"
+    }
+  },
+  
+  "transport": {
+    "pageTitle": "وسائل النقل المتاحة - دلال برو",
+    "mainTitle": "مركباتنا المتاحة",
+    "subtitle": "اختر المركبة التي تناسب احتياجات سفرك في السنغال",
+    "loading": "جاري تحميل المركبات...",
+    "noResultsTitle": "لا توجد مركبات متاحة",
+    "noResultsText": "ليس لدينا مركبات تطابق معاييرك في الوقت الحالي.",
+    "backToHome": "العودة إلى الصفحة الرئيسية"
+  },
+  
+  "filters": {
+    "all": "الكل",
+    "cars": "سيارات",
+    "suv": "دفع رباعي",
+    "minibus": "حافلة صغيرة",
+    "motorbikes": "دراجات نارية"
+  },
+  
+  "restaurants": {
+    "pageTitle": "مطاعم السنغال | دلال السنغال",
+    "heroTitle": "اكتشف المطبخ السنغالي",
+    "heroSubtitle": "نكهات أصيلة وتجارب طهية لا تُنسى",
+    "searchPlaceholder": "ابحث عن مطعم، تخصص...",
+    "recommendedTitle": "مطاعمنا الموصى بها",
+    "availableCount": "12 مطعمًا متاحًا",
+    "loadMoreButton": "تحميل المزيد من المطاعم",
+    "viewDetailsButton": "عرض",
+    "viewButton": "عرض"
+  },
+  
+  "reservationTransport": {
+    "pageTitle": "حجز النقل - دلال برو",
+    "mainTitle": "احجز",
+    "introText": "أكمل معلوماتك لإنهاء حجزك",
+    "formTitle": "التأكيد",
+    "labels": {
+      "rentalDates": "تواريخ الإيجار",
+      "returnLocation": "مكان الإعادة",
+      "fullName": "الاسم الكامل",
+      "phone": "الهاتف"
+    },
+    "placeholders": {
+      "returnLocation": "أين تريد إعادة المركبة؟",
+      "fullName": "اسمك الأول والأخير",
+      "phone": "77 000 00 00"
+    },
+    "priceLabel": "المجموع المطلوب دفعه",
+    "submitButton": "إنهاء الحجز"
+  },
+  
+  "reservationHousing": {
+    "pageTitle": "احجز - دلال برو",
+    "mainTitle": "احجز هذا السكن",
+    "subtitle": "أكمل النموذج لإجراء حجزك",
+    "loadingText": "جاري تحميل تفاصيل السكن...",
+    "formTitle": "معلومات الحجز",
+    "labels": {
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "arrivalDate": "تاريخ الوصول",
+      "departureDate": "تاريخ المغادرة",
+      "message": "رسالة (اختياري)"
+    },
+    "submitButton": "تأكيد الحجز"
+  },
+  
+  "profile": {
+    "pageTitle": "أكمل ملفك الشخصي - دلال السنغال",
+    "formTitle": "أكمل ملفك الشخصي",
+    "labels": {
+      "lastName": "الاسم الأخير",
+      "firstName": "الاسم الأول",
+      "phone": "الهاتف",
+      "country": "الدولة"
+    },
+    "placeholders": {
+      "lastName": "اسمك الأخير",
+      "firstName": "اسمك الأول",
+      "phone": "+221 77 000 00 00"
+    },
+    "options": {
+      "selectCountry": "اختر دولتك",
+      "france": "فرنسا",
+      "belgium": "بلجيكا",
+      "senegal": "السنغال",
+      "mali": "مالي",
+      "ivoryCoast": "ساحل العاج",
+      "guinea": "غينيا",
+      "burkinaFaso": "بوركينا فاسو"
+    },
+    "saveButton": "حفظ"
+  },
+  
+  "information": {
+    "pageTitle": "المعلومات - دلال السنغال",
+    "logoAlt": "شعار دلال السنغال",
+    "logoText": "دلال",
+    "backButton": "العودة إلى الصفحة الرئيسية",
+    "mainTitle": "المعلومات",
+    "subtitle": "اكتشف جميع خدماتنا الإضافية والموارد لتحسين تجربتك مع دلال السنغال",
+    "cards": {
+      "dalalPro": {
+        "title": "دلال برو",
+        "description": "حلول متميزة لمحترفي السياحة مع خدمات حصرية وأسعار مفيدة.",
+        "button": "اكتشف برو"
+      },
+      "about": {
+        "title": "من نحن",
+        "description": "قصتنا، مهمتنا، والقيم التي تحركنا منذ بداية هذه المغامرة.",
+        "button": "قصتنا"
+      },
+      "contact": {
+        "title": "اتصل بنا",
+        "description": "هل لديك سؤال محدد؟ فريقنا المخصص سيرد في أسرع وقت ممكن.",
+        "button": "اكتب لنا"
+      },
+      "settings": {
+        "title": "الإعدادات",
+        "description": "خصص تجربة المستخدم الخاصة بك وفقًا لتفضيلاتك واحتياجاتك المحددة.",
+        "button": "تهيئة"
+      },
+      "help": {
+        "title": "مركز المساعدة",
+        "description": "ابحث عن جميع الإجابات لأسئلتك في قاعدة معرفتنا الشاملة.",
+        "button": "عرض المساعدة"
+      },
+      "blog": {
+        "title": "المدونة والأخبار",
+        "description": "أخبار، نصائح السفر، ومقالات حصرية عن اكتشاف السنغال الأصيلة.",
+        "button": "اقرأ المدونة"
+      },
+      "partners": {
+        "title": "الشركاء",
+        "description": "اكتشف شبكة شركائنا الموثوقين في جميع أنحاء السنغال.",
+        "button": "عرض الشركاء"
+      },
+      "careers": {
+        "title": "الوظائف",
+        "description": "انضم إلى فريق شغوف وشارك في مهمتنا لتعزيز السياحة السنغالية.",
+        "button": "عرض فرص العمل"
+      }
+    }
+  },
+  
+  "payment": {
+    "pageTitle": "طريقة الدفع - دلال برو",
+    "backButton": "رجوع",
+    "mainTitle": "طريقة الدفع",
+    "mobileMoneySection": "المال المحمول",
+    "bankCardSection": "بطاقة بنكية",
+    "methods": {
+      "wave": "ويف",
+      "waveAlt": "ويف",
+      "orangeMoney": "أورانج ماني",
+      "orangeMoneyAlt": "أورانج ماني",
+      "mtn": "إم تي إن",
+      "mtnAlt": "إم تي إن",
+      "mastercard": "ماستركارد",
+      "paypal": "باي بال",
+      "visa": "فيزا"
+    },
+    "bookNowButton": "احجز الآن"
+  },
+  
+  "housing": {
+    "pageTitle": "السكن المتاح - دلال برو",
+    "mainTitle": "سكننا المتاح",
+    "subtitle": "اكتشف اختيارنا للسكن في السنغال",
+    "filters": {
+      "all": "الكل",
+      "apartments": "شقق",
+      "villas": "فيلات",
+      "studios": "استوديوهات",
+      "houses": "منازل"
+    },
+    "loading": "جاري تحميل السكن...",
+    "noResultsTitle": "لا يوجد سكن متاح",
+    "noResultsText": "ليس لدينا سكن يطابق معاييرك في الوقت الحالي.",
+    "backToHome": "العودة إلى الصفحة الرئيسية"
+  },
+  
+  "places": {
+    "pageTitle": "أماكن للزيارة | دلال السنغال",
+    "heroTitle": "استكشف أماكن السنغال",
+    "heroSubtitle": "اكتشف مواقع سياحية وترفيهية فريدة",
+    "searchPlaceholder": "ابحث عن مكان...",
+    "recommendedTitle": "أماكننا الموصى بها",
+    "availableCount": "12 مكانًا متاحًا",
+    "loadMoreButton": "تحميل المزيد من الأماكن",
+    "viewButton": "عرض"
+  },
+  
+  "home": {
+    "pageTitle": "دلال برو - اكتشف السنغال",
+    "hero": {
+      "title": "مرحبًا بك في السنغال",
+      "subtitle": "اكتشف خدماتنا الكاملة لإقامة لا تُنسى",
+      "badges": {
+        "accommodation": "السكن",
+        "transport": "المواصلات",
+        "excursion": "الرحلات"
+      }
+    },
+    "welcome": {
+      "title": "مرحبًا 👋",
+      "text": "مرحبًا بك في عائلة دلال",
+      "goHomeButton": "اذهب إلى الصفحة الرئيسية",
+      "closeButton": "إغلاق"
+    },
+    "accommodation": {
+      "title": "خدمات السكن لدينا",
+      "subtitle": "نقدم لك مجموعة كاملة من السكن لجعل إقامتك في السنغال لا تُنسى",
+      "hotels": {
+        "alt": "فنادق ساحرة في السنغال مع مسبح وخدمات متميزة",
+        "title": "فنادق ساحرة",
+        "description": "اكتشف اختيارنا من الفنادق من 3 إلى 5 نجوم التي تقدم كل وسائل الراحة الحديثة في إطار أصيل.",
+        "features": {
+          "airConditioned": "غرف مكيفة",
+          "pool": "مسبح وسبا",
+          "restaurant": "مطاعم فاخرة",
+          "service": "خدمة على مدار الساعة"
+        },
+        "button": "عرض فنادقنا"
+      },
+      "guestHouses": {
+        "alt": "بيت ضيافة سنغالي تقليدي مع فناء داخلي",
+        "title": "بيوت الضيافة",
+        "description": "جرب إقامات أصيلة في بيوت الضيافة التقليدية في قلب المجتمعات المحلية.",
+        "features": {
+          "family": "جو عائلي",
+          "localCuisine": "مطبخ محلي",
+          "cultural": "لقاءات ثقافية",
+          "picturesque": "إطار خلاب"
+        },
+        "button": "اكتشف بيوتنا"
+      },
+      "studios": {
+        "alt": "استوديو حديث وفاخر مع تجهيزات عالية الجودة",
+        "title": "استوديو فاخر",
+        "description": "استمتع باستوديو حديث وأنيق ومجهز تمامًا لراحة عالية الجودة.",
+        "features": {
+          "design": "تصميم حديث ومتطور",
+          "equipment": "تجهيزات متميزة",
+          "comfort": "راحة مثالية",
+          "location": "موقع مميز"
+        },
+        "button": "استكشف استوديوهاتنا"
+      }
+    },
+    "transport": {
+      "title": "خدمات النقل لدينا",
+      "subtitle": "نوفر لك وسائل نقل مختلفة تناسب احتياجاتك وميزانيتك",
+      "chauffeur": {
+        "alt": "سيارة مع سائق محترف",
+        "title": "سيارة مع سائق",
+        "description": "استمتع بنقل مريح وآمن مع سائقينا ذوي الخبرة الذين يعرفون المنطقة جيدًا.",
+        "features": {
+          "airConditioned": "مركبات مكيفة",
+          "drivers": "سائقون ناطقون بالفرنسية",
+          "flexibility": "ساعات مرنة",
+          "doorToDoor": "خدمة من الباب إلى الباب"
+        },
+        "button": "احجز سائقًا"
+      },
+      "rental": {
+        "alt": "تأجير مركبة دفع رباعي للاستكشاف",
+        "title": "تأجير المركبات",
+        "description": "استأجر المركبة التي تناسب احتياجاتك، من السيارات الصغيرة في المدينة إلى سيارات الدفع الرباعي للمغامرة.",
+        "features": {
+          "choice": "اختيار واسع من المركبات",
+          "insurance": "تأمين كامل مشمول",
+          "delivery": "توصيل ممكن",
+          "assistance": "مساعدة على مدار الساعة"
+        },
+        "button": "استأجر مركبة"
+      },
+      "transfers": {
+        "alt": "نقل من المطار بحافلة صغيرة مريحة",
+        "title": "نقل المطار",
+        "description": "ابدأ إقامتك براحة بال مع خدمة نقل المطار لدينا.",
+        "features": {
+          "welcome": "ترحيب بلافتة",
+          "noWait": "لا انتظار",
+          "luggage": "مساعدة في الأمتعة",
+          "service": "خدمة على مدار الساعة"
+        },
+        "button": "احجز نقلًا"
+      }
+    },
+    "discovery": {
+      "title": "خدمات الاستكشاف لدينا",
+      "subtitle": "اكتشف عجائب السنغال مع رحلاتنا الاستكشافية المصحوبة بمرشدين والقابلة للتخصيص",
+      "cultural": {
+        "alt": "نصب النهضة الأفريقية في داكار",
+        "title": "زيارات ثقافية",
+        "description": "اغمر نفسك في الثقافة السنغالية مع زياراتنا للمواقع التاريخية واللقاءات الأصيلة.",
+        "features": {
+          "unesco": "مواقع التراث العالمي لليونسكو",
+          "museums": "متاحف ونصب تذكارية",
+          "meetings": "لقاءات محلية",
+          "guides": "مرشدون متخصصون"
+        },
+        "button": "اكتشف الثقافة"
+      },
+      "nature": {
+        "alt": "شاطئ سالي في السنغال",
+        "title": "رحلات الطبيعة",
+        "description": "استكشف المتنزهات الوطنية والمحميات والمناظر الطبيعية الاستثنائية في السنغال.",
+        "features": {
+          "parks": "متنزهات وطنية",
+          "wildlife": "مراقبة الحياة البرية",
+          "hiking": "رحلات مشي مصحوبة بمرشدين",
+          "ecotourism": "سياحة بيئية"
+        },
+        "button": "استكشف الطبيعة"
+      },
+      "custom": {
+        "alt": "بحيرة روز (البحيرة الوردية) في السنغال",
+        "title": "جولات مخصصة",
+        "description": "أنشئ المسار المثالي وفقًا لرغباتك بمساعدة خبرائنا المحليين.",
+        "features": {
+          "customization": "تخصيص كامل",
+          "experts": "خبراء محليون",
+          "budget": "ميزانية مناسبة",
+          "logistics": "لوجستيات كاملة"
+        },
+        "button": "أنشئ جولتي"
+      }
+    }
+  },
+  
+  "auth": {
+    "pageTitle": "المصادقة - دلال السنغال",
+    "brandName": "دلال السنغال",
+    "loginTab": "تسجيل الدخول",
+    "signupTab": "إنشاء حساب",
+    "separator": "أو",
+    "login": {
+      "title": "تسجيل الدخول إلى حسابك",
+      "emailPlaceholder": "عنوان البريد الإلكتروني",
+      "passwordPlaceholder": "كلمة المرور",
+      "submitButton": "تسجيل الدخول",
+      "googleButton": "تسجيل الدخول باستخدام جوجل",
+      "createAccountButton": "إنشاء حساب",
+      "forgotPasswordButton": "نسيت كلمة المرور؟"
+    },
+    "signup": {
+      "title": "أنشئ حسابك",
+      "namePlaceholder": "الاسم الأول والأخير",
+      "emailPlaceholder": "عنوان البريد الإلكتروني",
+      "passwordPlaceholder": "كلمة المرور",
+      "submitButton": "إنشاء حساب",
+      "googleButton": "إنشاء حساب باستخدام جوجل",
+      "alreadyAccountButton": "هل لديك حساب بالفعل؟ سجل الدخول"
+    },
+    "forgotPassword": {
+      "title": "إعادة تعيين كلمة المرور",
+      "instructions": "أدخل عنوان بريدك الإلكتروني لتلقي رابط إعادة التعيين",
+      "emailPlaceholder": "عنوان البريد الإلكتروني",
+      "submitButton": "إرسال الرابط",
+      "backButton": "العودة إلى تسجيل الدخول",
+      "successTitle": "تم إرسال البريد الإلكتروني!",
+      "successMessage1": "تم إرسال رابط إعادة التعيين إلى عنوان بريدك الإلكتروني.",
+      "successMessage2": "يرجى التحقق من صندوق الوارد الخاص بك."
+    }
+  },
+  
+  "festivals": {
+    "pageTitle": "المهرجانات للزيارة | دلال السنغال",
+    "heroTitle": "استكشف مهرجانات السنغال",
+    "heroSubtitle": "لا تفوت أي أحداث ثقافية أو موسيقية أو طهية",
+    "searchPlaceholder": "ابحث عن مهرجان...",
+    "sectionTitle": "مهرجاناتنا وأحداثنا",
+    "availableCount": "0 مهرجان متاح",
+    "viewButton": "عرض"
+  },
+  
+  "favorites": {
+    "pageTitle": "المفضلة لدي - دلال السنغال",
+    "mainTitle": "المفضلة لدي",
+    "emptyTitle": "لا توجد مفضلات بعد",
+    "emptyDescription": "لم تقم بإضافة أي مطاعم أو أماكن أو سكن أو سيارات إلى مفضلاتك بعد. استكشف منصتنا لاكتشاف خدمات مثيرة للاهتمام.",
+    "exploreButton": "استكشف"
+  },
+  
+  "description": {
+    "pageTitle": "الوصف - دلال السنغال",
+    "backButton": "العودة إلى القائمة",
+    "reserveButton": "احجز الآن",
+    "shareButton": "شارك",
+    "addToFavoritesButton": "أضف إلى المفضلة",
+    "galleryTitle": "معرض الصور",
+    "descriptionTitle": "الوصف",
+    "detailsTitle": "معلومات مفصلة",
+    "locationTitle": "الموقع",
+    "reviewsTitle": "تقييمات العملاء"
+  },
+  
+  "discovery": {
+    "pageTitle": "دلال السنغال - اكتشف السنغال",
+    "hero": {
+      "title": "اكتشف السنغال",
+      "subtitle": "استكشف الكنوز الثقافية والطهية والطبيعية لهذه الأرض الترحيبية",
+      "badges": {
+        "gastronomy": "الطهي",
+        "heritage": "التراث",
+        "culture": "الثقافة",
+        "nature": "الطبيعة"
+      }
+    },
+    "restaurants": {
+      "title": "مطاعم السنغال",
+      "subtitle": "اكتشف المطبخ السنغالي من خلال أفضل عناويننا",
+      "viewAllButton": "جميع المطاعم"
+    },
+    "places": {
+      "title": "أماكن يجب زيارتها",
+      "subtitle": "زر المواقع الشهيرة التي جعلت السنغال مشهورة",
+      "viewAllButton": "أماكن يجب زيارتها"
+    },
+    "festivals": {
+      "title": "المهرجانات والأحداث",
+      "subtitle": "عِش حماس المهرجانات والأحداث الثقافية السنغالية",
+      "viewAllButton": "المهرجانات والأحداث"
+    },
+    "newsletter": {
+      "title": "ابق على اطلاع",
+      "subtitle": "تلقى أحدث الأخبار حول الأحداث والأماكن لاكتشافها في السنغال",
+      "placeholder": "عنوان بريدك الإلكتروني",
+      "button": "اشترك"
+    },
+    "footer": {
+      "aboutDescription": "شريكك الموثوق لاكتشاف ثروات السنغال.",
+      "discoveryTitle": "اكتشاف",
+      "restaurants": "مطاعم",
+      "touristPlaces": "أماكن سياحية",
+      "events": "أحداث",
+      "localGuides": "مرشدون محليون"
+    }
+  },
+  
+  "dalalproForm": {
+    "pageTitle": "دلال برو - نموذج العقارات والمركبات",
+    "logo": "دلال<span>برو</span>",
+    "mainTitle": "نموذج النشر",
+    "subtitle": "انشر قوائم عقاراتك ومركباتك",
+    "tabs": {
+      "realEstate": "العقارات",
+      "vehicle": "المركبات"
+    },
+    "realEstate": {
+      "title": "نموذج العقارات",
+      "labels": {
+        "title": "عنوان القائمة",
+        "propertyType": "نوع العقار",
+        "location": "الموقع",
+        "price": "السعر (فرنك أفريقي)",
+        "period": "الفترة",
+        "bedrooms": "غرف النوم",
+        "bathrooms": "الحمامات",
+        "area": "المساحة (م²)",
+        "floor": "الطابق",
+        "equipment": "التجهيزات",
+        "description": "الوصف",
+        "phone": "الهاتف",
+        "email": "البريد الإلكتروني",
+        "photos": "صور العقار"
+      },
+      "placeholders": {
+        "title": "مثال: شقة حديثة في داكار",
+        "location": "مثال: داكار، بلاتو",
+        "price": "مثال: 150000",
+        "area": "مثال: 120",
+        "floor": "مثال: 3",
+        "description": "صف عقارك العقاري...",
+        "phone": "مثال: +221 77 123 45 67",
+        "email": "مثال: contact@example.com"
+      },
+      "options": {
+        "selectType": "اختر نوعًا",
+        "apartment": "شقة",
+        "villa": "فيلا",
+        "house": "منزل",
+        "studio": "استوديو",
+        "duplex": "دوبلكس",
+        "office": "مكتب",
+        "land": "أرض",
+        "perDay": "يوميًا",
+        "perWeek": "أسبوعيًا",
+        "perMonth": "شهريًا",
+        "perYear": "سنويًا"
+      },
+      "equipment": {
+        "airConditioning": "تكييف الهواء",
+        "parking": "موقف سيارات",
+        "balcony": "شرفة",
+        "garden": "حديقة",
+        "furnished": "مفروش",
+        "elevator": "مصعد"
+      },
+      "submitButton": "انشر القائمة"
+    },
+    "vehicle": {
+      "title": "نموذج المركبات",
+      "labels": {
+        "title": "عنوان القائمة",
+        "category": "الفئة",
+        "location": "الموقع",
+        "price": "السعر يوميًا (فرنك أفريقي)",
+        "brand": "العلامة التجارية",
+        "model": "الموديل",
+        "year": "السنة",
+        "fuel": "الوقود",
+        "transmission": "ناقل الحركة",
+        "seats": "المقاعد",
+        "mileage": "المسافة المقطوعة",
+        "equipment": "التجهيزات",
+        "description": "الوصف",
+        "phone": "الهاتف",
+        "email": "البريد الإلكتروني",
+        "photos": "صور المركبة"
+      },
+      "placeholders": {
+        "title": "مثال: تويوتا RAV4 2023",
+        "location": "مثال: داكار، ألمادي",
+        "price": "مثال: 25000",
+        "brand": "مثال: تويوتا",
+        "model": "مثال: RAV4",
+        "year": "مثال: 2023",
+        "mileage": "مثال: 50000",
+        "description": "صف مركبتك...",
+        "phone": "مثال: +221 77 123 45 67",
+        "email": "مثال: contact@example.com"
+      },
+      "options": {
+        "selectCategory": "اختر فئة",
+        "car": "سيارة",
+        "motorcycle": "دراجة نارية",
+        "truck": "شاحنة",
+        "bus": "حافلة",
+        "utility": "مركبة تجارية",
+        "suv": "دفع رباعي",
+        "luxury": "سيارة فاخرة",
+        "petrol": "بنزين",
+        "diesel": "ديزل",
+        "electric": "كهربائي",
+        "hybrid": "هجين",
+        "manual": "يدوي",
+        "automatic": "أوتوماتيكي"
+      },
+      "equipment": {
+        "airConditioning": "تكييف الهواء",
+        "gps": "نظام تحديد المواقع",
+        "bluetooth": "بلوتوث",
+        "rearCamera": "كاميرا خلفية",
+        "airbags": "وسائد هوائية",
+        "abs": "نظام المكابح المانعة للانغلاق"
+      },
+      "submitButton": "انشر القائمة"
+    },
+    "upload": {
+      "uploadText": "انقر أو اسحب وأفلت صورك هنا",
+      "uploadHint": "JPG, PNG, WebP (الحد الأقصى 10 صور، 5 ميجابايت لكل صورة)",
+      "imageCounter": "/ 10 صور مختارة"
+    },
+    "footer": {
+      "copyright": "© 2024 دلال برو - منصة تأجير العقارات والمركبات",
+      "security": "بياناتك مؤمنة بـ Firebase و Cloudinary"
+    }
+  },
+  
+  "footer": {
+    "aboutTitle": "دلال برو",
+    "aboutDescription": "شريكك الموثوق لاكتشاف ثروات السنغال. سكن مخصص، مواصلات، و رحلات استكشافية.",
+    "servicesTitle": "خدماتنا",
+    "serviceFurnishedHousing": "سكن مفروش",
+    "serviceCarRental": "تأجير سيارات",
+    "serviceExcursions": "رحلات استكشافية",
+    "serviceCustomTours": "جولات مخصصة",
+    "serviceRestaurants": "مطاعم",
+    "contactTitle": "اتصال",
+    "navigationTitle": "التنقل",
+    "nav": {
+      "accommodation": "السكن",
+      "transportation": "المواصلات",
+      "activities": "الأنشطة",
+      "quickContact": "اتصال سريع"
+    },
+    "supportTitle": "الدعم",
+    "newsletterTitle": "النشرة الإخبارية",
+    "newsletterDescription": "تلقى أفضل عروضنا",
+    "newsletterPlaceholder": "بريدك الإلكتروني",
+    "copyright": "© 2023 دلال برو. جميع الحقوق محفوظة."
+  },
+  
+  "languages": {
+    "french": "Français",
+    "english": "English",
+    "spanish": "Español"
+  }
+}

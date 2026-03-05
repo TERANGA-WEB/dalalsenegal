@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="home.pageTitle">Dalal Pro - Découvrez le Sénégal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #065f45;
+            --primary-dark: #044a36;
+            --accent: #ffc107;
+            --accent-dark: #e0a800;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #343a40;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===== HEADER ===== */
+        .main-header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo img {
+            width: 120px;
+            height: auto;
+        }
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-signup {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-signup:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Mobile elements (hidden on desktop) */
+        .mobile-login,
+        .menu-toggle {
+            display: none;
+        }
+
+        /* Conteneur pour les actions mobiles (icône + hamburger) */
+        .mobile-actions {
+            display: none;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        /* ===== MOBILE NAV ===== */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            transition: var(--transition);
+        }
+
+        .mobile-nav[hidden] {
+            display: none;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-menu:hover {
+            background-color: var(--light-gray);
+            color: var(--primary);
+        }
+
+        .mobile-nav-list {
+            margin-top: 2rem;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 0.75rem 0;
+            font-weight: 500;
+            border-bottom: 1px solid var(--medium-gray);
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            color: var(--primary);
+            padding-left: 0.5rem;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .mobile-overlay[hidden] {
+            display: none;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://imagesend.fr/uploads/20260304/5b7124864c549b7220c24b667a9e6cc3d50e47b2.webp') center/cover no-repeat;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge i {
+            color: var(--accent);
+        }
+
+        /* ===== SERVICES SECTIONS ===== */
+        .services-section {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .services-section:nth-child(even) {
+            background-color: var(--light-gray);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .service-description {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .service-features {
+            margin: 1rem 0;
+            flex: 1;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .service-features i {
+            color: var(--accent);
+            width: 20px;
+            text-align: center;
+        }
+
+        .service-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            border: 2px solid var(--primary);
+        }
+
+        .service-btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        /* ===== CAROUSEL STYLES (mobile only) ===== */
+        @media (max-width: 768px) {
+            .carousel-wrapper {
+                position: relative;
+                width: 100%;
+                overflow: hidden;
+            }
+
+            .services-grid.carousel {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scroll-behavior: smooth;
+                gap: 1rem;
+                padding-bottom: 1rem; /* space for scrollbar */
+                scrollbar-width: none; /* Firefox */
+                -ms-overflow-style: none; /* IE/Edge */
+            }
+
+            .services-grid.carousel::-webkit-scrollbar {
+                display: none; /* Chrome/Safari */
+            }
+
+            .services-grid.carousel .service-card {
+                flex: 0 0 85%;
+                max-width: 320px;
+                scroll-snap-align: start;
+                margin-right: 0;
+            }
+
+            .carousel-nav {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .carousel-btn {
+                background: var(--primary);
+                color: white;
+                border: none;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+                opacity: 0.8;
+            }
+
+            .carousel-btn:hover {
+                opacity: 1;
+                background: var(--primary-dark);
+            }
+
+            .carousel-btn:disabled {
+                opacity: 0.3;
+                cursor: not-allowed;
+            }
+
+            .carousel-dots {
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            .carousel-dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: var(--medium-gray);
+                border: none;
+                cursor: pointer;
+                transition: var(--transition);
+                padding: 0;
+            }
+
+            .carousel-dot.active {
+                background: var(--primary);
+                transform: scale(1.2);
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        .main-footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+            color: var(--white);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links li,
+        .footer-contact li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 0.25rem;
+        }
+
+        .footer-contact i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* ===== WELCOME OVERLAY ===== */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-overlay[hidden] {
+            display: none;
+        }
+
+        .welcome-modal {
+            background-color: var(--white);
+            max-width: 400px;
+            width: 90%;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .welcome-modal h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .welcome-modal p {
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        .welcome-modal .btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-modal .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--primary);
+        }
+
+        .welcome-modal .btn-primary:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        .welcome-modal .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .welcome-modal .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-actions {
+                display: flex;
+            }
+            
+            .mobile-login {
+                font-size: 1.5rem;
+                color: var(--primary);
+            }
+            
+            .menu-toggle {
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: var(--primary);
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 5px;
+                transition: var(--transition);
+            }
+            
+            .menu-toggle:hover {
+                background-color: var(--light-gray);
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .badge {
+                padding: 0.4rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.75rem;
+            }
+            
+            .hero-badges {
+                gap: 0.5rem;
+            }
+            
+            .badge {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.75rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <img src="https://imagesend.fr/uploads/20260304/b65dacf3269782ee326d565e9f35d991466d6146.png" 
+                     alt="Logo Dalal Pro - Retour à l'accueil" 
+                     width="120" 
+                     height="40"
+                     data-i18n-alt="header.logoAlt">
+            </a>
+            
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <a href="logement.html" class="nav-link" data-i18n="header.nav.logement">Logement</a>
+                <a href="transport.html" class="nav-link" data-i18n="header.nav.transport">Transport</a>
+                <a href="decouverte.html" class="nav-link active" data-i18n="header.nav.decouverte">Découverte</a>
+                <a href="plus.html" class="nav-link" data-i18n="header.nav.plus">Plus</a>
+                
+                <div class="auth-buttons">
+                    <a href="identification.html" class="btn btn-login" data-i18n="header.auth.login">Connexion</a>
+                    <a href="/identification.html" class="btn btn-signup" data-i18n="header.auth.signup">S'inscrire</a>
+                </div>
+            </nav>
+            
+            <!-- Groupe mobile : icône de connexion + hamburger rapprochés -->
+            <div class="mobile-actions">
+                <a href="identification.html" class="mobile-login" aria-label="Connexion">
+                    <i class="fas fa-circle-user" aria-hidden="true"></i>
+                </a>
+                <button class="menu-toggle" aria-label="Menu navigation mobile" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Mobile -->
+    <nav class="mobile-nav" aria-label="Navigation mobile" hidden>
+        <button class="close-menu" aria-label="Fermer le menu">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <ul class="mobile-nav-list">
+            <li><a href="/logement.html" class="mobile-nav-link" data-i18n="header.nav.logement">Logement</a></li>
+            <li><a href="/transport.html" class="mobile-nav-link" data-i18n="header.nav.transport">Transport</a></li>
+            <li><a href="/decouverte.html" class="mobile-nav-link active" data-i18n="header.nav.decouverte">Découverte</a></li>
+            <li><a href="/plus.html" class="mobile-nav-link" data-i18n="header.nav.plus">Plus</a></li>
+            <li><a href="/identification.html" class="mobile-nav-link" data-i18n="header.auth.login">Connexion</a></li>
+            <li><a href="identification.html" class="mobile-nav-link" data-i18n="header.auth.signup">S'inscrire</a></li>
+        </ul>
+    </nav>
+
+    <!-- Overlay pour menu mobile (caché par défaut) -->
+    <div class="mobile-overlay" aria-hidden="true" hidden></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-i18n="home.hero.title">Bienvenue au Sénégal</h1>
+                <p class="hero-subtitle" data-i18n="home.hero.subtitle">Découvrez nos services complets pour un séjour inoubliable</p>
+                <div class="hero-badges">
+                    <span class="badge" data-i18n="home.hero.badges.accommodation"><i class="fas fa-hotel" aria-hidden="true"></i> Logement</span>
+                    <span class="badge" data-i18n="home.hero.badges.transport"><i class="fas fa-bus" aria-hidden="true"></i> Transport</span>
+                    <span class="badge" data-i18n="home.hero.badges.excursion"><i class="fas fa-route" aria-hidden="true"></i> Excursion</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overlay de bienvenue -->
+    <div id="welcomeOverlay" class="welcome-overlay" hidden>
+        <div class="welcome-modal">
+            <button id="closeWelcome" class="close-modal" aria-label="Fermer">×</button>
+            <h2 id="welcomeTitle" data-i18n="home.welcome.title">Bonjour 👋</h2>
+            <p id="welcomeText" data-i18n="home.welcome.text">Bienvenue dans la Dalal Family</p>
+            <a href="/code/index.html" class="btn btn-primary" data-i18n="home.welcome.goHomeButton">Aller vers l'accueil</a>
+            <button id="closeWelcome2" class="btn btn-secondary" data-i18n="home.welcome.closeButton">Fermer</button>
+        </div>
+    </div>
+
+     <!-- Section Logement -->
+    <section id="logement" class="services-section">
+        <div class="container">
+            <header class="section-header">
+                <h2 class="section-title" data-i18n="home.accommodation.title">Nos services de logement</h2>
+                <p class="section-subtitle" data-i18n="home.accommodation.subtitle">Nous vous proposons une gamme complète d'hébergements pour rendre votre séjour au Sénégal inoubliable</p>
+            </header>
+            
+            <div class="services-grid">
+                <!-- Service Hôtels -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/cdb5b9c2de8de5c133b1521e7d1b8fcab87e212a.jpg" 
+                         alt="Hôtels de charme au Sénégal avec piscine et services premium" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.accommodation.hotels.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.accommodation.hotels.title">Hôtels de Charme</h3>
+                        <p class="service-description" data-i18n="home.accommodation.hotels.description">Découvrez notre sélection d'hôtels 3 à 5 étoiles offrant tout le confort moderne dans des cadres authentiques.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.hotels.features.airConditioned">Chambres climatisées</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.hotels.features.pool">Piscine et spa</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.hotels.features.restaurant">Restaurants gastronomiques</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.hotels.features.service">Service 24h/24</span></li>
+                        </ul>
+                          <a href="/code/logement.html" class="btn service-btn" data-i18n="home.accommodation.hotels.button">Voir nos hôtels</a>
+                    </div>
+                </article>
+                
+                <!-- Service Maisons d'hôtes -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/6fd542539008c3b6d14eebd76dab2a28ea91ddba.jpg" 
+                         alt="Maison d'hôtes traditionnelle sénégalaise avec cour intérieure" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.accommodation.guestHouses.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.accommodation.guestHouses.title">Maisons d'Hôtes</h3>
+                        <p class="service-description" data-i18n="home.accommodation.guestHouses.description">Vivez une expérience authentique dans des maisons d'hôtes traditionnelles au cœur des communautés locales.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.guestHouses.features.family">Ambiance familiale</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.guestHouses.features.localCuisine">Cuisine locale</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.guestHouses.features.cultural">Rencontres culturelles</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.guestHouses.features.picturesque">Cadres pittoresques</span></li>
+                        </ul>
+                          <a href="/code/logement.html" class="btn service-btn" data-i18n="home.accommodation.guestHouses.button">Découvrir nos maisons</a>
+                    </div>
+                </article>
+                
+                <!-- Service Studios -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/4ee0c2a0a493c917ffa3ea2214c2cbf85423ffd4.jpeg" 
+                         alt="Studio moderne et luxueux avec équipements haut de gamme" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.accommodation.studios.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.accommodation.studios.title">Studio de luxe</h3>
+                        <p class="service-description" data-i18n="home.accommodation.studios.description">Profitez d'un studio moderne, élégant et parfaitement équipé pour un confort haut de gamme.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.studios.features.design">Design moderne et raffiné</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.studios.features.equipment">Équipements premium</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.studios.features.comfort">Confort optimal</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.studios.features.location">Emplacement privilégié</span></li>
+                        </ul>
+                        <a href="/code/logement.html" class="btn service-btn" data-i18n="home.accommodation.studios.button">Explorer nos studios</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+  
+
+    <!-- Section Transport -->
+    <section id="transport" class="services-section">
+        <div class="container">
+            <header class="section-header">
+                <h2 class="section-title" data-i18n="home.transport.title">Nos services transport</h2>
+                <p class="section-subtitle" data-i18n="home.transport.subtitle">Nous mettons à votre disposition différents moyens de transport adaptés à vos besoins et à votre budget</p>
+            </header>
+            
+            <div class="services-grid">
+                <!-- Service Voiture avec chauffeur -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/241425aaeac012f7f7e375078dd122ca9fda53a6.jpg" 
+                         alt="Voiture avec chauffeur professionnel" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.transport.chauffeur.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.transport.chauffeur.title">Voiture avec Chauffeur</h3>
+                        <p class="service-description" data-i18n="home.transport.chauffeur.description">Profitez d'un transport confortable et sécurisé avec nos chauffeurs expérimentés et connaisseurs de la région.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.chauffeur.features.airConditioned">Véhicules climatisés</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.chauffeur.features.drivers">Chauffeurs francophones</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.chauffeur.features.flexibility">Flexibilité horaire</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.chauffeur.features.doorToDoor">Service porte-à-porte</span></li>
+                        </ul>
+ <a href="/code/transport.html" class="btn service-btn" data-i18n="home.transport.transfers.button">Réserver un Chauffeur</a>
+                    </div>
+                </article>
+                
+                <!-- Service Location de véhicules -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/37ce2eb7a83a2ef8b341479be9dd68ce5447b440.jpeg" 
+                         alt="Location de véhicule 4x4 pour exploration" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.transport.rental.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.transport.rental.title">Location de Véhicules</h3>
+                        <p class="service-description" data-i18n="home.transport.rental.description">Louez le véhicule qui correspond à vos besoins, de la petite citadine au 4x4 pour l'aventure.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.rental.features.choice">Large choix de véhicules</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.rental.features.insurance">Assurance complète incluse</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.rental.features.delivery">Livraison possible</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.rental.features.assistance">Assistance 24h/24</span></li>
+                        </ul>
+                       <a href="/code/transport.html"class="btn service-btn" data-i18n="home.transport.transfers.button">Réserver un transfert</a>
+                    </div>
+                </article>
+                
+                <!-- Service Transferts aéroport -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/b1e80cb72c55137ace774cd33d465646a22c8637.jpeg" 
+                         alt="Transfert aéroport avec minibus confortable" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.transport.transfers.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.transport.transfers.title">Transferts Aéroport</h3>
+                        <p class="service-description" data-i18n="home.transport.transfers.description">Démarrez votre séjour en toute sérénité avec notre service de transfert depuis l'aéroport.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.transfers.features.welcome">Accueil avec panneau</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.transfers.features.noWait">Pas d'attente</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.transfers.features.luggage">Assistance bagages</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.transfers.features.service">Service 24h/24</span></li>
+                        </ul>
+                        <a href="/code/transport.html" class="btn service-btn" data-i18n="home.transport.transfers.button">Réserver un transfert</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Découverte -->
+    <section id="decouverte" class="services-section">
+        <div class="container">
+            <header class="section-header">
+                <h2 class="section-title" data-i18n="home.discovery.title">Nos services découverte</h2>
+                <p class="section-subtitle" data-i18n="home.discovery.subtitle">Partez à la découverte des merveilles du Sénégal avec nos excursions guidées et personnalisables</p>
+            </header>
+            
+            <div class="services-grid">
+                <!-- Service Visites culturelles -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/315cdb17e1d58fa19ac00f92b89c44dac2a670ca.jpeg" 
+                         alt="Monument de la Renaissance africaine à Dakar" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.discovery.cultural.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.discovery.cultural.title">Visites Culturelles</h3>
+                        <p class="service-description" data-i18n="home.discovery.cultural.description">Plongez au cœur de la culture sénégalaise avec nos visites de sites historiques et rencontres authentiques.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.cultural.features.unesco">Sites classés UNESCO</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.cultural.features.museums">Musées et monuments</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.cultural.features.meetings">Rencontres locales</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.cultural.features.guides">Guides spécialisés</span></li>
+                        </ul>
+                           <a href="/code/decouverte.html"  class="btn service-btn" data-i18n="home.discovery.cultural.button">Découvrir la culture</a>
+                    </div>
+                </article>
+                
+                <!-- Service Excursions nature -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/bb4621b7dfa5fa86b19c1052f7d6254ee881c85d.jpeg" 
+                         alt="Plage de Saly au Sénégal" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.discovery.nature.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.discovery.nature.title">Excursions Nature</h3>
+                        <p class="service-description" data-i18n="home.discovery.nature.description">Explorez les parcs nationaux, réserves et paysages naturels exceptionnels du Sénégal.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.nature.features.parks">Parcs nationaux</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.nature.features.wildlife">Observation faune</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.nature.features.hiking">Randonnées guidées</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.nature.features.ecotourism">Écotourisme</span></li>
+                        </ul>
+                        <a href="/code/decouverte.html" class="btn service-btn" data-i18n="home.discovery.nature.button">Explorer la nature</a>
+                    </div>
+                </article>
+                
+                <!-- Service Circuits sur mesure -->
+                <article class="service-card">
+                    <img src="https://imagesend.fr/uploads/20260304/bd52dca79286b843a5b303caf117363d35c0ce7f.jpg" 
+                         alt="Lac Rose au Sénégal" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.discovery.custom.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.discovery.custom.title">Circuits sur Mesure</h3>
+                        <p class="service-description" data-i18n="home.discovery.custom.description">Créez l'itinéraire parfait selon vos envies avec l'aide de nos experts locaux.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.custom.features.customization">Personnalisation totale</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.custom.features.experts">Experts locaux</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.custom.features.budget">Budget adapté</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.custom.features.logistics">Logistique complète</span></li>
+                        </ul>
+                        <a href="/code/decouverte.html" class="btn service-btn" data-i18n="home.discovery.custom.button">Créer mon circuit</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.aboutTitle">Dalal Pro</h3>
+                    <p class="footer-description" data-i18n="footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Abonnez-vous à notre chaîne YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.servicesTitle">Nos Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="/code/logement.html" data-i18n="footer.serviceFurnishedHousing">Logement meublé</a></li>
+                        <li><a href="/code/transport.html" data-i18n="footer.serviceCarRental">Location voiture</a></li>
+                        <li><a href="/code/decouverte.html" data-i18n="footer.serviceExcursions">Excursions</a></li>
+                        <li><a href="/code/lieux.html" data-i18n="footer.serviceCustomTours">Circuits sur mesure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.contactTitle">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> info@dalalpro.sn</li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> +221 78 570 29 16</li>
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright" data-i18n="footer.copyright">&copy; 2023 Dalal Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script/global.js"></script>
+    <script src="/script/dalalpro-translate.js"></script>
+
+<!-- Menu burger mobile indépendant -->
+<script>
+(function() {
+    // Attendre que le DOM soit prêt
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('.mobile-nav');
+        const overlay = document.querySelector('.mobile-overlay');
+        const closeBtn = document.querySelector('.close-menu');
+
+        if (!toggle || !nav) return;
+
+        // Fonction pour ouvrir le menu
+        function openMenu() {
+            nav.removeAttribute('hidden');
+            if (overlay) overlay.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+        }
+
+        // Fonction pour fermer le menu
+        function closeMenu() {
+            nav.setAttribute('hidden', '');
+            if (overlay) overlay.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        // Initialiser l'attribut aria-expanded si absent
+        if (!toggle.hasAttribute('aria-expanded')) {
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        // Clic sur le bouton toggle
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            nav.hasAttribute('hidden') ? openMenu() : closeMenu();
+        });
+
+        // Clic sur le bouton de fermeture interne
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeMenu();
+            });
+        }
+
+        // Clic sur l'overlay
+        if (overlay) {
+            overlay.addEventListener('click', function() {
+                closeMenu();
+            });
+        }
+
+        // Clic sur les liens du menu
+        nav.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                closeMenu();
+            });
+        });
+    });
+})();
+</script>
+
+<!-- Script du carrousel mobile -->
+<script>
+(function() {
+    // État des carrousels initialisés
+    const carouselStates = new Map(); // clé = section, valeur = { wrapper, prevBtn, nextBtn, dots, cardCount }
+
+    function initCarousel(section) {
+        if (carouselStates.has(section)) return; // déjà initialisé
+
+        const grid = section.querySelector('.services-grid');
+        if (!grid) return;
+
+        const cards = grid.children;
+        if (cards.length === 0) return;
+
+        // Sauvegarde du contenu original (utile pour destroy)
+        const originalHTML = grid.innerHTML;
+
+        // Créer le wrapper et la navigation
+        const wrapper = document.createElement('div');
+        wrapper.className = 'carousel-wrapper';
+
+        // Déplacer le grid dans le wrapper et lui ajouter la classe carousel
+        grid.classList.add('carousel');
+        grid.parentNode.insertBefore(wrapper, grid);
+        wrapper.appendChild(grid);
+
+        // Créer la navigation
+        const navDiv = document.createElement('div');
+        navDiv.className = 'carousel-nav';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'carousel-btn prev';
+        prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+        prevBtn.setAttribute('aria-label', 'Précédent');
+
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'carousel-btn next';
+        nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+        nextBtn.setAttribute('aria-label', 'Suivant');
+
+        const dotsDiv = document.createElement('div');
+        dotsDiv.className = 'carousel-dots';
+
+        // Créer les points
+        for (let i = 0; i < cards.length; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'carousel-dot';
+            dot.setAttribute('data-index', i);
+            dot.setAttribute('aria-label', `Aller à la carte ${i+1}`);
+            dotsDiv.appendChild(dot);
+        }
+
+        navDiv.appendChild(prevBtn);
+        navDiv.appendChild(dotsDiv);
+        navDiv.appendChild(nextBtn);
+
+        // Insérer la navigation après le wrapper
+        wrapper.parentNode.insertBefore(navDiv, wrapper.nextSibling);
+
+        // État initial
+        const state = {
+            wrapper,
+            prevBtn,
+            nextBtn,
+            dots: dotsDiv.children,
+            cardCount: cards.length,
+            currentIndex: 0
+        };
+        carouselStates.set(section, state);
+
+        // Activer le premier point
+        updateDots(state, 0);
+        updateButtons(state);
+
+        // Fonctions de navigation
+        function scrollToIndex(index) {
+            if (index < 0 || index >= cards.length) return;
+            const card = cards[index];
+            const container = grid;
+            const scrollLeft = card.offsetLeft - container.offsetLeft;
+            container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+            state.currentIndex = index;
+            updateDots(state, index);
+            updateButtons(state);
+        }
+
+        function updateDots(state, activeIndex) {
+            Array.from(state.dots).forEach((dot, i) => {
+                if (i === activeIndex) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        function updateButtons(state) {
+            state.prevBtn.disabled = state.currentIndex === 0;
+            state.nextBtn.disabled = state.currentIndex === state.cardCount - 1;
+        }
+
+        // Event listeners
+        prevBtn.addEventListener('click', () => {
+            scrollToIndex(state.currentIndex - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            scrollToIndex(state.currentIndex + 1);
+        });
+
+        Array.from(dotsDiv.children).forEach((dot, i) => {
+            dot.addEventListener('click', () => scrollToIndex(i));
+        });
+
+        // Détection du défilement manuel pour mettre à jour les points
+        let scrollTimeout;
+        grid.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                const container = grid;
+                const scrollLeft = container.scrollLeft;
+                // Trouver la carte la plus proche
+                let closestIndex = 0;
+                let minDiff = Infinity;
+                Array.from(cards).forEach((card, i) => {
+                    const cardLeft = card.offsetLeft - container.offsetLeft;
+                    const diff = Math.abs(cardLeft - scrollLeft);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        closestIndex = i;
+                    }
+                });
+                if (closestIndex !== state.currentIndex) {
+                    state.currentIndex = closestIndex;
+                    updateDots(state, closestIndex);
+                    updateButtons(state);
+                }
+            }, 100);
+        });
+
+        // Sauvegarder la fonction de destruction dans l'état
+        state.destroy = function() {
+            // Restaurer le grid original
+            grid.classList.remove('carousel');
+            wrapper.parentNode.insertBefore(grid, wrapper);
+            wrapper.remove();
+            navDiv.remove();
+            carouselStates.delete(section);
+        };
+    }
+
+    function destroyCarousel(section) {
+        const state = carouselStates.get(section);
+        if (state && state.destroy) {
+            state.destroy();
+        }
+    }
+
+    function handleResize() {
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const sections = document.querySelectorAll('.services-section');
+
+        sections.forEach(section => {
+            if (isMobile) {
+                initCarousel(section);
+            } else {
+                destroyCarousel(section);
+            }
+        });
+    }
+
+    // Initialisation au chargement et au redimensionnement
+    window.addEventListener('load', handleResize);
+    window.addEventListener('resize', handleResize);
+})();
+</script>
+
+</body>
+</html>

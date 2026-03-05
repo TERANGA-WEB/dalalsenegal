@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation · Dalal Sénégal</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .booking-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Carte principale */
+        .booking-card {
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        /* En-tête avec vague */
+        .booking-header {
+            background: linear-gradient(145deg, #065f42, #1a7b5c);
+            padding: 32px 32px 48px;
+            position: relative;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: -20px;
+        }
+        .back-btn {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .back-btn:hover {
+            background: #E1C85C;
+            color: #065f42;
+            transform: translateX(-4px);
+        }
+        .booking-header h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            padding-top: 20px;
+            text-align: center;
+        }
+        .booking-header p {
+            text-align: center;
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Contenu formulaire */
+        .booking-content {
+            padding: 40px 32px 32px;
+        }
+
+        /* Grille pour les sections */
+        .form-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        @media (max-width: 640px) {
+            .form-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: #f9fbfd;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #eef2f6;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #065f42;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #E1C85C;
+            padding-bottom: 12px;
+        }
+        .section-title i {
+            font-size: 1.3rem;
+            color: #E1C85C;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        .form-group label i {
+            color: #065f42;
+            width: 20px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #dde3e9;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            background: white;
+            transition: all 0.15s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #065f42;
+            box-shadow: 0 0 0 4px rgba(6, 95, 66, 0.1);
+        }
+
+        /* Résumé du prix */
+        .price-panel {
+            background: linear-gradient(145deg, #f5f7fa, #ffffff);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 24px 0 32px;
+            border: 1px solid #e2e8f0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #d0d9e4;
+        }
+        .price-row:last-of-type {
+            border-bottom: none;
+        }
+        .price-row.total {
+            margin-top: 8px;
+            padding-top: 16px;
+            border-top: 2px solid #E1C85C;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #065f42;
+        }
+        .price-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #475569;
+        }
+        .price-label i {
+            color: #E1C85C;
+            font-size: 1.1rem;
+        }
+        .price-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Bouton */
+        .btn-submit {
+            background: linear-gradient(145deg, #065f42, #1a7b5c);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(6, 95, 66, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(6, 95, 66, 0.4);
+            background: linear-gradient(145deg, #054d35, #136b4e);
+        }
+
+        .secure-note {
+            text-align: center;
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .secure-note i {
+            color: #E1C85C;
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-wrapper">
+        <div class="booking-card">
+            <div class="booking-header">
+                <button class="back-btn" onclick="history.back()" aria-label="Retour">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Réservation</h2>
+                <p>Complétez vos informations en toute simplicité</p>
+            </div>
+            
+            <div class="booking-content">
+                <form id="formReservation">
+                    <div class="form-sections">
+                        <!-- Identité -->
+                        <div class="section">
+                            <div class="section-title">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Locataire</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="fullname"><i class="fas fa-user"></i> Nom et prénom</label>
+                                <input type="text" id="fullname" name="fullname" required placeholder="Ex: Moussa Sarr" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone-alt"></i> Téléphone</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+221 77 123 45 67" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- Dates et personnes -->
+                        <div class="section">
+                            <div class="section-title">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Séjour</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkin"><i class="fas fa-calendar-check"></i> Arrivée</label>
+                                <input type="date" id="checkin" name="checkin" required class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout"><i class="fas fa-calendar-times"></i> Départ</label>
+                                <input type="date" id="checkout" name="checkout" required class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="guests"><i class="fas fa-users"></i> Personnes</label>
+                                <input type="number" id="guests" name="guests" min="1" value="1" required class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Résumé dynamique -->
+                    <div class="price-panel" id="priceSummary" style="display: none;">
+                        <div class="price-row">
+                            <span class="price-label"><i class="fas fa-tag"></i> Prix / nuit</span>
+                            <span class="price-value" id="pricePerNight">0 FCFA</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="price-label"><i class="fas fa-moon"></i> Nombre de nuits</span>
+                            <span class="price-value" id="nightsCount">0</span>
+                        </div>
+                        <div class="price-row total">
+                            <span class="price-label"><i class="fas fa-calculator"></i> Total</span>
+                            <span class="price-value" id="totalPrice">0 FCFA</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-lock"></i> Procéder au paiement
+                    </button>
+                </form>
+                <div class="secure-note">
+                    <i class="fas fa-shield-alt"></i> Paiement 100% sécurisé
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase JS (inchangé) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+            authDomain: "studio-6360464294-56d02.firebaseapp.com",
+            projectId: "studio-6360464294-56d02",
+            storageBucket: "studio-6360464294-56d02.appspot.com"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Récupération de l'ID depuis l'URL
+        const params = new URLSearchParams(window.location.search);
+        const annonceId = params.get("id");
+        console.log("Annonce reçue :", annonceId);
+
+        let prixJournalier = 0;
+        let typeAnnonce = "";
+
+        // Éléments du DOM
+        const checkinInput = document.getElementById("checkin");
+        const checkoutInput = document.getElementById("checkout");
+        const guestsInput = document.getElementById("guests");
+        const priceSummary = document.getElementById("priceSummary");
+        const pricePerNightSpan = document.getElementById("pricePerNight");
+        const nightsCountSpan = document.getElementById("nightsCount");
+        const totalPriceSpan = document.getElementById("totalPrice");
+
+        // Charger les données de l'annonce
+        async function chargerAnnonce() {
+            const collections = [
+                { name: "immobiliers", type: "logement" },
+                { name: "vehicules", type: "transport" }
+            ];
+
+            for (const col of collections) {
+                const doc = await db.collection(col.name).doc(annonceId).get();
+                if (doc.exists) {
+                    const data = doc.data();
+                    typeAnnonce = col.type;
+                    prixJournalier = Number(data.prix || 0);
+                    console.log("Annonce chargée :", data);
+                    console.log("Prix journalier :", prixJournalier);
+
+                    if (prixJournalier > 0) {
+                        pricePerNightSpan.textContent = prixJournalier.toLocaleString() + ' FCFA';
+                    } else {
+                        pricePerNightSpan.textContent = 'Non défini';
+                    }
+                    return;
+                }
+            }
+            alert("Annonce introuvable !");
+        }
+
+        // Fonction robuste pour calculer le nombre de nuits (en UTC)
+        function calculerNombreNuits(dateArrivee, dateDepart) {
+            const [aY, aM, aD] = dateArrivee.split('-').map(Number);
+            const [dY, dM, dD] = dateDepart.split('-').map(Number);
+            
+            const arriveeUTC = Date.UTC(aY, aM - 1, aD);
+            const departUTC = Date.UTC(dY, dM - 1, dD);
+            
+            const diffMs = departUTC - arriveeUTC;
+            const jours = diffMs / (1000 * 60 * 60 * 24);
+            
+            return jours;
+        }
+
+        // Calcul et affichage du total
+        function calculerTotal() {
+            if (!checkinInput.value || !checkoutInput.value) {
+                priceSummary.style.display = 'none';
+                return null;
+            }
+
+            if (prixJournalier <= 0) {
+                console.warn("Prix journalier non défini ou nul");
+                priceSummary.style.display = 'none';
+                return null;
+            }
+
+            const jours = calculerNombreNuits(checkinInput.value, checkoutInput.value);
+
+            if (jours <= 0) {
+                alert("La date de départ doit être postérieure à la date d'arrivée.");
+                priceSummary.style.display = 'none';
+                return null;
+            }
+
+            const nuits = Math.round(jours);
+            const total = nuits * prixJournalier;
+
+            nightsCountSpan.textContent = nuits;
+            totalPriceSpan.textContent = total.toLocaleString() + ' FCFA';
+            priceSummary.style.display = 'block';
+
+            return { jours: nuits, total };
+        }
+
+        checkinInput.addEventListener('change', calculerTotal);
+        checkoutInput.addEventListener('change', calculerTotal);
+
+        document.getElementById("formReservation").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const calc = calculerTotal();
+            if (!calc) {
+                alert("Veuillez sélectionner des dates valides (départ après arrivée).");
+                return;
+            }
+
+            const fullname = document.getElementById("fullname").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const guests = parseInt(guestsInput.value, 10);
+
+            if (!fullname || !phone) {
+                alert("Veuillez remplir tous les champs.");
+                return;
+            }
+
+            const reservationRef = db.collection("reservations").doc();
+            const reservationData = {
+                reservation_code: "RES-" + Date.now(),
+                annonce_id: annonceId,
+                type_annonce: typeAnnonce,
+                client_nom: fullname,
+                client_tel: phone,
+                date_debut: checkinInput.value,
+                date_fin: checkoutInput.value,
+                nb_personnes: guests,
+                nb_jours: calc.jours,
+                prix_journalier: prixJournalier,
+                prix_total: calc.total,
+                statut: "en_attente",
+                created_at: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            await reservationRef.set(reservationData);
+
+            localStorage.setItem("reservation_total", calc.total);
+            localStorage.setItem("reservation_id", reservationRef.id);
+
+            window.location.href = "paiement.html";
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            chargerAnnonce();
+
+            const today = new Date().toISOString().split('T')[0];
+            checkinInput.min = today;
+            checkoutInput.min = today;
+        });
+    </script>
+</body>
+</html>

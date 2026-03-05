@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réserver une excursion | Parfait Wags</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header identique -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">Parfait Wags</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="logement.html">Logements</a></li>
+                    <li><a href="excursions.html">Excursions</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="reservation-page">
+                <!-- Titre -->
+                <div class="page-header">
+                    <h1>Réserver une excursion</h1>
+                    <p>Complétez le formulaire ci-dessous pour réserver votre activité</p>
+                </div>
+
+                <!-- Récapitulatif de l'excursion -->
+                <div id="excursionSummary" class="reservation-summary">
+                    <!-- Les informations seront injectées ici -->
+                </div>
+
+                <!-- Formulaire de réservation -->
+                <div class="reservation-form-container">
+                    <form id="reservationForm" class="reservation-form">
+                        <!-- Informations personnelles -->
+                        <fieldset>
+                            <legend>Informations personnelles</legend>
+                            
+                            <div class="form-group">
+                                <label for="firstName">Prénom *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">Nom *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Téléphone *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </fieldset>
+
+                        <!-- Détails de la réservation -->
+                        <fieldset>
+                            <legend>Détails de la réservation</legend>
+                            
+                            <div class="form-group">
+                                <label for="participants">Nombre de participants *</label>
+                                <select id="participants" name="participants" required>
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="1">1 personne</option>
+                                    <option value="2">2 personnes</option>
+                                    <option value="3">3 personnes</option>
+                                    <option value="4">4 personnes</option>
+                                    <option value="5">5 personnes</option>
+                                    <option value="6">6 personnes</option>
+                                    <option value="7">7 personnes</option>
+                                    <option value="8">8 personnes</option>
+                                    <option value="9">9 personnes ou plus</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="date">Date souhaitée *</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="time">Heure préférée</label>
+                                <select id="time" name="time">
+                                    <option value="">Indifférent</option>
+                                    <option value="morning">Matin (8h-12h)</option>
+                                    <option value="afternoon">Après-midi (12h-16h)</option>
+                                    <option value="evening">Soirée (16h-20h)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="specialRequests">Demandes spéciales</label>
+                                <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Allergies, besoins spécifiques, préférences..."></textarea>
+                            </div>
+                        </fieldset>
+
+                        <!-- Paiement -->
+                        <fieldset>
+                            <legend>Paiement</legend>
+                            
+                            <div class="form-group">
+                                <label for="paymentMethod">Méthode de paiement *</label>
+                                <select id="paymentMethod" name="paymentMethod" required>
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="card">Carte bancaire</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="cash">Sur place (espèces)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="terms-group">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <label for="terms">
+                                    J'accepte les conditions générales de vente et la politique de confidentialité *
+                                </label>
+                            </div>
+                            
+                            <div class="terms-group">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <label for="newsletter">
+                                    Je souhaite recevoir les offres spéciales et nouveautés de Parfait Wags
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Boutons -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary btn-large">
+                                Confirmer la réservation
+                            </button>
+                            <a href="excursions.html" class="btn-secondary">
+                                Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer identique -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Parfait Wags</h3>
+                    <p>Votre guide touristique de confiance</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>contact@parfaitwags.com</p>
+                    <p>+33 1 23 45 67 89</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Parfait Wags. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/principal.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger les informations de l'excursion
+            loadExcursionForReservation();
+            
+            // Gestion du menu mobile
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Gestion du formulaire
+            const reservationForm = document.getElementById('reservationForm');
+            if (reservationForm) {
+                reservationForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    submitReservation();
+                });
+            }
+            
+            // Définir la date minimum à aujourd'hui
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+        });
+        
+        /**
+         * Charge les informations de l'excursion pour la réservation
+         */
+        async function loadExcursionForReservation() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const excursionId = urlParams.get('id');
+            
+            if (!excursionId) {
+                displayReservationError('Aucune excursion sélectionnée.');
+                return;
+            }
+            
+            try {
+                const db = firebase.firestore();
+                const excursionDoc = await db.collection('excursions').doc(excursionId).get();
+                
+                if (!excursionDoc.exists) {
+                    throw new Error('Excursion non trouvée');
+                }
+                
+                const excursion = {
+                    id: excursionDoc.id,
+                    ...excursionDoc.data()
+                };
+                
+                displayExcursionSummary(excursion);
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                displayReservationError('Impossible de charger les informations de l\'excursion.');
+            }
+        }
+        
+        /**
+         * Affiche le récapitulatif de l'excursion
+         */
+        function displayExcursionSummary(excursion) {
+            const summaryElement = document.getElementById('excursionSummary');
+            const formattedPrice = excursion.prix 
+                ? `${parseFloat(excursion.prix).toFixed(2)}€` 
+                : 'Prix sur demande';
+            
+            summaryElement.innerHTML = `
+                <div class="summary-card">
+                    <div class="summary-image">
+                        <img src="${excursion.photos && excursion.photos[0] ? excursion.photos[0] : 'https://via.placeholder.com/150x100?text=Excursion'}" alt="${excursion.titre}">
+                    </div>
+                    <div class="summary-content">
+                        <h3>${excursion.titre || 'Excursion'}</h3>
+                        <div class="summary-details">
+                            <p><strong>Type:</strong> ${excursion.typeExcursion || 'Non spécifié'}</p>
+                            <p><strong>Durée:</strong> ${excursion.duree || 'Non spécifiée'}</p>
+                            <p><strong>Région:</strong> ${excursion.region || 'Non spécifiée'}</p>
+                            <p><strong>Prix par personne:</strong> ${formattedPrice}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        /**
+         * Soumet le formulaire de réservation
+         */
+        async function submitReservation() {
+            // Récupérer les données du formulaire
+            const formData = new FormData(document.getElementById('reservationForm'));
+            const reservationData = Object.fromEntries(formData);
+            
+            // Ajouter l'ID de l'excursion
+            const urlParams = new URLSearchParams(window.location.search);
+            reservationData.excursionId = urlParams.get('id');
+            
+            // Ajouter la date de création
+            reservationData.createdAt = new Date().toISOString();
+            
+            try {
+                // Enregistrer dans Firebase
+                const db = firebase.firestore();
+                await db.collection('reservations').add(reservationData);
+                
+                // Afficher le message de succès
+                showReservationSuccess();
+                
+            } catch (error) {
+                console.error('Erreur lors de la réservation:', error);
+                alert('Une erreur est survenue lors de la réservation. Veuillez réessayer.');
+            }
+        }
+        
+        /**
+         * Affiche le message de succès après réservation
+         */
+        function showReservationSuccess() {
+            const formContainer = document.querySelector('.reservation-form-container');
+            formContainer.innerHTML = `
+                <div class="success-message">
+                    <div class="success-icon">✓</div>
+                    <h2>Réservation confirmée !</h2>
+                    <p>Merci pour votre réservation. Nous vous avons envoyé un email de confirmation avec tous les détails.</p>
+                    <p>Notre équipe vous contactera dans les 24 heures pour finaliser les détails.</p>
+                    <div class="success-actions">
+                        <a href="excursions.html" class="btn-primary">Voir d'autres excursions</a>
+                        <a href="index.html" class="btn-secondary">Retour à l'accueil</a>
+                    </div>
+                </div>
+            `;
+        }
+        
+        /**
+         * Affiche une erreur dans la page de réservation
+         */
+        function displayReservationError(message) {
+            const summaryElement = document.getElementById('excursionSummary');
+            summaryElement.innerHTML = `
+                <div class="error-card">
+                    <p>${message}</p>
+                    <a href="excursions.html" class="btn-primary">Choisir une excursion</a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

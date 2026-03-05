@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Véhicules disponibles - Dalal Sénégal</title>
+
+    <!-- Polices & icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #065f42;
+            --secondary: #E1C85C;
+            --accent: #3a7562;
+            --white: #ffffff;
+            --light-bg: #f8f9fa;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --shadow: 0 5px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== BOUTON RETOUR ===== */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .btn-back:hover {
+            transform: translateX(-5px);
+            color: var(--accent);
+        }
+        .btn-back-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .section-header {
+            text-align: center;
+            margin: 30px 0 40px;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* ===== GRILLE DES VÉHICULES ===== */
+        .transports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        /* ===== CARTE VÉHICULE ===== */
+        .vehicle-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .vehicle-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        .photo-count {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(5px);
+        }
+        .photo-count i {
+            margin-right: 4px;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .card-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .card-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        .card-location i {
+            color: var(--secondary);
+            width: 16px;
+        }
+        .card-description {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        /* Caractéristiques véhicule */
+        .card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #444;
+        }
+        .feature i {
+            color: var(--primary);
+            width: 18px;
+        }
+
+        /* Bouton Détails */
+        .btn-details {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 15px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-details:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ===== ÉTATS ===== */
+        .loading-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 0;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .no-results i {
+            font-size: 4rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        .no-results h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .no-results p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER ===== */
+        .main-footer {
+            background: var(--primary);
+            color: white;
+            padding: 25px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            opacity: 0.9;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .section-title { font-size: 1.8rem; }
+            .transports-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bouton retour -->
+    <div class="container">
+        <a href="index.html" class="btn-back">
+            <svg class="btn-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Retour à l'accueil</span>
+        </a>
+    </div>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <div class="container">
+            <header class="section-header">
+                <h1 class="section-title">Nos véhicules disponibles</h1>
+                <p class="section-subtitle">Choisissez le véhicule adapté à vos déplacements au Sénégal</p>
+            </header>
+
+            <!-- Conteneur des véhicules -->
+            <div id="transports-container" class="transports-grid">
+                <!-- État de chargement (sera remplacé par JS) -->
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Chargement des véhicules...</p>
+                </div>
+            </div>
+
+            <!-- Message aucun résultat (caché par défaut) -->
+            <div id="no-results" class="no-results" style="display: none;">
+                <i class="fas fa-car"></i>
+                <h2>Aucun véhicule disponible</h2>
+                <p>Nous n'avons pas de véhicules correspondant à vos critères pour le moment.</p>
+                <a href="index.html" class="btn-primary">Retour à l'accueil</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dalal Sénégal. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script modulaire avec Firebase 9.6.10 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+            authDomain: "studio-6360464294-56d02.firebaseapp.com",
+            projectId: "studio-6360464294-56d02",
+            storageBucket: "studio-6360464294-56d02.appspot.com",
+            messagingSenderId: "528522157907",
+            appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const container = document.getElementById('transports-container');
+        const noResultsDiv = document.getElementById('no-results');
+
+        // Fonction pour créer une carte de véhicule
+        function createVehicleCard(data, id) {
+            const card = document.createElement('div');
+            card.className = 'vehicle-card';
+
+            // Gestion des photos
+            let firstPhoto = '';
+            let photosCount = 0;
+            if (data.photos && Array.isArray(data.photos) && data.photos.length > 0) {
+                firstPhoto = data.photos[0];
+                photosCount = data.photos.length;
+            } else {
+                firstPhoto = 'https://via.placeholder.com/400x300?text=Photo+indisponible';
+            }
+
+            // Description courte (150 caractères max)
+            const description = data.description 
+                ? (data.description.length > 150 ? data.description.substring(0, 150) + '…' : data.description)
+                : 'Description non disponible';
+
+            // Construction du HTML
+            card.innerHTML = `
+                <div class="card-image">
+                    <img src="${firstPhoto}" alt="${data.titre || 'Véhicule'}" loading="lazy">
+                    ${photosCount > 1 ? `<span class="photo-count"><i class="fas fa-camera"></i> ${photosCount}</span>` : ''}
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">${data.titre || 'Sans titre'}</h3>
+                    <div class="card-price">${data.prix || 'Prix non communiqué'} <span>${data.periode || ''}</span></div>
+                    <div class="card-location"><i class="fas fa-map-marker-alt"></i> ${data.localisation || 'Localisation non précisée'}</div>
+                    <p class="card-description">${description}</p>
+                    
+                    <div class="card-features">
+                        ${data.annee ? `<span class="feature"><i class="fas fa-calendar-alt"></i> ${data.annee}</span>` : ''}
+                        ${data.carburant ? `<span class="feature"><i class="fas fa-gas-pump"></i> ${data.carburant}</span>` : ''}
+                        ${data.transmission ? `<span class="feature"><i class="fas fa-cog"></i> ${data.transmission}</span>` : ''}
+                    </div>
+
+                    <a href="description.html?id=${id}" class="btn-details">Voir détails</a>
+                </div>
+            `;
+            return card;
+        }
+
+        // Fonction principale pour charger les véhicules
+        async function loadVehicules() {
+            try {
+                const q = query(collection(db, "vehicules"), where("status", "==", "active"));
+                const querySnapshot = await getDocs(q);
+
+                container.innerHTML = '';
+
+                if (querySnapshot.empty) {
+                    noResultsDiv.style.display = 'block';
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const card = createVehicleCard(data, doc.id);
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Erreur lors du chargement des véhicules :", error);
+                container.innerHTML = `
+                    <div class="no-results" style="display:block;">
+                        <i class="fas fa-exclamation-triangle" style="color:#dc3545;"></i>
+                        <h2>Erreur de chargement</h2>
+                        <p>Une erreur est survenue. Veuillez réessayer plus tard.</p>
+                        <a href="transport.html" class="btn-primary">Réessayer</a>
+                    </div>
+                `;
+            }
+        }
+
+        loadVehicules();
+    </script>
+
+    <!-- Scripts supplémentaires (traduction, global) si besoin -->
+    <script src="global.js" defer></script>
+    <script src="dalalpro-translate.js" defer></script>
+</body>
+</html>

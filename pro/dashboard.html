@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dalal Sénégal</title>
+    <link rel="stylesheet" href="dashbooard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <a href="#" class="logo">
+                <img src="/logodalal.jpg" alt="Logo Dalal Sénégal" class="logo-img">
+            </a>
+        </div>
+
+        <div class="agency-display">
+            <div class="agency-name" id="agency-name-display">
+                Nom de l'Agence
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <button class="nav-btn active" data-section="mon-agence">
+                <span class="nav-icon">🏢</span>
+                <span>Mon Agence</span>
+            </button>
+            <button class="nav-btn" data-section="reservations">
+                <span class="nav-icon">📅</span>
+                <span>Réservations</span>
+            </button>
+            <button class="nav-btn" data-section="annonces">
+                <span class="nav-icon">📋</span>
+                <span>Mes Annonces</span>
+            </button>
+            <button class="nav-btn" data-section="publier-annonce">
+                <span class="nav-icon">➕</span>
+                <span>Publier une Annonce</span>
+            </button>
+         
+            <button class="nav-btn" data-section="portefeuille">
+                <span class="nav-icon">💰</span>
+                <span>Portefeuille</span>
+            </button>
+            <a class="nav-btn" href="/profil.html">
+                <span class="nav-icon">👤</span>
+                <span>Profil</span>
+            </a>
+            <button class="nav-btn" data-section="support">
+                <span class="nav-icon">🛟</span>
+                <span>Support</span>
+            </button>
+        </nav>
+
+        <div class="logout-section">
+            <button class="btn btn-danger" id="logout-btn">🚪 Déconnexion</button>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+        <header class="header">
+            <div class="page-title">
+                <h1 id="page-title">Mon Agence</h1>
+                <p id="page-subtitle">Tableau de bord principal</p>
+            </div>
+            <div class="header-tools">
+                <div class="date-display" id="current-date"></div>
+            </div>
+        </header>
+
+        <div class="sections-container">
+
+            <!-- MON AGENCE -->
+            <section id="section-mon-agence" class="section active">
+                <h2 class="section-title">Aperçu de l'Agence</h2>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <h3>Nombre de Réservations</h3>
+                        <div class="stat-value" id="stat-reservations">Chargement...</div>
+                    </article>
+                    <article class="stat-card">
+                        <h3>Chiffre d'Affaires</h3>
+                        <div class="stat-value" id="stat-ca">Chargement...</div>
+                    </article>
+                    <article class="stat-card">
+                        <h3>Nombre d'Annonces</h3>
+                        <div class="stat-value" id="stat-annonces">Chargement...</div>
+                    </article>
+                    <article class="stat-card">
+                        <h3>Solde du Compte</h3>
+                        <div class="stat-value" id="stat-solde">Chargement...</div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- RÉSERVATIONS -->
+            <section id="section-reservations" class="section">
+                <h2 class="section-title">Réservations Reçues</h2>
+                <div class="reservations-container">
+                    <div class="empty-state" id="empty-reservations">Aucune réservation à afficher</div>
+                </div>
+            </section>
+
+            <!-- MES ANNONCES -->
+            <section id="section-annonces" class="section">
+                <h2 class="section-title">Mes Annonces Publiées</h2>
+                <div class="annonces-grid">
+                    <div class="empty-state" id="empty-annonces">Aucune annonce publiée</div>
+                </div>
+            </section>
+
+            <!-- PUBLIER ANNONCE -->
+            <section id="section-publier-annonce" class="section">
+                <h2 class="section-title">Publier une Nouvelle Annonce</h2>
+
+                <!-- Formulaire Immobilier -->
+                <form id="form-immobilier" class="form-annonce" style="display:none;">
+                    <h3><i class="fas fa-home"></i> Formulaire Immobilier</h3>
+                    
+                    <!-- Titre -->
+                    <div class="form-group">
+                        <label for="immobilier-titre" class="required">Titre de l'annonce</label>
+                        <input type="text" id="immobilier-titre" placeholder="Ex: Appartement moderne à Dakar">
+                    </div>
+
+                    <!-- Type et Localisation -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="immobilier-type" class="required">Type de bien</label>
+                            <select id="immobilier-type">
+                                <option value="">Sélectionnez un type</option>
+                                <option value="appartement">Appartement</option>
+                                <option value="villa">Villa</option>
+                                <option value="maison">Maison</option>
+                                <option value="studio">Studio</option>
+                                <option value="duplex">Duplex</option>
+                                <option value="bureau">Bureau</option>
+                                <option value="terrain">Terrain</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="immobilier-localisation" class="required">Localisation</label>
+                            <input type="text" id="immobilier-localisation" placeholder="Ex: Dakar, Plateau">
+                        </div>
+                    </div>
+
+                    <!-- Prix et Période -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="immobilier-prix" class="required">Prix (FCFA)</label>
+                            <input type="number" id="immobilier-prix" placeholder="Ex: 150000" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="immobilier-periode" class="required">Période</label>
+                            <select id="immobilier-periode">
+                                <option value="jour">Par jour</option>
+                                <option value="semaine">Par semaine</option>
+                                <option value="mois" selected>Par mois</option>
+                                <option value="an">Par an</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Caractéristiques -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="immobilier-chambres">Chambres</label>
+                            <input type="number" id="immobilier-chambres" min="0" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="immobilier-salles-bain">Salles de bain</label>
+                            <input type="number" id="immobilier-salles-bain" min="0" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="immobilier-surface">Surface (m²)</label>
+                            <input type="number" id="immobilier-surface" min="0" placeholder="Ex: 120">
+                        </div>
+                        <div class="form-group">
+                            <label for="immobilier-etage">Étage</label>
+                            <input type="number" id="immobilier-etage" min="0" placeholder="Ex: 3">
+                        </div>
+                    </div>
+
+                    <!-- Équipements -->
+                    <div class="form-group">
+                        <label>Équipements</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-climatisation" checked>
+                                <span>Climatisation</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-parking">
+                                <span>Parking</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-balcon">
+                                <span>Balcon</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-jardin">
+                                <span>Jardin</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-meuble">
+                                <span>Meublé</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-ascenseur">
+                                <span>Ascenseur</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="immobilier-description" class="required">Description</label>
+                        <textarea id="immobilier-description" rows="5" placeholder="Décrivez votre bien immobilier..."></textarea>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="immobilier-telephone" class="required">Téléphone</label>
+                            <input type="tel" id="immobilier-telephone" placeholder="Ex: +221 77 123 45 67">
+                        </div>
+                        <div class="form-group">
+                            <label for="immobilier-email">Email</label>
+                            <input type="email" id="immobilier-email" placeholder="Ex: contact@example.com">
+                        </div>
+                    </div>
+
+                    <!-- Upload Images -->
+                    <div class="upload-container">
+                        <label class="required">Photos du bien</label>
+                        <div class="upload-area" id="immobilier-upload-area">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">
+                                Cliquez ou glissez-déposez vos images ici
+                            </div>
+                            <div class="upload-hint">
+                                JPG, PNG, WebP (max. 10 images, 5MB par image)
+                            </div>
+                            <input type="file" id="immobilier-images" class="upload-input" multiple accept="image/*">
+                        </div>
+                        <div class="preview-container" id="immobilier-preview"></div>
+                        <div class="image-counter">
+                            <span id="immobilier-image-count">0</span> / 10 images sélectionnées
+                        </div>
+                    </div>
+
+                    <!-- Bouton Submit -->
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Publier l'annonce
+                    </button>
+                </form>
+
+                <!-- Formulaire Véhicule -->
+                <form id="form-transport" class="form-annonce" style="display:none;">
+                    <h3><i class="fas fa-car"></i> Formulaire Véhicule</h3>
+                    
+                    <!-- Titre -->
+                    <div class="form-group">
+                        <label for="vehicule-titre" class="required">Titre de l'annonce</label>
+                        <input type="text" id="vehicule-titre" placeholder="Ex: Toyota RAV4 2023">
+                    </div>
+
+                    <!-- Catégorie et Localisation -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-categorie" class="required">Catégorie</label>
+                            <select id="vehicule-categorie">
+                                <option value="">Sélectionnez une catégorie</option>
+                                <option value="voiture">Voiture</option>
+                                <option value="moto">Moto</option>
+                                <option value="camion">Camion</option>
+                                <option value="bus">Bus</option>
+                                <option value="utilitaire">Utilitaire</option>
+                                <option value="suv">SUV / 4x4</option>
+                                <option value="luxe">Voiture de luxe</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicule-localisation" class="required">Localisation</label>
+                            <input type="text" id="vehicule-localisation" placeholder="Ex: Dakar, Almadies">
+                        </div>
+                    </div>
+
+                    <!-- Prix et Marque -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-prix" class="required">Prix par jour (FCFA)</label>
+                            <input type="number" id="vehicule-prix" placeholder="Ex: 25000" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicule-marque">Marque</label>
+                            <input type="text" id="vehicule-marque" placeholder="Ex: Toyota">
+                        </div>
+                    </div>
+
+                    <!-- Modèle et Année -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-modele">Modèle</label>
+                            <input type="text" id="vehicule-modele" placeholder="Ex: RAV4">
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicule-annee">Année</label>
+                            <input type="number" id="vehicule-annee" min="1900" max="2024" placeholder="Ex: 2023">
+                        </div>
+                    </div>
+
+                    <!-- Détails Techniques -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-carburant">Carburant</label>
+                            <select id="vehicule-carburant">
+                                <option value="essence">Essence</option>
+                                <option value="diesel">Diesel</option>
+                                <option value="electrique">Électrique</option>
+                                <option value="hybride">Hybride</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicule-transmission">Transmission</label>
+                            <select id="vehicule-transmission">
+                                <option value="manuelle">Manuelle</option>
+                                <option value="automatique">Automatique</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicule-places">Places</label>
+                            <input type="number" id="vehicule-places" min="1" value="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicule-kilometrage">Kilométrage</label>
+                            <input type="number" id="vehicule-kilometrage" min="0" placeholder="Ex: 50000">
+                        </div>
+                    </div>
+
+                    <!-- Équipements -->
+                    <div class="form-group">
+                        <label>Équipements</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-climatisation" checked>
+                                <span>Climatisation</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-gps">
+                                <span>GPS</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-bluetooth">
+                                <span>Bluetooth</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-cam-recul">
+                                <span>Caméra de recul</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-airbags">
+                                <span>Airbags</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-abs">
+                                <span>ABS</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="vehicule-description" class="required">Description</label>
+                        <textarea id="vehicule-description" rows="5" placeholder="Décrivez votre véhicule..."></textarea>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-telephone" class="required">Téléphone</label>
+                            <input type="tel" id="vehicule-telephone" placeholder="Ex: +221 77 123 45 67">
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicule-email">Email</label>
+                            <input type="email" id="vehicule-email" placeholder="Ex: contact@example.com">
+                        </div>
+                    </div>
+
+                    <!-- Upload Images -->
+                    <div class="upload-container">
+                        <label class="required">Photos du véhicule</label>
+                        <div class="upload-area" id="vehicule-upload-area">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">
+                                Cliquez ou glissez-déposez vos images ici
+                            </div>
+                            <div class="upload-hint">
+                                JPG, PNG, WebP (max. 10 images, 5MB par image)
+                            </div>
+                            <input type="file" id="vehicule-images" class="upload-input" multiple accept="image/*">
+                        </div>
+                        <div class="preview-container" id="vehicule-preview"></div>
+                        <div class="image-counter">
+                            <span id="vehicule-image-count">0</span> / 10 images sélectionnées
+                        </div>
+                    </div>
+
+                    <!-- Bouton Submit -->
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Publier l'annonce
+                    </button>
+                </form>
+
+                <!-- Formulaire Services -->
+                <form id="form-services" class="form-annonce" style="display:none;">
+                    <h3><i class="fas fa-concierge-bell"></i> Formulaire Services Touristiques</h3>
+                    
+                    <!-- Titre -->
+                    <div class="form-group">
+                        <label for="service-titre" class="required">Titre du service</label>
+                        <input type="text" id="service-titre" placeholder="Ex: Guide touristique à Dakar">
+                    </div>
+
+                    <!-- Catégorie -->
+                    <div class="form-group">
+                        <label for="service-categorie" class="required">Catégorie</label>
+                        <select id="service-categorie">
+                            <option value="">Sélectionnez une catégorie</option>
+                            <option value="guide">Guide touristique</option>
+                            <option value="excursion">Excursion / Découverte</option>
+                            <option value="evenement">Événement / Loisirs</option>
+                            <option value="restauration">Restauration</option>
+                            <option value="culture">Culture / Patrimoine</option>
+                            <option value="autre">Autre service</option>
+                        </select>
+                    </div>
+
+                    <!-- Localisation -->
+                    <div class="form-group">
+                        <label for="service-localisation" class="required">Localisation</label>
+                        <input type="text" id="service-localisation" placeholder="Ex: Dakar, Saint-Louis, Saly">
+                    </div>
+
+                    <!-- Prix et Durée -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service-prix" class="required">Prix (FCFA)</label>
+                            <input type="number" id="service-prix" placeholder="Ex: 15000" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="service-duree">Durée du service</label>
+                            <input type="text" id="service-duree" placeholder="Ex: 2 heures, 1 journée">
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="service-description" class="required">Description</label>
+                        <textarea id="service-description" rows="5" placeholder="Décrivez clairement votre service..."></textarea>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service-phone" class="required">Téléphone</label>
+                            <input type="tel" id="service-phone" placeholder="+221 77 000 00 00">
+                        </div>
+                        <div class="form-group">
+                            <label for="service-email">Email (optionnel)</label>
+                            <input type="email" id="service-email" placeholder="contact@exemple.com">
+                        </div>
+                    </div>
+
+                    <!-- Bouton Submit -->
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Publier le service
+                    </button>
+                </form>
+            </section>
+
+         
+
+            <!-- PORTEFEUILLE -->
+            <section id="section-portefeuille" class="section">
+                <h2 class="section-title">Mon Portefeuille</h2>
+                <div>
+                    <h3>Solde actuel</h3>
+                    <p id="wallet-balance">Chargement...</p>
+                    <button id="withdraw-btn">Demander un retrait</button>
+                </div>
+            </section>
+
+            <!-- SUPPORT -->
+         <section id="section-support" class="section">
+    <h2 class="section-title">Support Dalal Sénégal</h2>
+
+    <form id="support-form">
+        <label for="agency-name">Nom de l’agence</label>
+        <input 
+            type="text" 
+            id="agency-name" 
+            placeholder="Nom de votre agence" 
+            required
+        >
+
+        <label for="agency-phone">Numéro de téléphone</label>
+        <input 
+            type="tel" 
+            id="agency-phone" 
+            placeholder="+221 77 000 00 00" 
+            required
+        >
+
+        <label for="support-message">Message</label>
+        <textarea 
+            id="support-message" 
+            placeholder="Expliquez votre problème ou votre demande"
+            required
+        ></textarea>
+
+        <button type="submit">Envoyer le message</button>
+    </form>
+</section>
+
+
+        </div>
+    </main>
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- CSS additionnel pour les formulaires -->
+    <style>
+        .form-annonce {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        label.required::after {
+            content: " *";
+            color: #e53935;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #065f45;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(6,95,69,0.1);
+        }
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .upload-container {
+            margin: 25px 0;
+        }
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #065f45;
+            background-color: rgba(6,95,69,0.05);
+        }
+        .upload-icon {
+            font-size: 40px;
+            color: #065f45;
+            margin-bottom: 10px;
+        }
+        .upload-text {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .upload-hint {
+            font-size: 12px;
+            color: #777;
+        }
+        .upload-input {
+            display: none;
+        }
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .preview-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .preview-remove {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e53935;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .image-counter {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin: 10px 0;
+        }
+        .submit-btn {
+            background: #065f45;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: #054833;
+        }
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+
+    <!-- DASHBOARD JS -->
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

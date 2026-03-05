@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="information.pageTitle">Informations - Dalal Sénégal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+       <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2E5E4E;
+            --secondary: #E1C85C;
+            --accent: #E1C85C;
+            --white: #FFFFFF;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 50px rgba(46, 94, 78, 0.15);
+            --gradient-primary: linear-gradient(135deg, #2E5E4E 0%, #1e4a3a 100%);
+            --gradient-secondary: linear-gradient(135deg, #E1C85C 0%, #D4AF37 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animations globales */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(46, 94, 78, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(46, 94, 78, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(46, 94, 78, 0);
+            }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 0 50px;
+        }
+
+        /* Header moderne */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 5%;
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .logo img {
+            height: clamp(40px, 8vw, 50px);
+            width: auto;
+            transition: all 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        /* Bouton Retour amélioré */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .back-btn:hover {
+            color: var(--white);
+            transform: translateX(-5px);
+        }
+
+        .back-btn:hover::before {
+            left: 0;
+        }
+
+        /* Page Title avec animation */
+        .page-title {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .page-title h1 {
+            font-size: 3.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+
+        .page-title p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Grid de liens moderne */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .link-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-secondary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .link-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .link-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--white);
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .link-card:hover .link-icon {
+            transform: scale(1.1) rotate(5deg);
+            animation: pulse 2s infinite;
+        }
+
+        .link-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .link-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Boutons de liens améliorés */
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(46, 94, 78, 0.3);
+        }
+
+        .link-btn:hover::before {
+            left: 0;
+        }
+
+        /* Footer moderne */
+        footer {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-secondary);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: var(--white);
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+            transition: padding-left 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+            padding-left: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            color: var(--primary);
+        }
+
+        .social-links a:hover::before {
+            left: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Effets de particules décoratives */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        /* Media Queries améliorés */
+        @media (max-width: 1024px) {
+            .links-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 90px 0 40px;
+            }
+
+            .page-title h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-title p {
+                font-size: 1.1rem;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .link-card {
+                padding: 30px 25px;
+            }
+
+            .link-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+
+            .link-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .link-btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+
+            .back-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 80px 0 30px;
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .page-title p {
+                font-size: 1rem;
+            }
+
+            .link-card {
+                padding: 25px 20px;
+            }
+
+            .footer-content {
+                gap: 30px;
+            }
+
+            .shape {
+                display: none; /* Masquer les formes sur mobile pour les performances */
+            }
+        }
+
+        @media (max-width: 360px) {
+            .page-title h1 {
+                font-size: 1.8rem;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .link-card {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Effets de fond décoratifs -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://imagesend.fr/uploads/20260304/b65dacf3269782ee326d565e9f35d991466d6146.png" alt="Logo Dalal Sénégal" data-i18n-alt="information.logoAlt">
+
+            </div>
+            
+            <a href="/code/index.html" class="back-btn" data-i18n="information.backButton">
+                <i class="fas fa-arrow-left"></i>
+                Retour 
+            </a>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="container">
+        <div class="page-title">
+            <h1 data-i18n="information.mainTitle">Informations</h1>
+            <p data-i18n="information.subtitle">Découvrez tous nos services supplémentaires et ressources pour optimiser votre expérience avec Dalal Sénégal</p>
+        </div>
+
+        <div class="links-grid">
+      
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3 data-i18n="information.cards.partners.title">Partenaires</h3>
+                <p data-i18n="information.cards.partners.description">Découvrez notre réseau de partenaires de confiance à travers tout le Sénégal.</p>
+                <a href="/pro/parrtenaire.html" class="link-btn" data-i18n="information.cards.partners.button">
+                    Voir les partenaires
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <!-- À propos -->
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <h3 data-i18n="information.cards.about.title">À propos de nous</h3>
+                <p data-i18n="information.cards.about.description">Notre histoire, notre mission et les valeurs qui nous animent depuis le début de cette aventure.</p>
+                <a href="/code/Apropos.html" class="link-btn" data-i18n="information.cards.about.button">
+                    Notre histoire
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Nous contacter -->
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3 data-i18n="information.cards.contact.title">Nous contacter</h3>
+                <p data-i18n="information.cards.contact.description">Une question spécifique ? Notre équipe dédiée vous répond dans les plus brefs délais.</p>
+                <a href="/code/contact.html" class="link-btn" data-i18n="information.cards.contact.button">
+                    Nous écrire
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Paramètres -->
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h3 data-i18n="information.cards.settings.title">Paramètres</h3>
+                <p data-i18n="information.cards.settings.description">Personnalisez votre expérience utilisateur selon vos préférences et besoins spécifiques.</p>
+                <a href="#" class="link-btn" data-i18n="information.cards.settings.button">
+                    Configurer
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- FAQ -->
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h3 data-i18n="information.cards.help.title">Centre d'aide</h3>
+                <p data-i18n="information.cards.help.description">Retrouvez toutes les réponses à vos questions dans notre base de connaissances complète.</p>
+                <a href="/" class="link-btn" data-i18n="information.cards.help.button">
+                    Voir l'aide
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Blog -->
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-blog"></i>
+                </div>
+                <h3 data-i18n="information.cards.blog.title">Blog & Actualités</h3>
+                <p data-i18n="information.cards.blog.description">Actualités, conseils voyage et articles exclusifs sur la découverte du Sénégal authentique.</p>
+                <a href="#" class="link-btn" data-i18n="information.cards.blog.button">
+                    Lire le blog
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+          
+
+            <!-- Carrières -->
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 data-i18n="information.cards.careers.title">Carrières</h3>
+                <p data-i18n="information.cards.careers.description">Rejoignez une équipe passionnée et participez à notre mission de promotion du tourisme sénégalais.</p>
+                <a href="#" class="link-btn" data-i18n="information.cards.careers.button">
+                    Voir les offres
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-i18n="footer.aboutTitle">Dalal Sénégal</h3>
+                    <p data-i18n="footer.aboutDescription">Votre partenaire privilégié pour découvrir les trésors cachés du Sénégal avec authenticité et expertise.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Suivez-nous sur Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Suivez-nous sur Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Suivez-nous sur Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Suivez-nous sur YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.navigationTitle">Navigation</h3>
+                    <ul>
+                        <li><a href="index.html#logement" data-i18n="footer.nav.accommodation">Hébergements</a></li>
+                        <li><a href="index.html#transport" data-i18n="footer.nav.transportation">Transports</a></li>
+                        <li><a href="index.html#decouverte" data-i18n="footer.nav.activities">Activités</a></li>
+                        <li><a href="index.html#contact" data-i18n="footer.nav.quickContact">Contact rapide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.supportTitle">Support</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dalal-senegal.com</li>
+                        <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                        <li><i class="fas fa-clock"></i> Lun - Ven: 8h - 18h</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2023 Dalal Sénégal. Tous droits réservés. | Conçu avec passion pour le Sénégal</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation des cartes avec délai
+            const cards = document.querySelectorAll('.link-card');
+            
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(40px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+
+            // Effet de header au scroll
+            const header = document.querySelector('header');
+            let lastScrollY = window.scrollY;
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+                }
+
+                lastScrollY = window.scrollY;
+            });
+
+            // Animation des icônes au survol
+            document.querySelectorAll('.link-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.link-icon');
+                    icon.style.transform = 'scale(1.1) rotate(5deg)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.link-icon');
+                    icon.style.transform = 'scale(1) rotate(0)';
+                });
+            });
+
+            // Gestion des clics sur les boutons
+            document.querySelectorAll('.link-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#' || this.getAttribute('href') === '/') {
+                        e.preventDefault();
+                        const cardTitle = this.closest('.link-card').querySelector('h3').textContent;
+                        
+                        // Effet de confirmation visuelle
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 200);
+                        
+                        console.log(`Navigation vers: ${cardTitle}`);
+                    }
+                });
+            });
+        });
+
+        // Animation des formes flottantes
+        function createFloatingShapes() {
+            const shapesContainer = document.querySelector('.floating-shapes');
+            const shapesCount = 8;
+            
+            for (let i = 0; i < shapesCount; i++) {
+                const shape = document.createElement('div');
+                shape.className = 'shape';
+                
+                // Propriétés aléatoires
+                const size = Math.random() * 60 + 20;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 20 + 15;
+                
+                shape.style.width = `${size}px`;
+                shape.style.height = `${size}px`;
+                shape.style.left = `${left}%`;
+                shape.style.top = `${top}%`;
+                shape.style.animationDelay = `-${delay}s`;
+                shape.style.animationDuration = `${duration}s`;
+                shape.style.opacity = Math.random() * 0.1 + 0.05;
+                shape.style.background = i % 2 === 0 ? 'var(--primary)' : 'var(--secondary)';
+                
+                shapesContainer.appendChild(shape);
+            }
+        }
+
+        // Initialiser les formes au chargement
+        window.addEventListener('load', createFloatingShapes);
+    </script>
+      <script src="/script/global.js"></script>
+      <script src="/script/dalalpro-translate.js"></script>
+
+</body>
+</html>

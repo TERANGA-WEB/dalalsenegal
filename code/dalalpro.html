@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="dalalproForm.pageTitle">Dalal Pro - Formulaire Immobiliers & Véhicules</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <link rel="stylesheet" href="dalalpro.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">DP</div>
+                    <div class="logo-text" data-i18n="dalalproForm.logo">Dalal<span>Administration</span></div>
+                </div>
+                <div>
+                    <h1 data-i18n="dalalproForm.mainTitle">Formulaire de Publication</h1>
+                    <p style="color: var(--gray); margin-top: 5px;" data-i18n="dalalproForm.subtitle">Publiez vos annonces immobilières et véhicules</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION DES FORMULAIRES -->
+    <div class="container">
+        <div class="form-nav">
+            <button class="form-tab active" data-form="immobilier">
+                <i class="fas fa-home"></i>
+                <span data-i18n="dalalproForm.tabs.realEstate">Immobilier</span>
+            </button>
+            <button class="form-tab" data-form="vehicule">
+                <i class="fas fa-car"></i>
+                <span data-i18n="dalalproForm.tabs.vehicle">Véhicule</span>
+            </button>
+        </div>
+
+        <!-- FORMULAIRE IMMOBILIER -->
+        <div id="form-immobilier" class="form-container active">
+            <div class="form-card">
+                <h2 class="form-title">
+                    <i class="fas fa-building"></i>
+                    <span data-i18n="dalalproForm.realEstate.title">Formulaire Immobilier</span>
+                </h2>
+
+                <form id="immobilier-form">
+                    <!-- Titre -->
+                    <div class="form-group">
+                        <label for="immobilier-titre" class="required" data-i18n="dalalproForm.realEstate.labels.title">Titre de l'annonce</label>
+                        <input type="text" 
+                               id="immobilier-titre" 
+                               class="form-control" 
+                               placeholder="Ex: Appartement moderne à Dakar"
+                               data-i18n-placeholder="dalalproForm.realEstate.placeholders.title">
+                        <div class="error-message" id="immobilier-titre-error"></div>
+                    </div>
+
+                    <!-- Type et Localisation -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="immobilier-type" class="required" data-i18n="dalalproForm.realEstate.labels.propertyType">Type de bien</label>
+                            <select id="immobilier-type" class="form-control">
+                                <option value="" data-i18n="dalalproForm.realEstate.options.selectType">Sélectionnez un type</option>
+                                <option value="appartement" data-i18n="dalalproForm.realEstate.options.apartment">Appartement</option>
+                                <option value="villa" data-i18n="dalalproForm.realEstate.options.villa">Villa</option>
+                                <option value="maison" data-i18n="dalalproForm.realEstate.options.house">Maison</option>
+                                <option value="studio" data-i18n="dalalproForm.realEstate.options.studio">Studio</option>
+                                <option value="duplex" data-i18n="dalalproForm.realEstate.options.duplex">Duplex</option>
+                                <option value="bureau" data-i18n="dalalproForm.realEstate.options.office">Bureau</option>
+                                <option value="terrain" data-i18n="dalalproForm.realEstate.options.land">Terrain</option>
+                            </select>
+                            <div class="error-message" id="immobilier-type-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="immobilier-localisation" class="required" data-i18n="dalalproForm.realEstate.labels.location">Localisation</label>
+                            <input type="text" 
+                                   id="immobilier-localisation" 
+                                   class="form-control" 
+                                   placeholder="Ex: Dakar, Plateau"
+                                   data-i18n-placeholder="dalalproForm.realEstate.placeholders.location">
+                            <div class="error-message" id="immobilier-localisation-error"></div>
+                        </div>
+                    </div>
+
+                    <!-- Prix et Période -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="immobilier-prix" class="required" data-i18n="dalalproForm.realEstate.labels.price">Prix (FCFA)</label>
+                            <input type="number" 
+                                   id="immobilier-prix" 
+                                   class="form-control" 
+                                   placeholder="Ex: 150000" 
+                                   min="0"
+                                   data-i18n-placeholder="dalalproForm.realEstate.placeholders.price">
+                            <div class="error-message" id="immobilier-prix-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="immobilier-periode" class="required" data-i18n="dalalproForm.realEstate.labels.period">Période</label>
+                            <select id="immobilier-periode" class="form-control">
+                                <option value="jour" data-i18n="dalalproForm.realEstate.options.perDay">Par jour</option>
+                                <option value="semaine" data-i18n="dalalproForm.realEstate.options.perWeek">Par semaine</option>
+                                <option value="mois" selected data-i18n="dalalproForm.realEstate.options.perMonth">Par mois</option>
+                                <option value="an" data-i18n="dalalproForm.realEstate.options.perYear">Par an</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Caractéristiques -->
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <label for="immobilier-chambres" data-i18n="dalalproForm.realEstate.labels.bedrooms">Chambres</label>
+                            <input type="number" id="immobilier-chambres" class="form-control" min="0" value="1">
+                        </div>
+                        <div class="feature-item">
+                            <label for="immobilier-salles-bain" data-i18n="dalalproForm.realEstate.labels.bathrooms">Salles de bain</label>
+                            <input type="number" id="immobilier-salles-bain" class="form-control" min="0" value="1">
+                        </div>
+                        <div class="feature-item">
+                            <label for="immobilier-surface" data-i18n="dalalproForm.realEstate.labels.area">Surface (m²)</label>
+                            <input type="number" 
+                                   id="immobilier-surface" 
+                                   class="form-control" 
+                                   min="0" 
+                                   placeholder="Ex: 120"
+                                   data-i18n-placeholder="dalalproForm.realEstate.placeholders.area">
+                        </div>
+                        <div class="feature-item">
+                            <label for="immobilier-etage" data-i18n="dalalproForm.realEstate.labels.floor">Étage</label>
+                            <input type="number" 
+                                   id="immobilier-etage" 
+                                   class="form-control" 
+                                   min="0" 
+                                   placeholder="Ex: 3"
+                                   data-i18n-placeholder="dalalproForm.realEstate.placeholders.floor">
+                        </div>
+                    </div>
+
+                    <!-- Équipements -->
+                    <div class="form-group">
+                        <label data-i18n="dalalproForm.realEstate.labels.equipment">Équipements</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-climatisation" checked>
+                                <span data-i18n="dalalproForm.realEstate.equipment.airConditioning">Climatisation</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-parking">
+                                <span data-i18n="dalalproForm.realEstate.equipment.parking">Parking</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-balcon">
+                                <span data-i18n="dalalproForm.realEstate.equipment.balcony">Balcon</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-jardin">
+                                <span data-i18n="dalalproForm.realEstate.equipment.garden">Jardin</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-meuble">
+                                <span data-i18n="dalalproForm.realEstate.equipment.furnished">Meublé</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="immobilier-ascenseur">
+                                <span data-i18n="dalalproForm.realEstate.equipment.elevator">Ascenseur</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="immobilier-description" class="required" data-i18n="dalalproForm.realEstate.labels.description">Description</label>
+                        <textarea id="immobilier-description" 
+                                  class="form-control" 
+                                  rows="5" 
+                                  placeholder="Décrivez votre bien immobilier..."
+                                  data-i18n-placeholder="dalalproForm.realEstate.placeholders.description"></textarea>
+                        <div class="error-message" id="immobilier-description-error"></div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="immobilier-telephone" class="required" data-i18n="dalalproForm.realEstate.labels.phone">Téléphone</label>
+                            <input type="tel" 
+                                   id="immobilier-telephone" 
+                                   class="form-control" 
+                                   placeholder="Ex: +221 77 123 45 67"
+                                   data-i18n-placeholder="dalalproForm.realEstate.placeholders.phone">
+                            <div class="error-message" id="immobilier-telephone-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="immobilier-email" data-i18n="dalalproForm.realEstate.labels.email">Email</label>
+                            <input type="email" 
+                                   id="immobilier-email" 
+                                   class="form-control" 
+                                   placeholder="Ex: contact@example.com"
+                                   data-i18n-placeholder="dalalproForm.realEstate.placeholders.email">
+                            <div class="error-message" id="immobilier-email-error"></div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Images -->
+                    <div class="upload-container">
+                        <label class="required" data-i18n="dalalproForm.realEstate.labels.photos">Photos du bien</label>
+                        <div class="upload-area" id="immobilier-upload-area">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text" data-i18n="dalalproForm.upload.uploadText">
+                                Cliquez ou glissez-déposez vos images ici
+                            </div>
+                            <div class="upload-hint" data-i18n="dalalproForm.upload.uploadHint">
+                                JPG, PNG, WebP (max. 10 images, 5MB par image)
+                            </div>
+                            <input type="file" id="immobilier-images" class="upload-input" multiple accept="image/*">
+                        </div>
+
+                        <!-- Preview Container -->
+                        <div class="preview-container" id="immobilier-preview"></div>
+
+                        <!-- Image Counter -->
+                        <div class="image-counter">
+                            <span id="immobilier-image-count">0</span> <span data-i18n="dalalproForm.upload.imageCounter">/ 10 images sélectionnées</span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="upload-progress-container" id="immobilier-progress">
+                            <div class="upload-progress">
+                                <div class="upload-progress-bar" id="immobilier-progress-bar"></div>
+                            </div>
+                            <div class="upload-progress-text" id="immobilier-progress-text"></div>
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="message" id="immobilier-message"></div>
+
+                    <!-- Bouton Submit -->
+                    <button type="submit" class="submit-btn" id="immobilier-submit">
+                        <span data-i18n="dalalproForm.realEstate.submitButton">Publier l'annonce</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FORMULAIRE VÉHICULE -->
+        <div id="form-vehicule" class="form-container">
+            <div class="form-card">
+                <h2 class="form-title">
+                    <i class="fas fa-car"></i>
+                    <span data-i18n="dalalproForm.vehicle.title">Formulaire Véhicule</span>
+                </h2>
+
+                <form id="vehicule-form">
+                    <!-- Titre -->
+                    <div class="form-group">
+                        <label for="vehicule-titre" class="required" data-i18n="dalalproForm.vehicle.labels.title">Titre de l'annonce</label>
+                        <input type="text" 
+                               id="vehicule-titre" 
+                               class="form-control" 
+                               placeholder="Ex: Toyota RAV4 2023"
+                               data-i18n-placeholder="dalalproForm.vehicle.placeholders.title">
+                        <div class="error-message" id="vehicule-titre-error"></div>
+                    </div>
+
+                    <!-- Catégorie et Localisation -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-categorie" class="required" data-i18n="dalalproForm.vehicle.labels.category">Catégorie</label>
+                            <select id="vehicule-categorie" class="form-control">
+                                <option value="" data-i18n="dalalproForm.vehicle.options.selectCategory">Sélectionnez une catégorie</option>
+                                <option value="voiture" data-i18n="dalalproForm.vehicle.options.car">Voiture</option>
+                                <option value="moto" data-i18n="dalalproForm.vehicle.options.motorcycle">Moto</option>
+                                <option value="camion" data-i18n="dalalproForm.vehicle.options.truck">Camion</option>
+                                <option value="bus" data-i18n="dalalproForm.vehicle.options.bus">Bus</option>
+                                <option value="utilitaire" data-i18n="dalalproForm.vehicle.options.utility">Utilitaire</option>
+                                <option value="suv" data-i18n="dalalproForm.vehicle.options.suv">SUV / 4x4</option>
+                                <option value="luxe" data-i18n="dalalproForm.vehicle.options.luxury">Voiture de luxe</option>
+                            </select>
+                            <div class="error-message" id="vehicule-categorie-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicule-localisation" class="required" data-i18n="dalalproForm.vehicle.labels.location">Localisation</label>
+                            <input type="text" 
+                                   id="vehicule-localisation" 
+                                   class="form-control" 
+                                   placeholder="Ex: Dakar, Almadies"
+                                   data-i18n-placeholder="dalalproForm.vehicle.placeholders.location">
+                            <div class="error-message" id="vehicule-localisation-error"></div>
+                        </div>
+                    </div>
+
+                    <!-- Prix et Période -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-prix" class="required" data-i18n="dalalproForm.vehicle.labels.price">Prix par jour (FCFA)</label>
+                            <input type="number" 
+                                   id="vehicule-prix" 
+                                   class="form-control" 
+                                   placeholder="Ex: 25000" 
+                                   min="0"
+                                   data-i18n-placeholder="dalalproForm.vehicle.placeholders.price">
+                            <div class="error-message" id="vehicule-prix-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicule-marque" data-i18n="dalalproForm.vehicle.labels.brand">Marque</label>
+                            <input type="text" 
+                                   id="vehicule-marque" 
+                                   class="form-control" 
+                                   placeholder="Ex: Toyota"
+                                   data-i18n-placeholder="dalalproForm.vehicle.placeholders.brand">
+                        </div>
+                    </div>
+
+                    <!-- Caractéristiques -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-modele" data-i18n="dalalproForm.vehicle.labels.model">Modèle</label>
+                            <input type="text" 
+                                   id="vehicule-modele" 
+                                   class="form-control" 
+                                   placeholder="Ex: RAV4"
+                                   data-i18n-placeholder="dalalproForm.vehicle.placeholders.model">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicule-annee" data-i18n="dalalproForm.vehicle.labels.year">Année</label>
+                            <input type="number" 
+                                   id="vehicule-annee" 
+                                   class="form-control" 
+                                   min="1900" 
+                                   max="2024" 
+                                   placeholder="Ex: 2023"
+                                   data-i18n-placeholder="dalalproForm.vehicle.placeholders.year">
+                        </div>
+                    </div>
+
+                    <!-- Détails Techniques -->
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <label for="vehicule-carburant" data-i18n="dalalproForm.vehicle.labels.fuel">Carburant</label>
+                            <select id="vehicule-carburant" class="form-control">
+                                <option value="essence" data-i18n="dalalproForm.vehicle.options.petrol">Essence</option>
+                                <option value="diesel" data-i18n="dalalproForm.vehicle.options.diesel">Diesel</option>
+                                <option value="electrique" data-i18n="dalalproForm.vehicle.options.electric">Électrique</option>
+                                <option value="hybride" data-i18n="dalalproForm.vehicle.options.hybrid">Hybride</option>
+                            </select>
+                        </div>
+                        <div class="feature-item">
+                            <label for="vehicule-transmission" data-i18n="dalalproForm.vehicle.labels.transmission">Transmission</label>
+                            <select id="vehicule-transmission" class="form-control">
+                                <option value="manuelle" data-i18n="dalalproForm.vehicle.options.manual">Manuelle</option>
+                                <option value="automatique" data-i18n="dalalproForm.vehicle.options.automatic">Automatique</option>
+                            </select>
+                        </div>
+                        <div class="feature-item">
+                            <label for="vehicule-places" data-i18n="dalalproForm.vehicle.labels.seats">Places</label>
+                            <input type="number" id="vehicule-places" class="form-control" min="1" value="5">
+                        </div>
+                        <div class="feature-item">
+                            <label for="vehicule-kilometrage" data-i18n="dalalproForm.vehicle.labels.mileage">Kilométrage</label>
+                            <input type="number" 
+                                   id="vehicule-kilometrage" 
+                                   class="form-control" 
+                                   min="0" 
+                                   placeholder="Ex: 50000"
+                                   data-i18n-placeholder="dalalproForm.vehicle.placeholders.mileage">
+                        </div>
+                    </div>
+
+                    <!-- Équipements -->
+                    <div class="form-group">
+                        <label data-i18n="dalalproForm.vehicle.labels.equipment">Équipements</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-climatisation" checked>
+                                <span data-i18n="dalalproForm.vehicle.equipment.airConditioning">Climatisation</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-gps">
+                                <span data-i18n="dalalproForm.vehicle.equipment.gps">GPS</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-bluetooth">
+                                <span data-i18n="dalalproForm.vehicle.equipment.bluetooth">Bluetooth</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-cam-recul">
+                                <span data-i18n="dalalproForm.vehicle.equipment.rearCamera">Caméra de recul</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-airbags">
+                                <span data-i18n="dalalproForm.vehicle.equipment.airbags">Airbags</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="vehicule-abs">
+                                <span data-i18n="dalalproForm.vehicle.equipment.abs">ABS</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="vehicule-description" class="required" data-i18n="dalalproForm.vehicle.labels.description">Description</label>
+                        <textarea id="vehicule-description" 
+                                  class="form-control" 
+                                  rows="5" 
+                                  placeholder="Décrivez votre véhicule..."
+                                  data-i18n-placeholder="dalalproForm.vehicle.placeholders.description"></textarea>
+                        <div class="error-message" id="vehicule-description-error"></div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicule-telephone" class="required" data-i18n="dalalproForm.vehicle.labels.phone">Téléphone</label>
+                            <input type="tel" 
+                                   id="vehicule-telephone" 
+                                   class="form-control" 
+                                   placeholder="Ex: +221 77 123 45 67"
+                                   data-i18n-placeholder="dalalproForm.vehicle.placeholders.phone">
+                            <div class="error-message" id="vehicule-telephone-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicule-email" data-i18n="dalalproForm.vehicle.labels.email">Email</label>
+                            <input type="email" 
+                                   id="vehicule-email" 
+                                   class="form-control" 
+                                   placeholder="Ex: contact@example.com"
+                                   data-i18n-placeholder="dalalproForm.vehicle.placeholders.email">
+                            <div class="error-message" id="vehicule-email-error"></div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Images -->
+                    <div class="upload-container">
+                        <label class="required" data-i18n="dalalproForm.vehicle.labels.photos">Photos du véhicule</label>
+                        <div class="upload-area" id="vehicule-upload-area">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text" data-i18n="dalalproForm.upload.uploadText">
+                                Cliquez ou glissez-déposez vos images ici
+                            </div>
+                            <div class="upload-hint" data-i18n="dalalproForm.upload.uploadHint">
+                                JPG, PNG, WebP (max. 10 images, 5MB par image)
+                            </div>
+                            <input type="file" id="vehicule-images" class="upload-input" multiple accept="image/*">
+                        </div>
+
+                        <!-- Preview Container -->
+                        <div class="preview-container" id="vehicule-preview"></div>
+
+                        <!-- Image Counter -->
+                        <div class="image-counter">
+                            <span id="vehicule-image-count">0</span> <span data-i18n="dalalproForm.upload.imageCounter">/ 10 images sélectionnées</span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="upload-progress-container" id="vehicule-progress">
+                            <div class="upload-progress">
+                                <div class="upload-progress-bar" id="vehicule-progress-bar"></div>
+                            </div>
+                            <div class="upload-progress-text" id="vehicule-progress-text"></div>
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="message" id="vehicule-message"></div>
+
+                    <!-- Bouton Submit -->
+                    <button type="submit" class="submit-btn" id="vehicule-submit">
+                        <span data-i18n="dalalproForm.vehicle.submitButton">Publier l'annonce</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORMULAIRE SERVICE -->
+<div id="form-service" class="form-container" style="display:none;">
+  <div class="form-card">
+    <h2 class="form-title">
+      <i class="fas fa-concierge-bell"></i>
+      Publier un service touristique
+    </h2>
+
+    <form id="service-form">
+
+      <!-- Titre -->
+      <div class="form-group">
+        <label for="service-titre" class="required">Titre du service</label>
+        <input type="text" id="service-titre" class="form-control"
+               placeholder="Ex : Guide touristique à Dakar" required>
+      </div>
+
+      <!-- Catégorie -->
+      <div class="form-group">
+        <label for="service-categorie" class="required">Catégorie</label>
+        <select id="service-categorie" class="form-control" required>
+          <option value="">Sélectionnez une catégorie</option>
+          <option value="guide">Guide touristique</option>
+          <option value="excursion">Excursion / Découverte</option>
+          <option value="evenement">Événement / Loisirs</option>
+          <option value="restauration">Restauration</option>
+          <option value="culture">Culture / Patrimoine</option>
+          <option value="autre">Autre service</option>
+        </select>
+      </div>
+
+      <!-- Localisation -->
+      <div class="form-group">
+        <label for="service-localisation" class="required">Localisation</label>
+        <input type="text" id="service-localisation" class="form-control"
+               placeholder="Ex : Dakar, Saint-Louis, Saly" required>
+      </div>
+
+      <!-- Prix -->
+      <div class="form-group">
+        <label for="service-prix" class="required">Prix (FCFA)</label>
+        <input type="number" id="service-prix" class="form-control"
+               placeholder="Ex : 15000" min="0" required>
+      </div>
+
+      <!-- Durée -->
+      <div class="form-group">
+        <label for="service-duree">Durée du service</label>
+        <input type="text" id="service-duree" class="form-control"
+               placeholder="Ex : 2 heures, 1 journée">
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="service-description" class="required">Description</label>
+        <textarea id="service-description" class="form-control" rows="5"
+                  placeholder="Décrivez clairement votre service..."
+                  required></textarea>
+      </div>
+
+      <!-- Téléphone -->
+      <div class="form-group">
+        <label for="service-phone" class="required">Téléphone</label>
+        <input type="tel" id="service-phone" class="form-control"
+               placeholder="+221 77 000 00 00" required>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="service-email">Email (optionnel)</label>
+        <input type="email" id="service-email" class="form-control"
+               placeholder="contact@exemple.com">
+      </div>
+
+      <!-- Bouton -->
+      <button type="submit" class="submit-btn">
+        Publier le service
+      </button>
+
+    </form>
+  </div>
+</div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="dalalproForm.footer.copyright">© 2024 Dalal Pro - Plateforme de location immobilière et véhicules</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                <i class="fas fa-shield-alt"></i> <span data-i18n="dalalproForm.footer.security">Vos données sont sécurisées avec Firebase & Cloudinary</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script type="module">
+        // ============================
+// CONFIGURATION
+// ============================
+const CONFIG = {
+    cloudinary: {
+        cloud_name: 'dzntegtwi',
+        upload_preset: 'unsigned_auto',
+        api_url: 'https://api.cloudinary.com/v1_1',
+        maxFileSize: 5 * 1024 * 1024, // 5MB
+        maxImages: 10,
+        allowedTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+    },
+    firebase: {
+        apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+        authDomain: "studio-6360464294-56d02.firebasestom",
+        projectId: "studio-6360464294-56d02",
+        storageBucket: "studio-6360464294-56d02.appspot.com",
+        messagingSenderId: "528522157907",
+        appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+    }
+};
+
+// ============================
+// IMPORT FIREBASE
+// ============================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+// ============================
+// INITIALISATION FIREBASE
+// ============================
+const app = initializeApp(CONFIG.firebase);
+const db = getFirestore(app);
+
+// ============================
+// ÉTAT DE L'APPLICATION
+// ============================
+const AppState = {
+    immobilier: { images: [], isUploading: false, isSubmitting: false },
+    vehicule: { images: [], isUploading: false, isSubmitting: false },
+    currentForm: 'immobilier'
+};
+
+// ============================
+// INITIALISATION
+// ============================
+document.addEventListener('DOMContentLoaded', function() {
+    initTabs();
+    initForms();
+    initImageUpload('immobilier');
+    initImageUpload('vehicule');
+
+    console.log('✅ Dalal Pro Formulaires initialisés');
+});
+
+// ============================
+// NAVIGATION PAR ONGLETS
+// ============================
+function initTabs() {
+    const tabs = document.querySelectorAll('.form-tab');
+    const forms = document.querySelectorAll('.form-container');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const formId = this.getAttribute('data-form');
+
+            // Mettre à jour les onglets
+            tabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+
+            // Mettre à jour les formulaires
+            forms.forEach(form => form.classList.remove('active'));
+            document.getElementById(`form-${formId}`).classList.add('active');
+
+            // Mettre à jour l'état
+            AppState.currentForm = formId;
+        });
+    });
+}
+
+// ============================
+// UPLOAD D'IMAGES
+// ============================
+function initImageUpload(formType) {
+    const uploadArea = document.getElementById(`${formType}-upload-area`);
+    const fileInput = document.getElementById(`${formType}-images`);
+    const previewContainer = document.getElementById(`${formType}-preview`);
+    const imageCount = document.getElementById(`${formType}-image-count`);
+
+    if (!uploadArea || !fileInput || !previewContainer) return;
+
+    // Gestionnaires d'événements
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        handleFiles(e.dataTransfer.files, formType);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files, formType);
+    });
+
+    // Mettre à jour le compteur
+    function updateCounter() {
+        imageCount.textContent = AppState[formType].images.length;
+    }
+
+    // Gérer les fichiers
+    function handleFiles(files, type) {
+        if (!files || files.length === 0) return;
+
+        const imagesArray = AppState[type].images;
+
+        // Vérifier le nombre maximum
+        if (imagesArray.length + files.length > CONFIG.cloudinary.maxImages) {
+            showMessage(type, 'error', `Maximum ${CONFIG.cloudinary.maxImages} images autorisées.`);
+            return;
+        }
+
+        Array.from(files).forEach(file => {
+            // Validation
+            const errors = validateImage(file);
+            if (errors.length > 0) {
+                showMessage(type, 'error', errors.join(', '));
+                return;
+            }
+
+            // Ajouter au tableau
+            imagesArray.push(file);
+
+            // Créer la prévisualisation
+            createImagePreview(file, previewContainer, () => {
+                const index = imagesArray.indexOf(file);
+                if (index > -1) {
+                    imagesArray.splice(index, 1);
+                    updateCounter();
+                }
+            });
+        });
+
+        updateCounter();
+        fileInput.value = '';
+    }
+
+    updateCounter();
+}
+
+function validateImage(file) {
+    const errors = [];
+
+    if (!CONFIG.cloudinary.allowedTypes.includes(file.type)) {
+        errors.push(`Type ${file.type} non supporté`);
+    }
+
+    if (file.size > CONFIG.cloudinary.maxFileSize) {
+        errors.push(`Fichier trop lourd (${(file.size / (1024 * 1024)).toFixed(1)}MB)`);
+    }
+
+    return errors;
+}
+
+function createImagePreview(file, container, onRemove) {
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const previewItem = document.createElement('div');
+        previewItem.className = 'preview-item';
+        previewItem.innerHTML = `
+            <img src="${e.target.result}" alt="Preview" class="preview-image">
+            <button type="button" class="preview-remove">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+
+        previewItem.querySelector('.preview-remove').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (onRemove) onRemove();
+            previewItem.remove();
+        });
+
+        container.appendChild(previewItem);
+    };
+
+    reader.readAsDataURL(file);
+}
+
+// ============================
+// UPLOAD CLOUDINARY
+// ============================
+async function uploadToCloudinary(file, formType) {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', CONFIG.cloudinary.upload_preset);
+    formData.append('cloud_name', CONFIG.cloudinary.cloud_name);
+
+    try {
+        const response = await fetch(
+            `${CONFIG.cloudinary.api_url}/${CONFIG.cloudinary.cloud_name}/image/upload`,
+            { method: 'POST', body: formData }
+        );
+
+        if (!response.ok) throw new Error(`Erreur HTTP ${response.status}`);
+
+        const data = await response.json();
+        return data.secure_url;
+
+    } catch (error) {
+        console.error('Erreur upload Cloudinary:', error);
+        throw error;
+    }
+}
+
+async function uploadAllImages(formType) {
+    const images = AppState[formType].images;
+    if (images.length === 0) return [];
+
+    AppState[formType].isUploading = true;
+    const progressBar = document.getElementById(`${formType}-progress-bar`);
+    const progressText = document.getElementById(`${formType}-progress-text`);
+    const progressContainer = document.getElementById(`${formType}-progress`);
+
+    progressContainer.classList.add('active');
+
+    const urls = [];
+    const total = images.length;
+
+    for (let i = 0; i < total; i++) {
+        try {
+            const percent = Math.round(((i + 1) / total) * 100);
+            progressBar.style.width = `${percent}%`;
+            progressText.textContent = `Upload ${i + 1}/${total} images...`;
+
+            const url = await uploadToCloudinary(images[i], formType);
+            urls.push(url);
+
+        } catch (error) {
+            console.error(`Erreur upload image ${i + 1}:`, error);
+        }
+    }
+
+    setTimeout(() => {
+        progressContainer.classList.remove('active');
+        progressBar.style.width = '0%';
+    }, 1000);
+
+    AppState[formType].isUploading = false;
+    return urls;
+}
+
+// ============================
+// VALIDATION DES FORMULAIRES
+// ============================
+function validateForm(formType) {
+    const errors = {};
+    const fields = getFormFields(formType);
+
+    const requiredFields = {
+        immobilier: ['titre', 'type', 'localisation', 'prix', 'description', 'telephone'],
+        vehicule: ['titre', 'categorie', 'localisation', 'prix', 'description', 'telephone']
+    };
+
+    requiredFields[formType].forEach(field => {
+        if (!fields[field] || fields[field] === '') {
+            errors[field] = 'Ce champ est requis';
+        }
+    });
+
+    if (fields.email && fields.email !== '') {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(fields.email)) errors.email = 'Email invalide';
+    }
+
+    if (fields.telephone && fields.telephone !== '') {
+        const phoneRegex = /^[\+]?[0-9\s\-\(\)]{8,}$/;
+        if (!phoneRegex.test(fields.telephone.replace(/\s/g, ''))) {
+            errors.telephone = 'Numéro de téléphone invalide';
+        }
+    }
+
+    if (fields.prix !== undefined && fields.prix !== '') {
+        const prix = parseFloat(fields.prix);
+        if (isNaN(prix) || prix < 0) errors.prix = 'Prix invalide';
+    }
+
+    if (AppState[formType].images.length === 0) {
+        errors.images = 'Ajoutez au moins une photo';
+    }
+
+    return errors;
+}
+
+// ============================
+// RÉCUPÉRATION DES CHAMPS
+// ============================
+function getFormFields(formType) {
+    const fields = {};
+    const prefix = formType;
+
+    const form = document.getElementById(`${formType}-form`);
+    const inputs = form.querySelectorAll('input, select, textarea');
+
+    inputs.forEach(input => {
+        const id = input.id.replace(`${prefix}-`, '');
+        if (input.type === 'checkbox') {
+            fields[id] = input.checked;
+        } else if (input.type === 'number') {
+            fields[id] = input.value ? input.value : '';
+        } else {
+            fields[id] = input.value ? input.value.trim() : '';
+        }
+    });
+
+    return fields;
+}
+
+function showValidationErrors(formType, errors) {
+    const errorElements = document.querySelectorAll(`#${formType}-form .error-message`);
+    errorElements.forEach(el => { el.classList.remove('show'); el.textContent = ''; });
+
+    Object.keys(errors).forEach(field => {
+        const errorElement = document.getElementById(`${formType}-${field}-error`);
+        if (errorElement) {
+            errorElement.textContent = errors[field];
+            errorElement.classList.add('show');
+
+            const input = document.getElementById(`${formType}-${field}`);
+            if (input) {
+                input.classList.add('error');
+                setTimeout(() => input.classList.remove('error'), 3000);
+            }
+        }
+    });
+}
+
+// ============================
+// SOUMISSION FIREBASE
+// ============================
+async function submitToFirebase(formType, data) {
+    try {
+        const collectionName = formType === 'immobilier' ? 'immobiliers' : 'vehicules';
+        data.datePublication = serverTimestamp();
+        data.createdAt = serverTimestamp();
+        data.status = 'active';
+        data.vues = 0;
+        const docRef = await addDoc(collection(db, collectionName), data);
+        return docRef.id;
+    } catch (error) {
+        console.error('Erreur Firestore:', error);
+        throw error;
+    }
+}
+
+// ============================
+// GESTION DES FORMULAIRES
+// ============================
+function initForms() {
+    ['immobilier', 'vehicule'].forEach(formType => {
+        const form = document.getElementById(`${formType}-form`);
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleFormSubmit(formType);
+        });
+    });
+}
+
+async function handleFormSubmit(formType) {
+    if (AppState[formType].isSubmitting || AppState[formType].isUploading) return;
+
+    const errors = validateForm(formType);
+    if (Object.keys(errors).length > 0) {
+        showValidationErrors(formType, errors);
+        return;
+    }
+
+    AppState[formType].isSubmitting = true;
+    const submitBtn = document.getElementById(`${formType}-submit`);
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<div class="spinner"></div> Publication en cours...';
+    submitBtn.disabled = true;
+
+    try {
+        showMessage(formType, 'info', 'Upload des images en cours...');
+        const imageUrls = await uploadAllImages(formType);
+        if (imageUrls.length === 0) throw new Error('Aucune image n\'a pu être uploadée');
+
+        const formData = getFormFields(formType);
+        formData.photos = imageUrls;
+
+        if (formType === 'immobilier') {
+            formData.equipements = {
+                climatisation: document.getElementById('immobilier-climatisation').checked,
+                parking: document.getElementById('immobilier-parking').checked,
+                balcon: document.getElementById('immobilier-balcon').checked,
+                jardin: document.getElementById('immobilier-jardin').checked,
+                meuble: document.getElementById('immobilier-meuble').checked,
+                ascenseur: document.getElementById('immobilier-ascenseur').checked
+            };
+        } else {
+            formData.equipements = {
+                climatisation: document.getElementById('vehicule-climatisation').checked,
+                gps: document.getElementById('vehicule-gps').checked,
+                bluetooth: document.getElementById('vehicule-bluetooth').checked,
+                camRecul: document.getElementById('vehicule-cam-recul').checked,
+                airbags: document.getElementById('vehicule-airbags').checked,
+                abs: document.getElementById('vehicule-abs').checked
+            };
+        }
+
+        showMessage(formType, 'info', 'Enregistrement dans la base de données...');
+        const docId = await submitToFirebase(formType, formData);
+        showMessage(formType, 'success', `✅ Annonce publiée avec succès ! ID: ${docId}`);
+
+        setTimeout(() => {
+            resetForm(formType);
+            showMessage(formType, 'success', 'Formulaire réinitialisé. Vous pouvez ajouter une nouvelle annonce.');
+        }, 3000);
+
+    } catch (error) {
+        console.error('Erreur soumission:', error);
+        showMessage(formType, 'error', `❌ Erreur: ${error.message}`);
+
+    } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        AppState[formType].isSubmitting = false;
+    }
+}
+
+function resetForm(formType) {
+    const form = document.getElementById(`${formType}-form`);
+    form.reset();
+    AppState[formType].images = [];
+
+    const previewContainer = document.getElementById(`${formType}-preview`);
+    previewContainer.innerHTML = '';
+
+    const imageCount = document.getElementById(`${formType}-image-count`);
+    imageCount.textContent = '0';
+
+    const errorElements = document.querySelectorAll(`#${formType}-form .error-message`);
+    errorElements.forEach(el => el.classList.remove('show'));
+}
+
+function showMessage(formType, type, text) {
+    const messageElement = document.getElementById(`${formType}-message`);
+    messageElement.textContent = text;
+    messageElement.className = `message ${type}`;
+    messageElement.style.display = 'block';
+
+    if (type !== 'error') {
+        setTimeout(() => {
+            messageElement.style.display = 'none';
+        }, 5000);
+    }
+}
+
+// ============================
+// EXPORT POUR DÉBOGAGE
+// ============================
+window.DalalPro = {
+    AppState,
+    CONFIG,
+    validateForm,
+    getFormFields,
+    resetForm
+};
+
+    </script>
+    <script src="dalalpro-translate.js"></script>
+<script src="global.js"></script>
+</body>
+</html>

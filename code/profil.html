@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compléter votre profil - Dalal Sénégal</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --green: #065F35;
+            --yellow: #FFD700;
+            --light-bg: #f5f5f5;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: var(--light-bg);
+            padding: 20px;
+        }
+
+        .form-container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--green);
+            margin-bottom: 25px;
+            font-size: 22px;
+            border-left: 5px solid var(--yellow);
+            padding-left: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: var(--green);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--green);
+            outline: none;
+        }
+
+        .btn-save {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, var(--green), #0b8a52);
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .required::after {
+            content: " *";
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2><i class="fas fa-building"></i> Profil de l’agence</h2>
+
+    <form id="profileForm">
+
+        <!-- NOM AGENCE -->
+        <div class="form-group">
+            <label class="required">Nom de l’agence</label>
+            <div class="input-icon">
+                <i class="fa fa-building"></i>
+                <input type="text" id="agencyName" placeholder="Dalal Sénégal" required>
+            </div>
+        </div>
+
+        <!-- TELEPHONE -->
+        <div class="form-group">
+            <label class="required">Téléphone</label>
+            <div class="input-icon">
+                <i class="fa fa-phone"></i>
+                <input type="tel" id="phone" placeholder="+221 78 570 29 16" required>
+            </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+            <label class="required">Email</label>
+            <div class="input-icon">
+                <i class="fa fa-envelope"></i>
+                <input type="email" id="email" placeholder="contact@dalalsenegal.com" required>
+            </div>
+        </div>
+
+        <!-- LOCALISATION -->
+        <div class="form-group">
+            <label class="required">Localisation</label>
+            <div class="input-icon">
+                <i class="fa fa-map-marker-alt"></i>
+                <input type="text" id="location" placeholder="Dakar, Sénégal" required>
+            </div>
+        </div>
+
+        <!-- CATEGORIE -->
+        <div class="form-group">
+            <label class="required">Catégorie d’activité</label>
+            <div class="input-icon">
+                <i class="fa fa-briefcase"></i>
+                <select id="category" required>
+                    <option value="">Sélectionner une catégorie</option>
+                    <option value="immobilier">Immobilier</option>
+                    <option value="location">Location de logements</option>
+                    <option value="tourisme">Tourisme</option>
+                    <option value="transport">Transport</option>
+                    <option value="services">Services</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-save">
+            <i class="fas fa-save"></i> Sauvegarder
+        </button>
+
+    </form>
+</div>
+
+<script>
+document.getElementById("profileForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const btn = document.querySelector(".btn-save");
+    btn.innerHTML = "<i class='fa fa-check'></i> Enregistrement...";
+
+    setTimeout(() => {
+        alert("Profil de l’agence enregistré avec succès !");
+        btn.innerHTML = "<i class='fa fa-save'></i> Sauvegarder";
+    }, 1500);
+});
+</script>
+
+</body>
+</html>

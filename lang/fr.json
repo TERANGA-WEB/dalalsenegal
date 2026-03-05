@@ -1,0 +1,630 @@
+{
+  "common": {
+    "backButton": "Retour",
+    "welcome": "Bienvenue sur Dalal Sénégal",
+    "testTitle": "Test Internationalisation",
+    "testDescription": "Test réussi ! Le système i18n fonctionne.",
+    "namePlaceholder": "Votre nom complet",
+    "logoAlt": "Logo Dalal Sénégal",
+    "clickHere": "Cliquez pour continuer",
+    "selectOption": "Choisissez une option",
+    "option1": "Première option"
+  },
+  
+  "header": {
+    "logoAlt": "Logo Dalal Pro",
+    "companyName": "Dalal Sénégal",
+    "nav": {
+      "logement": "Logement",
+      "transport": "Transport",
+      "decouverte": "Découverte",
+      "plus": "Plus"
+    },
+    "auth": {
+      "login": "Connexion",
+      "signup": "S'inscrire"
+    }
+  },
+  
+  "transport": {
+    "pageTitle": "Transports Disponibles - Dalal Pro",
+    "mainTitle": "Nos véhicules disponibles",
+    "subtitle": "Choisissez le véhicule adapté à vos déplacements au Sénégal",
+    "loading": "Chargement des véhicules...",
+    "noResultsTitle": "Aucun véhicule disponible",
+    "noResultsText": "Nous n'avons pas de véhicules correspondant à vos critères pour le moment.",
+    "backToHome": "Retour à l'accueil"
+  },
+  
+  "filters": {
+    "all": "Tous",
+    "cars": "Voitures",
+    "suv": "4x4",
+    "minibus": "Minibus",
+    "motorbikes": "Motos"
+  },
+  
+  "restaurants": {
+    "pageTitle": "Restaurants du Sénégal | Dalal Sénégal",
+    "heroTitle": "Découvrez la Gastronomie Sénégalaise",
+    "heroSubtitle": "Des saveurs authentiques et des expériences culinaires inoubliables",
+    "searchPlaceholder": "Rechercher un restaurant, une spécialité...",
+    "recommendedTitle": "Nos Restaurants Recommandés",
+    "availableCount": "12 restaurants disponibles",
+    "loadMoreButton": "Charger plus de restaurants",
+    "viewDetailsButton": "Voir",
+    "viewButton": "Voir"
+  },
+  
+  "reservationTransport": {
+    "pageTitle": "Réservation Transport - Dalal Pro",
+    "mainTitle": "RÉSERVER",
+    "introText": "Complétez vos informations pour finaliser votre réservation",
+    "formTitle": "CONFIRMATION",
+    "labels": {
+      "rentalDates": "Dates de location",
+      "returnLocation": "Lieu de restitution",
+      "fullName": "Nom complet",
+      "phone": "Téléphone"
+    },
+    "placeholders": {
+      "returnLocation": "Où souhaitez-vous rendre le véhicule ?",
+      "fullName": "Votre nom et prénom",
+      "phone": "77 000 00 00"
+    },
+    "priceLabel": "Total à payer",
+    "submitButton": "FINALISER LA RÉSERVATION"
+  },
+  
+  "reservationHousing": {
+    "pageTitle": "Réserver - Dalal Pro",
+    "mainTitle": "Réserver ce logement",
+    "subtitle": "Complétez le formulaire pour effectuer votre réservation",
+    "loadingText": "Chargement des détails du logement...",
+    "formTitle": "Informations de réservation",
+    "labels": {
+      "fullName": "Nom complet",
+      "email": "Email",
+      "phone": "Téléphone",
+      "arrivalDate": "Date d'arrivée",
+      "departureDate": "Date de départ",
+      "message": "Message (optionnel)"
+    },
+    "submitButton": "Confirmer la réservation"
+  },
+  
+  "profile": {
+    "pageTitle": "Compléter votre profil - Dalal Sénégal",
+    "formTitle": "Compléter votre profil",
+    "labels": {
+      "lastName": "Nom",
+      "firstName": "Prénom",
+      "phone": "Téléphone",
+      "country": "Pays"
+    },
+    "placeholders": {
+      "lastName": "Votre nom",
+      "firstName": "Votre prénom",
+      "phone": "+221 77 000 00 00"
+    },
+    "options": {
+      "selectCountry": "Sélectionnez votre pays",
+      "france": "France",
+      "belgium": "Belgique",
+      "senegal": "Sénégal",
+      "mali": "Mali",
+      "ivoryCoast": "Côte d'Ivoire",
+      "guinea": "Guinée",
+      "burkinaFaso": "Burkina Faso"
+    },
+    "saveButton": "Sauvegarder"
+  },
+  
+  "information": {
+    "pageTitle": "Informations - Dalal Sénégal",
+    "logoAlt": "Logo Dalal Sénégal",
+    "logoText": "Dalal",
+    "backButton": "Retour à l'accueil",
+    "mainTitle": "Informations",
+    "subtitle": "Découvrez tous nos services supplémentaires et ressources pour optimiser votre expérience avec Dalal Sénégal",
+    "cards": {
+      "dalalPro": {
+        "title": "Dalal Pro",
+        "description": "Solutions premium pour professionnels du tourisme avec des services exclusifs et tarifs avantageux.",
+        "button": "Découvrir Pro"
+      },
+      "about": {
+        "title": "À propos de nous",
+        "description": "Notre histoire, notre mission et les valeurs qui nous animent depuis le début de cette aventure.",
+        "button": "Notre histoire"
+      },
+      "contact": {
+        "title": "Nous contacter",
+        "description": "Une question spécifique ? Notre équipe dédiée vous répond dans les plus brefs délais.",
+        "button": "Nous écrire"
+      },
+      "settings": {
+        "title": "Paramètres",
+        "description": "Personnalisez votre expérience utilisateur selon vos préférences et besoins spécifiques.",
+        "button": "Configurer"
+      },
+      "help": {
+        "title": "Centre d'aide",
+        "description": "Retrouvez toutes les réponses à vos questions dans notre base de connaissances complète.",
+        "button": "Voir l'aide"
+      },
+      "blog": {
+        "title": "Blog & Actualités",
+        "description": "Actualités, conseils voyage et articles exclusifs sur la découverte du Sénégal authentique.",
+        "button": "Lire le blog"
+      },
+      "partners": {
+        "title": "Partenaires",
+        "description": "Découvrez notre réseau de partenaires de confiance à travers tout le Sénégal.",
+        "button": "Voir les partenaires"
+      },
+      "careers": {
+        "title": "Carrières",
+        "description": "Rejoignez une équipe passionnée et participez à notre mission de promotion du tourisme sénégalais.",
+        "button": "Voir les offres"
+      }
+    }
+  },
+  
+  "payment": {
+    "pageTitle": "Mode de Paiement - Dalal Pro",
+    "backButton": "Retour",
+    "mainTitle": "Mode de Paiement",
+    "mobileMoneySection": "Mobile money",
+    "bankCardSection": "Carte bancaire",
+    "methods": {
+      "wave": "Wave",
+      "waveAlt": "Wave",
+      "orangeMoney": "Orange Money",
+      "orangeMoneyAlt": "Orange Money",
+      "mtn": "MTN",
+      "mtnAlt": "MTN",
+      "mastercard": "Mastercard",
+      "paypal": "PayPal",
+      "visa": "Visa"
+    },
+    "bookNowButton": "Réserver maintenant"
+  },
+  
+  "housing": {
+    "pageTitle": "Logements Disponibles - Dalal Pro",
+    "mainTitle": "Nos Logements Disponibles",
+    "subtitle": "Découvrez notre sélection d'hébergements au Sénégal",
+    "filters": {
+      "all": "Tous",
+      "apartments": "Appartements",
+      "villas": "Villas",
+      "studios": "Studios",
+      "houses": "Maisons"
+    },
+    "loading": "Chargement des logements...",
+    "noResultsTitle": "Aucun logement disponible",
+    "noResultsText": "Nous n'avons pas de logements correspondant à vos critères pour le moment.",
+    "backToHome": "Retour à l'accueil"
+  },
+  
+  "places": {
+    "pageTitle": "Lieux à visiter | Dalal Sénégal",
+    "heroTitle": "Explorez les Lieux du Sénégal",
+    "heroSubtitle": "Découvrez des sites touristiques et de loisirs uniques",
+    "searchPlaceholder": "Rechercher un lieu...",
+    "recommendedTitle": "Nos Lieux Recommandés",
+    "availableCount": "12 lieux disponibles",
+    "loadMoreButton": "Charger plus de lieux",
+    "viewButton": "Voir"
+  },
+  
+  "home": {
+    "pageTitle": "Dalal Pro - Découvrez le Sénégal",
+    "hero": {
+      "title": "Bienvenue au Sénégal",
+      "subtitle": "Découvrez nos services complets pour un séjour inoubliable",
+      "badges": {
+        "accommodation": "Logement",
+        "transport": "Transport",
+        "excursion": "Excursion"
+      }
+    },
+    "welcome": {
+      "title": "Bonjour 👋",
+      "text": "Bienvenue dans la Dalal Family",
+      "goHomeButton": "Aller vers l'accueil",
+      "closeButton": "Fermer"
+    },
+    "accommodation": {
+      "title": "Nos services de logement",
+      "subtitle": "Nous vous proposons une gamme complète d'hébergements pour rendre votre séjour au Sénégal inoubliable",
+      "hotels": {
+        "alt": "Hôtels de charme au Sénégal avec piscine et services premium",
+        "title": "Hôtels de Charme",
+        "description": "Découvrez notre sélection d'hôtels 3 à 5 étoiles offrant tout le confort moderne dans des cadres authentiques.",
+        "features": {
+          "airConditioned": "Chambres climatisées",
+          "pool": "Piscine et spa",
+          "restaurant": "Restaurants gastronomiques",
+          "service": "Service 24h/24"
+        },
+        "button": "Voir nos hôtels"
+      },
+      "guestHouses": {
+        "alt": "Maison d'hôtes traditionnelle sénégalaise avec cour intérieure",
+        "title": "Maisons d'Hôtes",
+        "description": "Vivez une expérience authentique dans des maisons d'hôtes traditionnelles au cœur des communautés locales.",
+        "features": {
+          "family": "Ambiance familiale",
+          "localCuisine": "Cuisine locale",
+          "cultural": "Rencontres culturelles",
+          "picturesque": "Cadres pittoresques"
+        },
+        "button": "Découvrir nos maisons"
+      },
+      "studios": {
+        "alt": "Studio moderne et luxueux avec équipements haut de gamme",
+        "title": "Studio de luxe",
+        "description": "Profitez d'un studio moderne, élégant et parfaitement équipé pour un confort haut de gamme.",
+        "features": {
+          "design": "Design moderne et raffiné",
+          "equipment": "Équipements premium",
+          "comfort": "Confort optimal",
+          "location": "Emplacement privilégié"
+        },
+        "button": "Explorer nos studios"
+      }
+    },
+    "transport": {
+      "title": "Nos services transport",
+      "subtitle": "Nous mettons à votre disposition différents moyens de transport adaptés à vos besoins et à votre budget",
+      "chauffeur": {
+        "alt": "Voiture avec chauffeur professionnel",
+        "title": "Voiture avec Chauffeur",
+        "description": "Profitez d'un transport confortable et sécurisé avec nos chauffeurs expérimentés et connaisseurs de la région.",
+        "features": {
+          "airConditioned": "Véhicules climatisés",
+          "drivers": "Chauffeurs francophones",
+          "flexibility": "Flexibilité horaire",
+          "doorToDoor": "Service porte-à-porte"
+        },
+        "button": "Réserver un chauffeur"
+      },
+      "rental": {
+        "alt": "Location de véhicule 4x4 pour exploration",
+        "title": "Location de Véhicules",
+        "description": "Louez le véhicule qui correspond à vos besoins, de la petite citadine au 4x4 pour l'aventure.",
+        "features": {
+          "choice": "Large choix de véhicules",
+          "insurance": "Assurance complète incluse",
+          "delivery": "Livraison possible",
+          "assistance": "Assistance 24h/24"
+        },
+        "button": "Louer un véhicule"
+      },
+      "transfers": {
+        "alt": "Transfert aéroport avec minibus confortable",
+        "title": "Transferts Aéroport",
+        "description": "Démarrez votre séjour en toute sérénité avec notre service de transfert depuis l'aéroport.",
+        "features": {
+          "welcome": "Accueil avec panneau",
+          "noWait": "Pas d'attente",
+          "luggage": "Assistance bagages",
+          "service": "Service 24h/24"
+        },
+        "button": "Réserver un transfert"
+      }
+    },
+    "discovery": {
+      "title": "Nos services découverte",
+      "subtitle": "Partez à la découverte des merveilles du Sénégal avec nos excursions guidées et personnalisables",
+      "cultural": {
+        "alt": "Monument de la Renaissance africaine à Dakar",
+        "title": "Visites Culturelles",
+        "description": "Plongez au cœur de la culture sénégalaise avec nos visites de sites historiques et rencontres authentiques.",
+        "features": {
+          "unesco": "Sites classés UNESCO",
+          "museums": "Musées et monuments",
+          "meetings": "Rencontres locales",
+          "guides": "Guides spécialisés"
+        },
+        "button": "Découvrir la culture"
+      },
+      "nature": {
+        "alt": "Plage de Saly au Sénégal",
+        "title": "Excursions Nature",
+        "description": "Explorez les parcs nationaux, réserves et paysages naturels exceptionnels du Sénégal.",
+        "features": {
+          "parks": "Parcs nationaux",
+          "wildlife": "Observation faune",
+          "hiking": "Randonnées guidées",
+          "ecotourism": "Écotourisme"
+        },
+        "button": "Explorer la nature"
+      },
+      "custom": {
+        "alt": "Lac Rose au Sénégal",
+        "title": "Circuits sur Mesure",
+        "description": "Créez l'itinéraire parfait selon vos envies avec l'aide de nos experts locaux.",
+        "features": {
+          "customization": "Personnalisation totale",
+          "experts": "Experts locaux",
+          "budget": "Budget adapté",
+          "logistics": "Logistique complète"
+        },
+        "button": "Créer mon circuit"
+      }
+    }
+  },
+  
+  "auth": {
+    "pageTitle": "Authentification - Dalal Senegal",
+    "brandName": "DalalSenegal",
+    "loginTab": "Connexion",
+    "signupTab": "Inscription",
+    "separator": "ou",
+    "login": {
+      "title": "Connexion à votre compte",
+      "emailPlaceholder": "Adresse email",
+      "passwordPlaceholder": "Mot de passe",
+      "submitButton": "Se connecter",
+      "googleButton": "Connexion avec Google",
+      "createAccountButton": "Créer un compte",
+      "forgotPasswordButton": "Mot de passe oublié ?"
+    },
+    "signup": {
+      "title": "Créer votre compte",
+      "namePlaceholder": "Prénom et Nom",
+      "emailPlaceholder": "Adresse email",
+      "passwordPlaceholder": "Mot de passe",
+      "submitButton": "S'inscrire",
+      "googleButton": "S'inscrire avec Google",
+      "alreadyAccountButton": "Déjà inscrit ? Se connecter"
+    },
+    "forgotPassword": {
+      "title": "Réinitialiser votre mot de passe",
+      "instructions": "Entrez votre adresse email pour recevoir un lien de réinitialisation",
+      "emailPlaceholder": "Adresse email",
+      "submitButton": "Envoyer le lien",
+      "backButton": "Retour à la connexion",
+      "successTitle": "Email envoyé !",
+      "successMessage1": "Un lien de réinitialisation a été envoyé à votre adresse email.",
+      "successMessage2": "Veuillez vérifier votre boîte de réception."
+    }
+  },
+  
+  "festivals": {
+    "pageTitle": "Festivals à visiter | Dalal Sénégal",
+    "heroTitle": "Explorez les Festivals du Sénégal",
+    "heroSubtitle": "Ne manquez aucun événement culturel, musical ou gastronomique",
+    "searchPlaceholder": "Rechercher un festival...",
+    "sectionTitle": "Nos Festivals & Événements",
+    "availableCount": "0 festivals disponibles",
+    "viewButton": "Voir"
+  },
+  
+  "favorites": {
+    "pageTitle": "Mes Favoris - Dalal Sénégal",
+    "mainTitle": "Mes Favoris",
+    "emptyTitle": "Aucun favoris pour le moment",
+    "emptyDescription": "Vous n'avez pas encore ajouté de restaurants, lieux, logements ou voitures à vos favoris. Explorez notre plateforme pour découvrir des services intéressants.",
+    "exploreButton": "Explorer"
+  },
+  
+  "description": {
+    "pageTitle": "Description - Dalal Sénégal",
+    "backButton": "Retour à la liste",
+    "reserveButton": "Reserver maintenant",
+    "shareButton": "Partager",
+    "addToFavoritesButton": "Ajouter aux favoris",
+    "galleryTitle": "Galerie Photos",
+    "descriptionTitle": "Description",
+    "detailsTitle": "Informations détaillées",
+    "locationTitle": "Localisation",
+    "reviewsTitle": "Avis clients"
+  },
+  
+  "discovery": {
+    "pageTitle": "Dalal Senegal - Découvrez le Sénégal",
+    "hero": {
+      "title": "Découvrez le Sénégal",
+      "subtitle": "Explorez les trésors culturels, gastronomiques et naturels de cette terre d'accueil",
+      "badges": {
+        "gastronomy": "Gastronomie",
+        "heritage": "Patrimoine",
+        "culture": "Culture",
+        "nature": "Nature"
+      }
+    },
+    "restaurants": {
+      "title": "Restaurants au Sénégal",
+      "subtitle": "Découvrez la gastronomie sénégalaise à travers nos meilleures adresses",
+      "viewAllButton": "les restaurants"
+    },
+    "places": {
+      "title": "Lieux Incontournables",
+      "subtitle": "Visitez les sites emblématiques qui font la renommée du Sénégal",
+      "viewAllButton": "lieux incontournables"
+    },
+    "festivals": {
+      "title": "Festivals & Événements",
+      "subtitle": "Vivez l'effervescence des festivals et événements culturels du Sénégal",
+      "viewAllButton": "les festivals-evenements"
+    },
+    "newsletter": {
+      "title": "Restez informé",
+      "subtitle": "Recevez les dernières actualités sur les événements et lieux à découvrir au Sénégal",
+      "placeholder": "Votre adresse email",
+      "button": "S'abonner"
+    },
+    "footer": {
+      "aboutDescription": "Votre partenaire de confiance pour découvrir les richesses du Sénégal.",
+      "discoveryTitle": "Découverte",
+      "restaurants": "Restaurants",
+      "touristPlaces": "Lieux touristiques",
+      "events": "Événements",
+      "localGuides": "Guides locaux"
+    }
+  },
+  
+  "dalalproForm": {
+    "pageTitle": "Dalal Pro - Formulaire Immobiliers & Véhicules",
+    "logo": "Dalal<span>Pro</span>",
+    "mainTitle": "Formulaire de Publication",
+    "subtitle": "Publiez vos annonces immobilières et véhicules",
+    "tabs": {
+      "realEstate": "Immobilier",
+      "vehicle": "Véhicule"
+    },
+    "realEstate": {
+      "title": "Formulaire Immobilier",
+      "labels": {
+        "title": "Titre de l'annonce",
+        "propertyType": "Type de bien",
+        "location": "Localisation",
+        "price": "Prix (FCFA)",
+        "period": "Période",
+        "bedrooms": "Chambres",
+        "bathrooms": "Salles de bain",
+        "area": "Surface (m²)",
+        "floor": "Étage",
+        "equipment": "Équipements",
+        "description": "Description",
+        "phone": "Téléphone",
+        "email": "Email",
+        "photos": "Photos du bien"
+      },
+      "placeholders": {
+        "title": "Ex: Appartement moderne à Dakar",
+        "location": "Ex: Dakar, Plateau",
+        "price": "Ex: 150000",
+        "area": "Ex: 120",
+        "floor": "Ex: 3",
+        "description": "Décrivez votre bien immobilier...",
+        "phone": "Ex: +221 77 123 45 67",
+        "email": "Ex: contact@example.com"
+      },
+      "options": {
+        "selectType": "Sélectionnez un type",
+        "apartment": "Appartement",
+        "villa": "Villa",
+        "house": "Maison",
+        "studio": "Studio",
+        "duplex": "Duplex",
+        "office": "Bureau",
+        "land": "Terrain",
+        "perDay": "Par jour",
+        "perWeek": "Par semaine",
+        "perMonth": "Par mois",
+        "perYear": "Par an"
+      },
+      "equipment": {
+        "airConditioning": "Climatisation",
+        "parking": "Parking",
+        "balcony": "Balcon",
+        "garden": "Jardin",
+        "furnished": "Meublé",
+        "elevator": "Ascenseur"
+      },
+      "submitButton": "Publier l'annonce"
+    },
+    "vehicle": {
+      "title": "Formulaire Véhicule",
+      "labels": {
+        "title": "Titre de l'annonce",
+        "category": "Catégorie",
+        "location": "Localisation",
+        "price": "Prix par jour (FCFA)",
+        "brand": "Marque",
+        "model": "Modèle",
+        "year": "Année",
+        "fuel": "Carburant",
+        "transmission": "Transmission",
+        "seats": "Places",
+        "mileage": "Kilométrage",
+        "equipment": "Équipements",
+        "description": "Description",
+        "phone": "Téléphone",
+        "email": "Email",
+        "photos": "Photos du véhicule"
+      },
+      "placeholders": {
+        "title": "Ex: Toyota RAV4 2023",
+        "location": "Ex: Dakar, Almadies",
+        "price": "Ex: 25000",
+        "brand": "Ex: Toyota",
+        "model": "Ex: RAV4",
+        "year": "Ex: 2023",
+        "mileage": "Ex: 50000",
+        "description": "Décrivez votre véhicule...",
+        "phone": "Ex: +221 77 123 45 67",
+        "email": "Ex: contact@example.com"
+      },
+      "options": {
+        "selectCategory": "Sélectionnez une catégorie",
+        "car": "Voiture",
+        "motorcycle": "Moto",
+        "truck": "Camion",
+        "bus": "Bus",
+        "utility": "Utilitaire",
+        "suv": "SUV / 4x4",
+        "luxury": "Voiture de luxe",
+        "petrol": "Essence",
+        "diesel": "Diesel",
+        "electric": "Électrique",
+        "hybrid": "Hybride",
+        "manual": "Manuelle",
+        "automatic": "Automatique"
+      },
+      "equipment": {
+        "airConditioning": "Climatisation",
+        "gps": "GPS",
+        "bluetooth": "Bluetooth",
+        "rearCamera": "Caméra de recul",
+        "airbags": "Airbags",
+        "abs": "ABS"
+      },
+      "submitButton": "Publier l'annonce"
+    },
+    "upload": {
+      "uploadText": "Cliquez ou glissez-déposez vos images ici",
+      "uploadHint": "JPG, PNG, WebP (max. 10 images, 5MB par image)",
+      "imageCounter": "/ 10 images sélectionnées"
+    },
+    "footer": {
+      "copyright": "© 2024 Dalal Pro - Plateforme de location immobilière et véhicules",
+      "security": "Vos données sont sécurisées avec Firebase & Cloudinary"
+    }
+  },
+  
+  "footer": {
+    "aboutTitle": "Dalal Pro",
+    "aboutDescription": "Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.",
+    "servicesTitle": "Nos Services",
+    "serviceFurnishedHousing": "Logement meublé",
+    "serviceCarRental": "Location voiture",
+    "serviceExcursions": "Excursions",
+    "serviceCustomTours": "Circuits sur mesure",
+    "serviceRestaurants": "Restaurants",
+    "contactTitle": "Contact",
+    "navigationTitle": "Navigation",
+    "nav": {
+      "accommodation": "Hébergements",
+      "transportation": "Transports",
+      "activities": "Activités",
+      "quickContact": "Contact rapide"
+    },
+    "supportTitle": "Support",
+    "newsletterTitle": "Newsletter",
+    "newsletterDescription": "Recevez nos meilleures offres",
+    "newsletterPlaceholder": "Votre email",
+    "copyright": "© 2023 Dalal Pro. Tous droits réservés."
+  },
+  
+  "languages": {
+    "french": "Français",
+    "english": "English",
+    "spanish": "Español"
+  }
+}

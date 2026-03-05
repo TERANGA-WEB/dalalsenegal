@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="reservationHousing.pageTitle">Réserver - Dalal Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <img src="/image/logodalal.jpg" 
+                     alt="Logo Dalal Pro - Retour à l'accueil" 
+                     width="120" 
+                     height="40"
+                     data-i18n-alt="header.logoAlt">
+            </a>
+            
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <a href="logement.html" class="nav-link" data-i18n="header.nav.logement">Logement</a>
+                <a href="transport.html" class="nav-link" data-i18n="header.nav.transport">Transport</a>
+                <a href="decouverte.html" class="nav-link" data-i18n="header.nav.decouverte">Découverte</a>
+                <a href="plus.html" class="nav-link" data-i18n="header.nav.plus">Plus</a>
+                
+                <div class="auth-buttons">
+                    <a href="connexion.html" class="btn btn-login" data-i18n="header.auth.login">Connexion</a>
+                    <a href="creecompte.html" class="btn btn-signup" data-i18n="header.auth.signup">S'inscrire</a>
+                </div>
+            </nav>
+            
+            <a href="identification.html" class="mobile-login" aria-label="Connexion">
+                <i class="fas fa-circle-user" aria-hidden="true"></i>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Menu navigation mobile" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation Mobile -->
+    <nav class="mobile-nav" aria-label="Navigation mobile" hidden>
+        <button class="close-menu" aria-label="Fermer le menu">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <ul class="mobile-nav-list">
+            <li><a href="logement.html" class="mobile-nav-link" data-i18n="header.nav.logement">Logement</a></li>
+            <li><a href="transport.html" class="mobile-nav-link" data-i18n="header.nav.transport">Transport</a></li>
+            <li><a href="decouverte.html" class="mobile-nav-link" data-i18n="header.nav.decouverte">Découverte</a></li>
+            <li><a href="connexion.html" class="mobile-nav-link" data-i18n="header.auth.login">Connexion</a></li>
+            <li><a href="creecompte.html" class="mobile-nav-link" data-i18n="header.auth.signup">S'inscrire</a></li>
+        </ul>
+    </nav>
+
+    <!-- Overlay pour menu mobile -->
+    <div class="mobile-overlay" aria-hidden="true"></div>
+
+    <!-- Contenu principal -->
+    <main class="main-content reservation-page">
+        <div class="container">
+            <header class="section-header">
+                <h1 class="section-title" data-i18n="reservationHousing.mainTitle">Réserver ce logement</h1>
+                <p class="section-subtitle" data-i18n="reservationHousing.subtitle">Complétez le formulaire pour effectuer votre réservation</p>
+            </header>
+            
+            <div class="reservation-container">
+                <div class="reservation-details" id="reservation-details" role="region" aria-label="Détails du logement">
+                    <!-- Détails du logement chargés dynamiquement -->
+                    <div class="loading-placeholder">
+                        <p data-i18n="reservationHousing.loadingText">Chargement des détails du logement...</p>
+                    </div>
+                </div>
+                
+                <div class="reservation-form-container">
+                    <h2 class="form-title" data-i18n="reservationHousing.formTitle">Informations de réservation</h2>
+                    <form id="reservationForm" class="reservation-form">
+                        <div class="form-group">
+                            <label for="nom" class="form-label" data-i18n="reservationHousing.labels.fullName">Nom complet <span class="required">*</span></label>
+                            <input type="text" id="nom" name="nom" class="form-input" required aria-required="true">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label" data-i18n="reservationHousing.labels.email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" class="form-input" required aria-required="true">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telephone" class="form-label" data-i18n="reservationHousing.labels.phone">Téléphone <span class="required">*</span></label>
+                            <input type="tel" id="telephone" name="telephone" class="form-input" required aria-required="true">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date-arrivee" class="form-label" data-i18n="reservationHousing.labels.arrivalDate">Date d'arrivée <span class="required">*</span></label>
+                                <input type="date" id="date-arrivee" name="date-arrivee" class="form-input" required aria-required="true">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="date-depart" class="form-label" data-i18n="reservationHousing.labels.departureDate">Date de départ <span class="required">*</span></label>
+                                <input type="date" id="date-depart" name="date-depart" class="form-input" required aria-required="true">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label" data-i18n="reservationHousing.labels.message">Message (optionnel)</label>
+                            <textarea id="message" name="message" rows="4" class="form-textarea"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-reserve" data-i18n="reservationHousing.submitButton">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            Confirmer la réservation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.aboutTitle">Dalal Pro</h3>
+                    <p class="footer-description" data-i18n="footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Abonnez-vous à notre chaîne YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.servicesTitle">Nos Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="logement.html" data-i18n="footer.serviceFurnishedHousing">Logement meublé</a></li>
+                        <li><a href="transport.html" data-i18n="footer.serviceCarRental">Location voiture</a></li>
+                        <li><a href="decouverte.html" data-i18n="footer.serviceExcursions">Excursions</a></li>
+                        <li><a href="lieux.html" data-i18n="footer.serviceCustomTours">Circuits sur mesure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.contactTitle">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> info@dalalpro.sn</li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright" data-i18n="footer.copyright">&copy; 2023 Dalal Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts optimisés -->
+    <script src="principal.js"></script>
+    <script src="dalalpro-translate.js"></script>
+    <script src="global.js"></script>
+
+</body>
+</html>

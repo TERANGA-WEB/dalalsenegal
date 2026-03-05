@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="places.pageTitle">Lieux à visiter | Dalal Sénégal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/code/Principal/style.css">
+    <link rel="stylesheet" href="biblio.css">
+
+  
+</head>
+<body>
+    <!-- Header -->
+    <header>
+          <div class="next-btn">
+  <a href="decouverte.html" class="btn-back">
+    <span class="btn-back-text" data-i18n="common.backButton">Retour</span>
+    <svg class="btn-back-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </a>
+</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-lieux">
+        <div class="hero-content">
+            <h1 data-i18n="places.heroTitle">Explorez les Lieux du Sénégal</h1>
+            <p data-i18n="places.heroSubtitle">Découvrez des sites touristiques et de loisirs uniques</p>
+            <div class="hero-search">
+                <input type="text" 
+                       placeholder="Rechercher un lieu..." 
+                       id="searchInput"
+                       data-i18n-placeholder="places.searchPlaceholder">
+                <button class="btn btn-primary" id="searchButton">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="lieux-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="places.recommendedTitle">Nos Lieux Recommandés</h2>
+                    <p class="results-count" id="lieuCount" data-i18n="places.availableCount">12 lieux disponibles</p>
+                </div>
+
+                <div class="lieux-grid" id="lieuxGrid">
+                    <!-- Cartes injectées par JS -->
+                </div>
+
+                <!-- Load More -->
+                <div class="load-more-container">
+                    <button class="btn btn-outline" id="loadMore" data-i18n="places.loadMoreButton">
+                        <i class="fas fa-plus"></i> Charger plus de lieux
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer existant -->
+    <footer>
+        <!-- ton footer actuel -->
+    </footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+    authDomain: "studio-6360464294-56d02.firebaseapp.com",
+    projectId: "studio-6360464294-56d02",
+    storageBucket: "studio-6360464294-56d02.appspot.com",
+    messagingSenderId: "528522157907",
+    appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const lieuxGrid = document.getElementById('lieuxGrid');
+
+function generateStars(rating) {
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= rating) stars += '<i class="fas fa-star"></i>';
+        else if (i - 0.5 <= rating) stars += '<i class="fas fa-star-half-alt"></i>';
+        else stars += '<i class="far fa-star"></i>';
+    }
+    return stars;
+}
+
+function displayLieux(lieux) {
+    lieuxGrid.innerHTML = '';
+    lieux.forEach(lieu => {
+        const card = document.createElement('div');
+        card.className = 'lieu-card';
+        card.innerHTML = `
+            <div class="card-image">
+                <img src="${lieu.photos?.[0] || 'https://via.placeholder.com/400x250/065f42/ffffff?text=Lieu'}" alt="${lieu.nom}" loading="lazy">
+            </div>
+            <div class="card-content">
+                <h3 class="lieu-name">${lieu.nom}</h3>
+                <div class="card-footer">
+                    <div class="rating">
+                        ${generateStars(lieu.note || 4.5)}
+                        <span class="rating-text">${lieu.note || 4.5}</span>
+                    </div>
+                    <button class="btn btn-primary view-btn" data-i18n="places.viewButton">
+                        Voir <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+
+        // Ajouter l'événement pour rediriger vers la page description avec l'ID
+        const viewBtn = card.querySelector('.view-btn');
+        viewBtn.addEventListener('click', () => {
+            window.location.href = `description.html?id=${lieu.id}`;
+        });
+
+        lieuxGrid.appendChild(card);
+    });
+
+    const countEl = document.getElementById('lieuCount');
+    if (countEl) countEl.textContent = `${lieux.length} lieux disponibles`;
+}
+
+async function getLieux() {
+    try {
+        const snapshot = await getDocs(collection(db, "lieux"));
+        const lieux = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        displayLieux(lieux);
+    } catch (error) {
+        console.error("Erreur lors de la récupération des lieux:", error);
+        lieuxGrid.innerHTML = `<div class="error-message"><i class="fas fa-exclamation-triangle"></i><h3>Erreur de chargement</h3><p>Impossible de charger les lieux. Veuillez réessayer.</p></div>`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', getLieux);
+</script>
+<script src="global.js"></script>
+<script src="dalalpro-translate.js"></script>
+
+
+</body>
+</html>

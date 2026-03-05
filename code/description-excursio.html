@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Description Excursion | Parfait Wags</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header identique -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">Parfait Wags</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="logement.html">Logements</a></li>
+                    <li><a href="excursions.html">Excursions</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Loader -->
+            <div id="loader" class="loader">
+                <div class="spinner"></div>
+                <p>Chargement des détails de l'excursion...</p>
+            </div>
+
+            <!-- Message d'erreur -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <!-- Le message d'erreur sera injecté ici -->
+            </div>
+
+            <!-- Section Contenu (cachée initialement) -->
+            <section id="contentSection" class="description-section" style="display: none;">
+                <!-- Bouton retour -->
+                <div class="back-button">
+                    <a href="excursions.html" class="btn-secondary">
+                        ← Retour aux excursions
+                    </a>
+                </div>
+
+                <!-- En-tête avec titre et prix -->
+                <div class="description-header">
+                    <h1 id="excursionTitle">Chargement...</h1>
+                    <div class="price-tag">
+                        <span id="excursionPrice">...</span>
+                        <span class="price-note">par personne</span>
+                    </div>
+                </div>
+
+                <!-- Galerie d'images -->
+                <div class="gallery-section">
+                    <div id="excursionGallery" class="gallery-container">
+                        <!-- Les images seront injectées ici -->
+                    </div>
+                </div>
+
+                <!-- Informations détaillées -->
+                <div class="details-grid">
+                    <div class="details-card">
+                        <h3>Type d'activité</h3>
+                        <p id="excursionType">...</p>
+                    </div>
+                    <div class="details-card">
+                        <h3>Région</h3>
+                        <p id="excursionRegion">...</p>
+                    </div>
+                    <div class="details-card">
+                        <h3>Durée</h3>
+                        <p id="excursionDuration">...</p>
+                    </div>
+                </div>
+
+                <!-- Description complète -->
+                <div class="description-content">
+                    <h2>Description</h2>
+                    <div id="excursionDescription">
+                        <!-- La description sera injectée ici -->
+                    </div>
+                </div>
+
+                <!-- Section réservation -->
+                <div class="reservation-section">
+                    <div class="reservation-card">
+                        <h3>Réserver cette excursion</h3>
+                        <p>Profitez de cette expérience unique en réservant dès maintenant.</p>
+                        <a id="reservationBtn" href="#" class="btn-primary btn-large">
+                            Réserver maintenant
+                        </a>
+                        <p class="reservation-note">
+                            Réservation sécurisée • Annulation gratuite 24h à l'avance
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer identique -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Parfait Wags</h3>
+                    <p>Votre guide touristique de confiance</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>contact@parfaitwags.com</p>
+                    <p>+33 1 23 45 67 89</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Parfait Wags. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/principal.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialisation de la page description excursion
+            if (typeof initExcursionDescriptionPage === 'function') {
+                initExcursionDescriptionPage();
+            }
+            
+            // Gestion du menu mobile
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

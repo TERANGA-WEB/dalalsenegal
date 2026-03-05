@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="festivals.pageTitle">Festivals · Dalal Sénégal</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIABLES (identiques aux autres pages) ===== */
+        :root {
+            --primary: #065f42;
+            --primary-dark: #044a33;
+            --primary-light: #1a7b5c;
+            --secondary: #E1C85C;
+            --secondary-dark: #c9af3f;
+            --accent: #3a7562;
+            --white: #ffffff;
+            --light-bg: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
+            --border-radius: 24px;
+            --border-radius-sm: 16px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--gray-800);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER simplifié (bouton retour) ===== */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255,255,255,0.9);
+        }
+        .next-btn {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 24px;
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            padding: 8px 20px 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-back:hover {
+            transform: translateX(-4px);
+            color: var(--primary);
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow);
+        }
+        .btn-back-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-lieux {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 60px 24px;
+            text-align: center;
+            color: white;
+        }
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 32px;
+        }
+        .hero-search {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 60px;
+            padding: 4px 4px 4px 20px;
+            box-shadow: var(--shadow-lg);
+        }
+        .hero-search input {
+            flex: 1;
+            border: none;
+            padding: 14px 0;
+            font-size: 1rem;
+            background: transparent;
+            outline: none;
+            color: var(--gray-800);
+        }
+        .hero-search input::placeholder {
+            color: var(--gray-400);
+        }
+        .hero-search .btn-primary {
+            background: var(--primary);
+            border: none;
+            border-radius: 60px;
+            padding: 12px 28px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(6, 95, 66, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero-search .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        /* ===== SECTION PRINCIPALE ===== */
+        .main-content {
+            padding: 48px 0;
+        }
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+        .results-count {
+            background: var(--white);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: var(--gray-600);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            font-size: 0.95rem;
+        }
+
+        /* ===== GRILLE DES CARTES ===== */
+        .lieux-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        .lieu-card {
+            background: var(--white);
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+        }
+        .lieu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            background: var(--gray-200);
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .lieu-card:hover .card-image img {
+            transform: scale(1.03);
+        }
+        .card-content {
+            padding: 20px 18px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .lieu-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--gray-800);
+            line-height: 1.3;
+        }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        .rating i {
+            font-size: 0.9rem;
+        }
+        .rating-text {
+            margin-left: 6px;
+            color: var(--gray-600);
+            font-weight: 500;
+            background: var(--gray-100);
+            padding: 4px 8px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+        .view-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .view-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+        .view-btn i {
+            font-size: 0.8rem;
+        }
+
+        /* Message d'erreur */
+        .error-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            color: var(--gray-600);
+            border: 1px dashed var(--gray-300);
+        }
+        .error-message i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        .error-message h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--gray-800);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+        .footer-column h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            letter-spacing: 0.3px;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        .footer-column a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-column a:hover {
+            color: var(--secondary);
+            padding-left: 6px;
+        }
+        .social-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            .hero-search { flex-direction: column; background: transparent; box-shadow: none; gap: 12px; }
+            .hero-search input { background: white; border-radius: 60px; padding: 14px 20px; }
+            .section-header { flex-direction: column; gap: 12px; }
+            .results-count { align-self: flex-start; }
+        }
+        @media (max-width: 480px) {
+            .lieux-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header avec bouton retour uniquement -->
+    <header>
+        <div class="next-btn">
+            <a href="decouverte.html" class="btn-back">
+                <span class="btn-back-text" data-i18n="common.backButton">Retour</span>
+                <svg class="btn-back-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-lieux">
+        <div class="hero-content">
+            <h1 data-i18n="festivals.heroTitle">Explorez les Festivals du Sénégal</h1>
+            <p data-i18n="festivals.heroSubtitle">Ne manquez aucun événement culturel, musical ou gastronomique</p>
+            <div class="hero-search">
+                <input type="text" 
+                       placeholder="Rechercher un festival..." 
+                       id="searchInput"
+                       data-i18n-placeholder="festivals.searchPlaceholder">
+                <button class="btn btn-primary" id="searchButton">
+                    <i class="fas fa-search"></i> Rechercher
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="festivals.sectionTitle">Nos Festivals & Événements</h2>
+                <p class="results-count" id="festivalCount" data-i18n="festivals.availableCount">0 festivals disponibles</p>
+            </div>
+
+            <div class="lieux-grid" id="festivalsGrid">
+                <!-- Les cartes seront injectées ici par JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-i18n="footer.aboutTitle">Dalal Pro</h3>
+                    <p data-i18n="footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.contactTitle">Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dalalpro.sn</li>
+                        <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2023 Dalal Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Firebase (module) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+            authDomain: "studio-6360464294-56d02.firebaseapp.com",
+            projectId: "studio-6360464294-56d02",
+            storageBucket: "studio-6360464294-56d02.appspot.com",
+            messagingSenderId: "528522157907",
+            appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const festivalsGrid = document.getElementById('festivalsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) stars += '<i class="fas fa-star"></i>';
+                else if (i - 0.5 <= rating) stars += '<i class="fas fa-star-half-alt"></i>';
+                else stars += '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+
+        function displayFestivals(festivals) {
+            festivalsGrid.innerHTML = '';
+            if (!festivals.length) {
+                festivalsGrid.innerHTML = `<div class="error-message"><i class="fas fa-calendar-times"></i><h3>Aucun festival trouvé</h3><p>Essayez une autre recherche ou revenez plus tard.</p></div>`;
+                document.getElementById('festivalCount').textContent = '0 festival disponible';
+                return;
+            }
+            festivals.forEach(festival => {
+                const card = document.createElement('div');
+                card.className = 'lieu-card';
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${festival.photos?.[0] || 'https://via.placeholder.com/400x250/065f42/ffffff?text=Festival'}" alt="${festival.nom}" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="lieu-name">${festival.nom}</h3>
+                        <div class="card-footer">
+                            <div class="rating">
+                                ${generateStars(festival.note || 4.5)}
+                                <span class="rating-text">${festival.note || 4.5}</span>
+                            </div>
+                            <button class="view-btn" data-i18n="festivals.viewButton">
+                                Voir <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                const viewBtn = card.querySelector('.view-btn');
+                viewBtn.addEventListener('click', () => {
+                    window.location.href = `description.html?id=${festival.id}`;
+                });
+
+                festivalsGrid.appendChild(card);
+            });
+
+            const countEl = document.getElementById('festivalCount');
+            if (countEl) countEl.textContent = `${festivals.length} festival${festivals.length > 1 ? 's' : ''} disponible${festivals.length > 1 ? 's' : ''}`;
+        }
+
+        async function getFestivals() {
+            try {
+                const snapshot = await getDocs(collection(db, "festivals"));
+                const festivals = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                displayFestivals(festivals);
+            } catch (error) {
+                console.error("Erreur lors de la récupération des festivals:", error);
+                festivalsGrid.innerHTML = `<div class="error-message"><i class="fas fa-exclamation-triangle"></i><h3>Erreur de chargement</h3><p>Impossible de charger les festivals. Veuillez réessayer.</p></div>`;
+            }
+        }
+
+        // Fonction de recherche (filtre côté client)
+        function filterFestivals(searchTerm) {
+            const cards = festivalsGrid.querySelectorAll('.lieu-card');
+            cards.forEach(card => {
+                const name = card.querySelector('.lieu-name')?.textContent.toLowerCase() || '';
+                if (name.includes(searchTerm.toLowerCase())) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            const visibleCount = Array.from(cards).filter(card => card.style.display !== 'none').length;
+            document.getElementById('festivalCount').textContent = `${visibleCount} festival${visibleCount > 1 ? 's' : ''} disponible${visibleCount > 1 ? 's' : ''}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            getFestivals();
+
+            // Recherche
+            searchButton.addEventListener('click', () => {
+                filterFestivals(searchInput.value);
+            });
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') filterFestivals(searchInput.value);
+            });
+        });
+    </script>
+
+    <!-- Scripts de traduction et global (conservés) -->
+    <script src="dalalpro-translate.js"></script>
+    <script src="global.js"></script>
+</body>
+</html>

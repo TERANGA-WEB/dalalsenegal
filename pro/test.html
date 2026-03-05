@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.googleapis.com 'unsafe-inline'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com; img-src 'self' data: https:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; frame-src 'self'; object-src 'none'">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="discovery.pageTitle">Dalal Senegal - Découvrez le Sénégal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS externe -->
+    <link rel="stylesheet" href="decouvert.css">
+</head>
+<body>
+
+    <!-- HEADER (sans mobile-login) -->
+    <header class="header">
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <img src="https://imagesend.fr/uploads/20260304/b65dacf3269782ee326d565e9f35d991466d6146.png" alt="Logo Dalal Sénégal" data-i18n-alt="header.logoAlt">
+            </a>
+            <nav class="desktop-nav">
+                <a href="logement.html" data-i18n="header.nav.logement">Logement</a>
+                <a href="transport.html" data-i18n="header.nav.transport">Transport</a>
+                <a href="decouverte.html" class="active" data-i18n="header.nav.decouverte">Découverte</a>
+                <a href="plus.html" data-i18n="header.nav.plus">Plus</a>
+            </nav>
+            <div class="auth-buttons">
+                <a href="identification.html" class="btn-login" data-i18n="header.auth.login">Connexion</a>
+                <a href="identification.html" class="btn-signup" data-i18n="header.auth.signup">S'inscrire</a>
+            </div>
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- NAVIGATION MOBILE -->
+    <nav class="mobile-nav">
+        <button class="close-menu" aria-label="Fermer le menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="logement.html" data-i18n="header.nav.logement">Logement</a></li>
+            <li><a href="transport.html" data-i18n="header.nav.transport">Transport</a></li>
+            <li><a href="decouverte.html" data-i18n="header.nav.decouverte">Découverte</a></li>
+            <li><a href="plus.html" data-i18n="header.nav.plus">Plus</a></li>
+            <li><a href="identification.html" data-i18n="header.auth.login">Connexion</a></li>
+            <li><a href="identification.html" data-i18n="header.auth.signup">S'inscrire</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-discovery">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-i18n="discovery.hero.title">Découvrez le Sénégal</h1>
+                <p data-i18n="discovery.hero.subtitle">Explorez les trésors culturels, gastronomiques et naturels de cette terre d'accueil</p>
+                <div class="hero-badges">
+                    <span class="badge" data-i18n="discovery.hero.badges.gastronomy"><i class="fas fa-utensils"></i> Gastronomie</span>
+                    <span class="badge" data-i18n="discovery.hero.badges.heritage"><i class="fas fa-landmark"></i> Patrimoine</span>
+                    <span class="badge" data-i18n="discovery.hero.badges.culture"><i class="fas fa-music"></i> Culture</span>
+                    <span class="badge" data-i18n="discovery.hero.badges.nature"><i class="fas fa-umbrella-beach"></i> Nature</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Restaurants -->
+    <section id="restaurants" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="discovery.restaurants.title">Restaurants au Sénégal</h2>
+                <p data-i18n="discovery.restaurants.subtitle">Découvrez la gastronomie sénégalaise à travers nos meilleures adresses</p>
+            </div>
+            <div class="services-grid" id="restaurants-grid"></div>
+            <div class="voir-plus-container">
+                <a href="restaurant.html" class="service-btn" data-i18n="discovery.restaurants.viewAllButton">
+                    <i class="fas fa-arrow-right"></i> les restaurants
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Lieux Incontournables -->
+    <section id="lieux-incontournables" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="discovery.places.title">Lieux Incontournables</h2>
+                <p data-i18n="discovery.places.subtitle">Visitez les sites emblématiques qui font la renommée du Sénégal</p>
+            </div>
+            <div class="services-grid" id="lieux-grid"></div>
+            <div class="voir-plus-container">
+                <a href="lieux.html" class="service-btn" data-i18n="discovery.places.viewAllButton">
+                    <i class="fas fa-arrow-right"></i> lieux incontournables
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Festival & Événement -->
+    <section id="festivals-evenements" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="discovery.festivals.title">Festivals & Événements</h2>
+                <p data-i18n="discovery.festivals.subtitle">Vivez l'effervescence des festivals et événements culturels du Sénégal</p>
+            </div>
+            <div class="services-grid" id="evenements-grid"></div>
+            <div class="voir-plus-container">
+                <a href="festival.html" class="service-btn" data-i18n="discovery.festivals.viewAllButton">
+                    <i class="fas fa-arrow-right"></i> les festivals-evenements
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 data-i18n="discovery.newsletter.title">Restez informé</h2>
+                <p data-i18n="discovery.newsletter.subtitle">Recevez les dernières actualités sur les événements et lieux à découvrir au Sénégal</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Votre adresse email" required data-i18n-placeholder="discovery.newsletter.placeholder">
+                    <button type="submit" class="btn-primary" data-i18n="discovery.newsletter.button">S'abonner</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-i18n="footer.aboutTitle">Dalal Senegal</h3>
+                    <p data-i18n="discovery.footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.servicesTitle">Nos Services</h3>
+                    <ul>
+                        <li><a href="logement.html" data-i18n="footer.serviceFurnishedHousing">Logement meublé</a></li>
+                        <li><a href="transport.html" data-i18n="footer.serviceCarRental">Location voiture</a></li>
+                        <li><a href="decouverte.html" data-i18n="footer.serviceExcursions">Excursions</a></li>
+                        <li><a href="lieux.html" data-i18n="footer.serviceCustomTours">Circuits sur mesure</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="discovery.footer.discoveryTitle">Découverte</h3>
+                    <ul>
+                        <li><a href="restaurants" data-i18n="discovery.footer.restaurants">Restaurants</a></li>
+                        <li><a href="lieux" data-i18n="discovery.footer.touristPlaces">Lieux touristiques</a></li>
+                        <li><a href="festival.html" data-i18n="discovery.footer.events">Événements</a></li>
+                        <li><a href="decouverte.html" data-i18n="discovery.footer.localGuides">Guides locaux</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-i18n="footer.contactTitle">Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dalalsenegal.sn</li>
+                        <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2023 Dalal Senegal. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script du menu burger -->
+    <script>
+        (function() {
+            document.addEventListener('DOMContentLoaded', function() {
+                const toggle = document.querySelector('.menu-toggle');
+                const mobileNav = document.querySelector('.mobile-nav');
+                const closeBtn = document.querySelector('.close-menu');
+
+                if (!toggle || !mobileNav) return;
+
+                function openMenu() {
+                    mobileNav.classList.add('active');
+                    toggle.setAttribute('aria-expanded', 'true');
+                }
+
+                function closeMenu() {
+                    mobileNav.classList.remove('active');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (mobileNav.classList.contains('active')) {
+                        closeMenu();
+                    } else {
+                        openMenu();
+                    }
+                });
+
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        closeMenu();
+                    });
+                }
+
+                mobileNav.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', closeMenu);
+                });
+            });
+        })();
+    </script>
+
+    <!-- Script de traduction (externe) -->
+    <script src="dalalpro-translate.js"></script>
+
+    <!-- Script principal Firebase (module) - corrigé -->
+    <script type="module">
+        // ============================================
+        // DALAL SÉNÉGAL - DÉCOUVERTE (CORRIGÉ)
+        // Version modulaire Firebase v11
+        // ============================================
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+            authDomain: "studio-6360464294-56d02.firebaseapp.com",
+            projectId: "studio-6360464294-56d02",
+            storageBucket: "studio-6360464294-56d02.appspot.com",
+            messagingSenderId: "528522157907",
+            appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        console.log("✅ Firebase initialisé (modulaire)");
+
+        function createStars(rating = 0) {
+            const maxStars = 5;
+            let starsHTML = '';
+            for (let i = 1; i <= maxStars; i++) {
+                starsHTML += `<i class="fas fa-star${i <= rating ? '' : '-half-alt'}"></i>`;
+            }
+            return `<div class="rating-stars">${starsHTML}</div>`;
+        }
+
+        function createCard(data, type) {
+            const div = document.createElement('div');
+            div.classList.add('service-card');
+
+            const photo = data.photos && data.photos.length > 0 ? data.photos[0] : '/image/default.jpg';
+            const rating = data.note || 4;
+
+            let voirPlusLink = "#";
+            if (type === "restaurants") voirPlusLink = "restaurant.html";
+            else if (type === "lieux") voirPlusLink = "lieux.html";
+            else if (type === "festivals") voirPlusLink = "festival.html";
+
+            div.innerHTML = `
+                <div class="card-image">
+                    <img src="${photo}" alt="${data.nom || 'Image'}">
+                </div>
+                <div class="card-content">
+                    <h3>${data.nom || 'Sans titre'}</h3>
+                    ${createStars(rating)}
+                    <p>${data.description ? data.description.substring(0, 80) + '...' : 'Aucune description'}</p>
+                    <a href="${voirPlusLink}" class="btn-voir">Voir plus</a>
+                </div>
+            `;
+            return div;
+        }
+
+        async function fetchAndDisplay(collectionName, containerId, maxItems = 3) {
+            const container = document.getElementById(containerId);
+            if (!container) {
+                console.warn(`⚠️ Conteneur #${containerId} introuvable`);
+                return;
+            }
+
+            container.innerHTML = `<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Chargement...</div>`;
+
+            try {
+                const snapshot = await getDocs(collection(db, collectionName));
+                container.innerHTML = '';
+
+                if (snapshot.empty) {
+                    container.innerHTML = `<div class="no-data"><i class="fas fa-info-circle"></i> Aucune donnée disponible</div>`;
+                    return;
+                }
+
+                let count = 0;
+                snapshot.forEach(docSnap => {
+                    if (count >= maxItems) return;
+                    const data = docSnap.data();
+                    data.id = docSnap.id;
+                    const card = createCard(data, collectionName);
+                    container.appendChild(card);
+                    count++;
+                });
+
+                console.log(`✅ ${count} élément(s) affiché(s) pour ${collectionName}`);
+            } catch (err) {
+                console.error(`❌ Erreur récupération ${collectionName}:`, err);
+                container.innerHTML = `<div class="error-message"><i class="fas fa-exclamation-triangle"></i> Erreur de chargement</div>`;
+            }
+        }
+
+        function loadMainPages() {
+            fetchAndDisplay('restaurants', 'restaurants-grid');
+            fetchAndDisplay('lieux', 'lieux-grid');
+            fetchAndDisplay('festivals', 'evenements-grid');
+        }
+
+        function loadDetailsPage() {
+            const nomEl = document.getElementById("detail-nom");
+            if (!nomEl) return;
+
+            const categorieEl = document.getElementById("detail-categorie");
+            const descEl = document.getElementById("detail-description");
+            const localEl = document.getElementById("detail-localisation");
+            const imagesEl = document.getElementById("detail-images");
+            const visitBtn = document.getElementById("visit-map-btn");
+            const backBtn = document.getElementById("back-btn");
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get("id");
+            const type = urlParams.get("type");
+
+            if (!id || !type) {
+                return;
+            }
+
+            if (backBtn) {
+                backBtn.addEventListener("click", () => window.history.back());
+            }
+
+            async function loadDetails() {
+                try {
+                    const docRef = doc(db, type, id);
+                    const snap = await getDoc(docRef);
+
+                    if (!snap.exists()) {
+                        if (nomEl) nomEl.textContent = "Document introuvable";
+                        return;
+                    }
+
+                    const data = snap.data();
+                    if (nomEl) nomEl.textContent = data.nom || "Nom indisponible";
+                    if (categorieEl) categorieEl.textContent = data.typeCuisine || data.type || "—";
+                    if (descEl) descEl.textContent = data.description || "Aucune description";
+                    if (localEl) localEl.textContent = data.adresse || data.localisation || data.lieu || "Non renseigné";
+
+                    const locText = localEl ? localEl.textContent : "";
+                    if (visitBtn && locText) {
+                        visitBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(locText)}`;
+                        visitBtn.style.display = "inline-flex";
+                    } else if (visitBtn) {
+                        visitBtn.style.display = "none";
+                    }
+
+                    const imgs = data.images || data.photos || [];
+                    if (imagesEl) {
+                        imagesEl.innerHTML = "";
+                        if (imgs.length === 0) {
+                            imagesEl.innerHTML = `<p style="color:#777;">Aucune image</p>`;
+                        } else {
+                            let current = 0;
+                            const img = document.createElement("img");
+                            img.src = imgs[current];
+                            img.alt = "Image";
+                            img.style.width = "100%";
+                            img.style.borderRadius = "8px";
+                            imagesEl.appendChild(img);
+
+                            if (imgs.length > 1) {
+                                const prev = document.createElement("button");
+                                prev.textContent = "<";
+                                prev.className = "slider-btn prev-btn";
+                                const next = document.createElement("button");
+                                next.textContent = ">";
+                                next.className = "slider-btn next-btn";
+                                imagesEl.appendChild(prev);
+                                imagesEl.appendChild(next);
+
+                                prev.addEventListener("click", () => {
+                                    current = (current - 1 + imgs.length) % imgs.length;
+                                    img.src = imgs[current];
+                                });
+
+                                next.addEventListener("click", () => {
+                                    current = (current + 1) % imgs.length;
+                                    img.src = imgs[current];
+                                });
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.error("❌ Erreur chargement détail :", err);
+                    if (nomEl) nomEl.textContent = "Erreur de chargement";
+                }
+            }
+
+            loadDetails();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadMainPages();
+            loadDetailsPage();
+        });
+    </script>
+</body>
+</html>

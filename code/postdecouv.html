@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dalal Senegal - Administration</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23065F45' width='100' height='50'/><rect fill='%23F5D042' width='100' height='50' y='50'/><circle fill='%23065F45' cx='50' cy='50' r='15'/></svg>" type="image/svg+xml">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="post.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <span>DALAL <strong>SENEGAL</strong></span>
+            </a>
+            
+            <nav class="desktop-nav">
+                <a href="#" class="nav-link active" data-section="home">Accueil Admin</a>
+                <a href="#" class="nav-link" data-section="lieux-section">Lieux</a>
+                <a href="#" class="nav-link" data-section="restaurants-section">Restaurants</a>
+                <a href="#" class="nav-link" data-section="festivals-section">Festivals</a>
+                
+                <div class="auth-buttons">
+                    <a href="#" class="btn-login">Tableau de bord</a>
+                    <a href="#" class="btn-signup">Déconnexion</a>
+                </div>
+            </nav>
+            
+            <a href="#" class="mobile-login" aria-label="Connexion">
+                <i class="fas fa-circle-user"></i>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile nav -->
+    <nav class="mobile-nav">
+        <button class="close-menu" aria-label="Fermer le menu"><i class="fas fa-times"></i></button>
+        <ul>
+            <li><a href="#" class="nav-link" data-section="home">Accueil Admin</a></li>
+            <li><a href="#" class="nav-link" data-section="lieux-section">Lieux</a></li>
+            <li><a href="#" class="nav-link" data-section="restaurants-section">Restaurants</a></li>
+            <li><a href="#" class="nav-link" data-section="festivals-section">Festivals</a></li>
+            <li><a href="#">Tableau de bord</a></li>
+            <li><a href="#">Déconnexion</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECTION ACCUEIL -->
+    <section id="home" class="section active">
+        <div class="welcome-text">
+            <h2>Interface d'Administration</h2>
+            <p>Gérez le contenu de votre site Dalal Senegal</p>
+        </div>
+        <div class="buttons-container">
+            <button class="btn btn-primary section-btn" data-section="lieux-section">
+                <i class="fas fa-landmark btn-icon"></i>
+                <span>Lieux Incontournables</span>
+            </button>
+            <button class="btn btn-primary section-btn" data-section="restaurants-section">
+                <i class="fas fa-utensils btn-icon"></i>
+                <span>Restaurants</span>
+            </button>
+            <button class="btn btn-primary section-btn" data-section="festivals-section">
+                <i class="fas fa-music btn-icon"></i>
+                <span>Festivals & Événements</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE LIEUX INCONTOURNABLES -->
+    <section id="lieux-section" class="section">
+        <div class="form-header">
+            <button type="button" class="btn-back back-btn" data-section="home">
+                <i class="fas fa-arrow-left"></i> Retour
+            </button>
+            <h2>Lieux Incontournables</h2>
+            <p>Ajoutez un nouveau lieu touristique à découvrir</p>
+        </div>
+        
+        <form id="form-lieu">
+            <div class="form-group">
+                <label for="nom-lieu" class="form-label">Nom du lieu</label>
+                <input type="text" id="nom-lieu" name="nom-lieu" class="form-input" placeholder="Ex: Île de Gorée" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description-lieu" class="form-label">Description</label>
+                <textarea id="description-lieu" name="description-lieu" class="form-textarea" placeholder="Décrivez ce lieu exceptionnel..." required></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="localisation-lieu" class="form-label">Localisation</label>
+                    <input type="text" id="localisation-lieu" name="localisation-lieu" class="form-input" placeholder="Ex: Dakar, Sénégal" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="categorie-lieu" class="form-label">Catégorie</label>
+                    <select id="categorie-lieu" name="categorie-lieu" class="form-select" required>
+                        <option value="plage">Plage</option>
+                        <option value="historique">Site Historique</option>
+                        <option value="nature">Nature</option>
+                        <option value="culturel">Site Culturel</option>
+                        <option value="religieux">Site Religieux</option>
+                        <option value="urbain">Site Urbain</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="photos-lieu" class="form-label">Photos du lieu</label>
+                <div class="upload-area" id="upload-lieu-area">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <div class="upload-text">Cliquez ou glissez-déposez vos photos</div>
+                    <div class="upload-hint">Formats acceptés: JPG, PNG (max 5MB)</div>
+                    <input type="file" id="photos-lieu" class="file-input" accept="image/*" multiple>
+                </div>
+                <div class="preview-container" id="preview-lieu-container"></div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">
+                    <i class="fas fa-undo"></i> Réinitialiser
+                </button>
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane"></i> Enregistrer le lieu
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- FORMULAIRE RESTAURANTS -->
+    <section id="restaurants-section" class="section">
+        <div class="form-header">
+            <button type="button" class="btn-back back-btn" data-section="home">
+                <i class="fas fa-arrow-left"></i> Retour
+            </button>
+            <h2>Restaurants</h2>
+            <p>Ajoutez un nouveau restaurant à recommander</p>
+        </div>
+        
+        <form id="form-restaurant">
+            <div class="form-group">
+                <label for="nom-restaurant" class="form-label">Nom du restaurant</label>
+                <input type="text" id="nom-restaurant" name="nom-restaurant" class="form-input" placeholder="Ex: Le Lagon" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description-restaurant" class="form-label">Description</label>
+                <textarea id="description-restaurant" name="description-restaurant" class="form-textarea" placeholder="Décrivez l'ambiance et la cuisine..." required></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="adresse-restaurant" class="form-label">Adresse</label>
+                    <input type="text" id="adresse-restaurant" name="adresse-restaurant" class="form-input" placeholder="Ex: Rue Parchappe, Dakar" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialite-restaurant" class="form-label">Spécialités</label>
+                    <input type="text" id="specialite-restaurant" name="specialite-restaurant" class="form-input" placeholder="Ex: Thiéboudienne, Yassa..." required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prix-restaurant" class="form-label">Fourchette de prix</label>
+                    <select id="prix-restaurant" name="prix-restaurant" class="form-select" required>
+                        <option value="economique">Économique</option>
+                        <option value="moyen">Moyen</option>
+                        <option value="luxe">Haut de gamme</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="type-restaurant" class="form-label">Type de cuisine</label>
+                    <select id="type-restaurant" name="type-restaurant" class="form-select" required>
+                        <option value="senegalaise">Sénégalaise</option>
+                        <option value="africaine">Africaine</option>
+                        <option value="europeenne">Européenne</option>
+                        <option value="asiatique">Asiatique</option>
+                        <option value="internationale">Internationale</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="photos-restaurant" class="form-label">Photos du restaurant</label>
+                <div class="upload-area" id="upload-restaurant-area">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <div class="upload-text">Cliquez ou glissez-déposez vos photos</div>
+                    <div class="upload-hint">Formats acceptés: JPG, PNG (max 5MB)</div>
+                    <input type="file" id="photos-restaurant" class="file-input" accept="image/*" multiple>
+                </div>
+                <div class="preview-container" id="preview-restaurant-container"></div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">
+                    <i class="fas fa-undo"></i> Réinitialiser
+                </button>
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane"></i> Enregistrer le restaurant
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- FORMULAIRE FESTIVALS & ÉVÉNEMENTS -->
+    <section id="festivals-section" class="section">
+        <div class="form-header">
+            <button type="button" class="btn-back back-btn" data-section="home">
+                <i class="fas fa-arrow-left"></i> Retour
+            </button>
+            <h2>Festivals & Événements</h2>
+            <p>Ajoutez un nouveau festival ou événement</p>
+        </div>
+        
+        <form id="form-festival">
+            <div class="form-group">
+                <label for="nom-festival" class="form-label">Nom de l'événement</label>
+                <input type="text" id="nom-festival" name="nom-festival" class="form-input" placeholder="Ex: Festival du Sahel" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description-festival" class="form-label">Description</label>
+                <textarea id="description-festival" name="description-festival" class="form-textarea" placeholder="Décrivez l'événement et son programme..." required></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date-debut-festival" class="form-label">Date de début</label>
+                    <input type="date" id="date-debut-festival" name="date-debut-festival" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date-fin-festival" class="form-label">Date de fin</label>
+                    <input type="date" id="date-fin-festival" name="date-fin-festival" class="form-input" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="lieu-festival" class="form-label">Lieu</label>
+                    <input type="text" id="lieu-festival" name="lieu-festival" class="form-input" placeholder="Ex: Stade Léopold Sédar Senghor" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="type-festival" class="form-label">Type d'événement</label>
+                    <select id="type-festival" name="type-festival" class="form-select" required>
+                        <option value="musique">Musique</option>
+                        <option value="art">Arts</option>
+                        <option value="culture">Culture</option>
+                        <option value="cinema">Cinéma</option>
+                        <option value="danse">Danse</option>
+                         <option value="danse">Sport</option>
+                        <option value="gastronomie">Gastronomie</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="photos-festival" class="form-label">Photos de l'événement</label>
+                <div class="upload-area" id="upload-festival-area">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <div class="upload-text">Cliquez ou glissez-déposez vos photos</div>
+                    <div class="upload-hint">Formats acceptés: JPG, PNG (max 5MB)</div>
+                    <input type="file" id="photos-festival" class="file-input" accept="image/*" multiple>
+                </div>
+                <div class="preview-container" id="preview-festival-container"></div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">
+                    <i class="fas fa-undo"></i> Réinitialiser
+                </button>
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane"></i> Enregistrer l'événement
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section id="confirmation" class="section">
+        <div class="confirmation-content">
+            <div class="confirmation-icon"><i class="fas fa-check-circle"></i></div>
+            <h2 class="confirmation-title">Publication réussie ✅</h2>
+            <p class="confirmation-text">Votre contenu a été ajouté avec succès à la base de données.</p>
+            <button class="btn btn-primary back-btn" data-section="home">
+                <i class="fas fa-home"></i> Retour à l'accueil
+            </button>
+        </div>
+    </section>
+
+    <!-- JS principal -->
+    <script type="module" src="post.js"></script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+{
+  "common": {
+    "backButton": "Back",
+    "welcome": "Welcome to Dalal Sénégal",
+    "testTitle": "Internationalization Test",
+    "testDescription": "Test successful! The i18n system is working.",
+    "namePlaceholder": "Your full name",
+    "logoAlt": "Dalal Sénégal Logo",
+    "clickHere": "Click to continue",
+    "selectOption": "Choose an option",
+    "option1": "First option"
+  },
+  
+  "header": {
+    "logoAlt": "Dalal Pro Logo",
+    "companyName": "Dalal Sénégal",
+    "nav": {
+      "logement": "Housing",
+      "transport": "Transportation",
+      "decouverte": "Discovery",
+      "plus": "More"
+    },
+    "auth": {
+      "login": "Login",
+      "signup": "Sign Up"
+    }
+  },
+  
+  "transport": {
+    "pageTitle": "Available Transportation - Dalal Pro",
+    "mainTitle": "Our Available Vehicles",
+    "subtitle": "Choose the vehicle that suits your travel needs in Senegal",
+    "loading": "Loading vehicles...",
+    "noResultsTitle": "No vehicles available",
+    "noResultsText": "We don't have vehicles matching your criteria at the moment.",
+    "backToHome": "Back to home"
+  },
+  
+  "filters": {
+    "all": "All",
+    "cars": "Cars",
+    "suv": "4x4",
+    "minibus": "Minibus",
+    "motorbikes": "Motorcycles"
+  },
+  
+  "restaurants": {
+    "pageTitle": "Senegal Restaurants | Dalal Sénégal",
+    "heroTitle": "Discover Senegalese Gastronomy",
+    "heroSubtitle": "Authentic flavors and unforgettable culinary experiences",
+    "searchPlaceholder": "Search for a restaurant, specialty...",
+    "recommendedTitle": "Our Recommended Restaurants",
+    "availableCount": "12 restaurants available",
+    "loadMoreButton": "Load more restaurants",
+    "viewDetailsButton": "View",
+    "viewButton": "View"
+  },
+  
+  "reservationTransport": {
+    "pageTitle": "Transport Reservation - Dalal Pro",
+    "mainTitle": "BOOK",
+    "introText": "Complete your information to finalize your reservation",
+    "formTitle": "CONFIRMATION",
+    "labels": {
+      "rentalDates": "Rental dates",
+      "returnLocation": "Return location",
+      "fullName": "Full name",
+      "phone": "Phone"
+    },
+    "placeholders": {
+      "returnLocation": "Where would you like to return the vehicle?",
+      "fullName": "Your first and last name",
+      "phone": "77 000 00 00"
+    },
+    "priceLabel": "Total to pay",
+    "submitButton": "FINALIZE RESERVATION"
+  },
+  
+  "reservationHousing": {
+    "pageTitle": "Book - Dalal Pro",
+    "mainTitle": "Book this accommodation",
+    "subtitle": "Complete the form to make your reservation",
+    "loadingText": "Loading accommodation details...",
+    "formTitle": "Reservation information",
+    "labels": {
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "arrivalDate": "Arrival date",
+      "departureDate": "Departure date",
+      "message": "Message (optional)"
+    },
+    "submitButton": "Confirm reservation"
+  },
+  
+  "profile": {
+    "pageTitle": "Complete Your Profile - Dalal Sénégal",
+    "formTitle": "Complete Your Profile",
+    "labels": {
+      "lastName": "Last name",
+      "firstName": "First name",
+      "phone": "Phone",
+      "country": "Country"
+    },
+    "placeholders": {
+      "lastName": "Your last name",
+      "firstName": "Your first name",
+      "phone": "+221 77 000 00 00"
+    },
+    "options": {
+      "selectCountry": "Select your country",
+      "france": "France",
+      "belgium": "Belgium",
+      "senegal": "Senegal",
+      "mali": "Mali",
+      "ivoryCoast": "Ivory Coast",
+      "guinea": "Guinea",
+      "burkinaFaso": "Burkina Faso"
+    },
+    "saveButton": "Save"
+  },
+  
+  "information": {
+    "pageTitle": "Information - Dalal Sénégal",
+    "logoAlt": "Dalal Sénégal Logo",
+    "logoText": "Dalal",
+    "backButton": "Back to home",
+    "mainTitle": "Information",
+    "subtitle": "Discover all our additional services and resources to optimize your experience with Dalal Sénégal",
+    "cards": {
+      "dalalPro": {
+        "title": "Dalal Pro",
+        "description": "Premium solutions for tourism professionals with exclusive services and advantageous rates.",
+        "button": "Discover Pro"
+      },
+      "about": {
+        "title": "About Us",
+        "description": "Our story, our mission, and the values that have driven us since the beginning of this adventure.",
+        "button": "Our Story"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "description": "A specific question? Our dedicated team will respond as quickly as possible.",
+        "button": "Write to Us"
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Customize your user experience according to your specific preferences and needs.",
+        "button": "Configure"
+      },
+      "help": {
+        "title": "Help Center",
+        "description": "Find all answers to your questions in our comprehensive knowledge base.",
+        "button": "View Help"
+      },
+      "blog": {
+        "title": "Blog & News",
+        "description": "News, travel tips, and exclusive articles about discovering authentic Senegal.",
+        "button": "Read Blog"
+      },
+      "partners": {
+        "title": "Partners",
+        "description": "Discover our network of trusted partners throughout Senegal.",
+        "button": "View Partners"
+      },
+      "careers": {
+        "title": "Careers",
+        "description": "Join a passionate team and participate in our mission to promote Senegalese tourism.",
+        "button": "View Job Openings"
+      }
+    }
+  },
+  
+  "payment": {
+    "pageTitle": "Payment Method - Dalal Pro",
+    "backButton": "Back",
+    "mainTitle": "Payment Method",
+    "mobileMoneySection": "Mobile money",
+    "bankCardSection": "Bank card",
+    "methods": {
+      "wave": "Wave",
+      "waveAlt": "Wave",
+      "orangeMoney": "Orange Money",
+      "orangeMoneyAlt": "Orange Money",
+      "mtn": "MTN",
+      "mtnAlt": "MTN",
+      "mastercard": "Mastercard",
+      "paypal": "PayPal",
+      "visa": "Visa"
+    },
+    "bookNowButton": "Book now"
+  },
+  
+  "housing": {
+    "pageTitle": "Available Accommodations - Dalal Pro",
+    "mainTitle": "Our Available Accommodations",
+    "subtitle": "Discover our selection of accommodations in Senegal",
+    "filters": {
+      "all": "All",
+      "apartments": "Apartments",
+      "villas": "Villas",
+      "studios": "Studios",
+      "houses": "Houses"
+    },
+    "loading": "Loading accommodations...",
+    "noResultsTitle": "No accommodations available",
+    "noResultsText": "We don't have accommodations matching your criteria at the moment.",
+    "backToHome": "Back to home"
+  },
+  
+  "places": {
+    "pageTitle": "Places to Visit | Dalal Sénégal",
+    "heroTitle": "Explore Senegal's Places",
+    "heroSubtitle": "Discover unique tourist and leisure sites",
+    "searchPlaceholder": "Search for a place...",
+    "recommendedTitle": "Our Recommended Places",
+    "availableCount": "12 places available",
+    "loadMoreButton": "Load more places",
+    "viewButton": "View"
+  },
+  
+  "home": {
+    "pageTitle": "Dalal Pro - Discover Senegal",
+    "hero": {
+      "title": "Welcome to Senegal",
+      "subtitle": "Discover our complete services for an unforgettable stay",
+      "badges": {
+        "accommodation": "Accommodation",
+        "transport": "Transportation",
+        "excursion": "Excursion"
+      }
+    },
+    "welcome": {
+      "title": "Hello 👋",
+      "text": "Welcome to the Dalal Family",
+      "goHomeButton": "Go to home",
+      "closeButton": "Close"
+    },
+    "accommodation": {
+      "title": "Our accommodation services",
+      "subtitle": "We offer you a complete range of accommodations to make your stay in Senegal unforgettable",
+      "hotels": {
+        "alt": "Charming hotels in Senegal with pool and premium services",
+        "title": "Charming Hotels",
+        "description": "Discover our selection of 3 to 5 star hotels offering all modern comfort in authentic settings.",
+        "features": {
+          "airConditioned": "Air-conditioned rooms",
+          "pool": "Pool and spa",
+          "restaurant": "Gourmet restaurants",
+          "service": "24/7 service"
+        },
+        "button": "View our hotels"
+      },
+      "guestHouses": {
+        "alt": "Traditional Senegalese guest house with interior courtyard",
+        "title": "Guest Houses",
+        "description": "Experience authentic stays in traditional guest houses at the heart of local communities.",
+        "features": {
+          "family": "Family atmosphere",
+          "localCuisine": "Local cuisine",
+          "cultural": "Cultural encounters",
+          "picturesque": "Picturesque settings"
+        },
+        "button": "Discover our houses"
+      },
+      "studios": {
+        "alt": "Modern and luxurious studio with high-end equipment",
+        "title": "Luxury Studio",
+        "description": "Enjoy a modern, elegant, and perfectly equipped studio for high-end comfort.",
+        "features": {
+          "design": "Modern and refined design",
+          "equipment": "Premium equipment",
+          "comfort": "Optimal comfort",
+          "location": "Privileged location"
+        },
+        "button": "Explore our studios"
+      }
+    },
+    "transport": {
+      "title": "Our transportation services",
+      "subtitle": "We provide you with different means of transport adapted to your needs and budget",
+      "chauffeur": {
+        "alt": "Car with professional driver",
+        "title": "Car with Driver",
+        "description": "Enjoy comfortable and secure transportation with our experienced drivers who know the region well.",
+        "features": {
+          "airConditioned": "Air-conditioned vehicles",
+          "drivers": "French-speaking drivers",
+          "flexibility": "Flexible hours",
+          "doorToDoor": "Door-to-door service"
+        },
+        "button": "Book a driver"
+      },
+      "rental": {
+        "alt": "4x4 vehicle rental for exploration",
+        "title": "Vehicle Rental",
+        "description": "Rent the vehicle that matches your needs, from small city cars to 4x4s for adventure.",
+        "features": {
+          "choice": "Wide choice of vehicles",
+          "insurance": "Complete insurance included",
+          "delivery": "Possible delivery",
+          "assistance": "24/7 assistance"
+        },
+        "button": "Rent a vehicle"
+      },
+      "transfers": {
+        "alt": "Airport transfer with comfortable minibus",
+        "title": "Airport Transfers",
+        "description": "Start your stay with peace of mind with our airport transfer service.",
+        "features": {
+          "welcome": "Welcome with sign",
+          "noWait": "No waiting",
+          "luggage": "Luggage assistance",
+          "service": "24/7 service"
+        },
+        "button": "Book a transfer"
+      }
+    },
+    "discovery": {
+      "title": "Our discovery services",
+      "subtitle": "Discover the wonders of Senegal with our guided and customizable excursions",
+      "cultural": {
+        "alt": "African Renaissance Monument in Dakar",
+        "title": "Cultural Visits",
+        "description": "Immerse yourself in Senegalese culture with our visits to historical sites and authentic encounters.",
+        "features": {
+          "unesco": "UNESCO World Heritage sites",
+          "museums": "Museums and monuments",
+          "meetings": "Local meetings",
+          "guides": "Specialized guides"
+        },
+        "button": "Discover the culture"
+      },
+      "nature": {
+        "alt": "Saly beach in Senegal",
+        "title": "Nature Excursions",
+        "description": "Explore national parks, reserves, and exceptional natural landscapes of Senegal.",
+        "features": {
+          "parks": "National parks",
+          "wildlife": "Wildlife observation",
+          "hiking": "Guided hikes",
+          "ecotourism": "Ecotourism"
+        },
+        "button": "Explore nature"
+      },
+      "custom": {
+        "alt": "Lac Rose (Pink Lake) in Senegal",
+        "title": "Custom Tours",
+        "description": "Create the perfect itinerary according to your wishes with the help of our local experts.",
+        "features": {
+          "customization": "Complete customization",
+          "experts": "Local experts",
+          "budget": "Adapted budget",
+          "logistics": "Complete logistics"
+        },
+        "button": "Create my tour"
+      }
+    }
+  },
+  
+  "auth": {
+    "pageTitle": "Authentication - Dalal Senegal",
+    "brandName": "DalalSenegal",
+    "loginTab": "Login",
+    "signupTab": "Sign Up",
+    "separator": "or",
+    "login": {
+      "title": "Log in to your account",
+      "emailPlaceholder": "Email address",
+      "passwordPlaceholder": "Password",
+      "submitButton": "Log in",
+      "googleButton": "Log in with Google",
+      "createAccountButton": "Create an account",
+      "forgotPasswordButton": "Forgot password?"
+    },
+    "signup": {
+      "title": "Create your account",
+      "namePlaceholder": "First and Last Name",
+      "emailPlaceholder": "Email address",
+      "passwordPlaceholder": "Password",
+      "submitButton": "Sign up",
+      "googleButton": "Sign up with Google",
+      "alreadyAccountButton": "Already have an account? Log in"
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "instructions": "Enter your email address to receive a reset link",
+      "emailPlaceholder": "Email address",
+      "submitButton": "Send link",
+      "backButton": "Back to login",
+      "successTitle": "Email sent!",
+      "successMessage1": "A reset link has been sent to your email address.",
+      "successMessage2": "Please check your inbox."
+    }
+  },
+  
+  "festivals": {
+    "pageTitle": "Festivals to Visit | Dalal Sénégal",
+    "heroTitle": "Explore Senegal's Festivals",
+    "heroSubtitle": "Don't miss any cultural, musical, or gastronomic events",
+    "searchPlaceholder": "Search for a festival...",
+    "sectionTitle": "Our Festivals & Events",
+    "availableCount": "0 festivals available",
+    "viewButton": "View"
+  },
+  
+  "favorites": {
+    "pageTitle": "My Favorites - Dalal Sénégal",
+    "mainTitle": "My Favorites",
+    "emptyTitle": "No favorites yet",
+    "emptyDescription": "You haven't added any restaurants, places, accommodations, or cars to your favorites yet. Explore our platform to discover interesting services.",
+    "exploreButton": "Explore"
+  },
+  
+  "description": {
+    "pageTitle": "Description - Dalal Sénégal",
+    "backButton": "Back to list",
+    "reserveButton": "Book now",
+    "shareButton": "Share",
+    "addToFavoritesButton": "Add to favorites",
+    "galleryTitle": "Photo Gallery",
+    "descriptionTitle": "Description",
+    "detailsTitle": "Detailed Information",
+    "locationTitle": "Location",
+    "reviewsTitle": "Customer Reviews"
+  },
+  
+  "discovery": {
+    "pageTitle": "Dalal Senegal - Discover Senegal",
+    "hero": {
+      "title": "Discover Senegal",
+      "subtitle": "Explore the cultural, gastronomic, and natural treasures of this welcoming land",
+      "badges": {
+        "gastronomy": "Gastronomy",
+        "heritage": "Heritage",
+        "culture": "Culture",
+        "nature": "Nature"
+      }
+    },
+    "restaurants": {
+      "title": "Restaurants in Senegal",
+      "subtitle": "Discover Senegalese gastronomy through our best addresses",
+      "viewAllButton": "all restaurants"
+    },
+    "places": {
+      "title": "Must-Visit Places",
+      "subtitle": "Visit the iconic sites that make Senegal famous",
+      "viewAllButton": "must-visit places"
+    },
+    "festivals": {
+      "title": "Festivals & Events",
+      "subtitle": "Experience the excitement of Senegal's cultural festivals and events",
+      "viewAllButton": "festivals-events"
+    },
+    "newsletter": {
+      "title": "Stay informed",
+      "subtitle": "Receive the latest news about events and places to discover in Senegal",
+      "placeholder": "Your email address",
+      "button": "Subscribe"
+    },
+    "footer": {
+      "aboutDescription": "Your trusted partner for discovering Senegal's riches.",
+      "discoveryTitle": "Discovery",
+      "restaurants": "Restaurants",
+      "touristPlaces": "Tourist places",
+      "events": "Events",
+      "localGuides": "Local guides"
+    }
+  },
+  
+  "dalalproForm": {
+    "pageTitle": "Dalal Pro - Real Estate & Vehicles Form",
+    "logo": "Dalal<span>Pro</span>",
+    "mainTitle": "Publication Form",
+    "subtitle": "Publish your real estate and vehicle listings",
+    "tabs": {
+      "realEstate": "Real Estate",
+      "vehicle": "Vehicle"
+    },
+    "realEstate": {
+      "title": "Real Estate Form",
+      "labels": {
+        "title": "Listing title",
+        "propertyType": "Property type",
+        "location": "Location",
+        "price": "Price (FCFA)",
+        "period": "Period",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "area": "Area (m²)",
+        "floor": "Floor",
+        "equipment": "Equipment",
+        "description": "Description",
+        "phone": "Phone",
+        "email": "Email",
+        "photos": "Property photos"
+      },
+      "placeholders": {
+        "title": "Ex: Modern apartment in Dakar",
+        "location": "Ex: Dakar, Plateau",
+        "price": "Ex: 150000",
+        "area": "Ex: 120",
+        "floor": "Ex: 3",
+        "description": "Describe your real estate property...",
+        "phone": "Ex: +221 77 123 45 67",
+        "email": "Ex: contact@example.com"
+      },
+      "options": {
+        "selectType": "Select a type",
+        "apartment": "Apartment",
+        "villa": "Villa",
+        "house": "House",
+        "studio": "Studio",
+        "duplex": "Duplex",
+        "office": "Office",
+        "land": "Land",
+        "perDay": "Per day",
+        "perWeek": "Per week",
+        "perMonth": "Per month",
+        "perYear": "Per year"
+      },
+      "equipment": {
+        "airConditioning": "Air conditioning",
+        "parking": "Parking",
+        "balcony": "Balcony",
+        "garden": "Garden",
+        "furnished": "Furnished",
+        "elevator": "Elevator"
+      },
+      "submitButton": "Publish listing"
+    },
+    "vehicle": {
+      "title": "Vehicle Form",
+      "labels": {
+        "title": "Listing title",
+        "category": "Category",
+        "location": "Location",
+        "price": "Price per day (FCFA)",
+        "brand": "Brand",
+        "model": "Model",
+        "year": "Year",
+        "fuel": "Fuel",
+        "transmission": "Transmission",
+        "seats": "Seats",
+        "mileage": "Mileage",
+        "equipment": "Equipment",
+        "description": "Description",
+        "phone": "Phone",
+        "email": "Email",
+        "photos": "Vehicle photos"
+      },
+      "placeholders": {
+        "title": "Ex: Toyota RAV4 2023",
+        "location": "Ex: Dakar, Almadies",
+        "price": "Ex: 25000",
+        "brand": "Ex: Toyota",
+        "model": "Ex: RAV4",
+        "year": "Ex: 2023",
+        "mileage": "Ex: 50000",
+        "description": "Describe your vehicle...",
+        "phone": "Ex: +221 77 123 45 67",
+        "email": "Ex: contact@example.com"
+      },
+      "options": {
+        "selectCategory": "Select a category",
+        "car": "Car",
+        "motorcycle": "Motorcycle",
+        "truck": "Truck",
+        "bus": "Bus",
+        "utility": "Utility vehicle",
+        "suv": "SUV / 4x4",
+        "luxury": "Luxury car",
+        "petrol": "Petrol",
+        "diesel": "Diesel",
+        "electric": "Electric",
+        "hybrid": "Hybrid",
+        "manual": "Manual",
+        "automatic": "Automatic"
+      },
+      "equipment": {
+        "airConditioning": "Air conditioning",
+        "gps": "GPS",
+        "bluetooth": "Bluetooth",
+        "rearCamera": "Rear camera",
+        "airbags": "Airbags",
+        "abs": "ABS"
+      },
+      "submitButton": "Publish listing"
+    },
+    "upload": {
+      "uploadText": "Click or drag and drop your images here",
+      "uploadHint": "JPG, PNG, WebP (max. 10 images, 5MB per image)",
+      "imageCounter": "/ 10 images selected"
+    },
+    "footer": {
+      "copyright": "© 2024 Dalal Pro - Real estate and vehicle rental platform",
+      "security": "Your data is secured with Firebase & Cloudinary"
+    }
+  },
+  
+  "footer": {
+    "aboutTitle": "Dalal Pro",
+    "aboutDescription": "Your trusted partner for discovering Senegal's riches. Custom accommodation, transportation, and excursions.",
+    "servicesTitle": "Our Services",
+    "serviceFurnishedHousing": "Furnished housing",
+    "serviceCarRental": "Car rental",
+    "serviceExcursions": "Excursions",
+    "serviceCustomTours": "Custom tours",
+    "serviceRestaurants": "Restaurants",
+    "contactTitle": "Contact",
+    "navigationTitle": "Navigation",
+    "nav": {
+      "accommodation": "Accommodations",
+      "transportation": "Transportation",
+      "activities": "Activities",
+      "quickContact": "Quick contact"
+    },
+    "supportTitle": "Support",
+    "newsletterTitle": "Newsletter",
+    "newsletterDescription": "Receive our best offers",
+    "newsletterPlaceholder": "Your email",
+    "copyright": "© 2023 Dalal Pro. All rights reserved."
+  },
+  
+  "languages": {
+    "french": "Français",
+    "english": "English",
+    "spanish": "Español"
+  }
+}

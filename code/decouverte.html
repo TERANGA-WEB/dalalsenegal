@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'self' data: blob:;">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="discovery.pageTitle">Dalal Senegal - Découvrez le Sénégal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style/decouvert.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+   
+</head>
+<body>
+
+    <!-- Header -->
+<!-- HEADER REFAIT, PRO, RESPONSIVE, COULEURS INCHANGEES -->
+<header class="header">
+<div class="header-container container">
+
+
+<!-- LOGO -->
+<a href="/code/index.html" class="logo">
+<img src="https://imagesend.fr/uploads/20260304/b65dacf3269782ee326d565e9f35d991466d6146.png" alt="Logo Dalal Sénégal" data-i18n-alt="header.logoAlt">
+</a>
+
+
+<!-- NAVIGATION DESKTOP -->
+<nav class="desktop-nav">
+<a href="/code/logement.html" data-i18n="header.nav.logement">Logement</a>
+<a href="/code/transport.html" data-i18n="header.nav.transport">Transport</a>
+<a href="/code/decouverte.html" class="active" data-i18n="header.nav.decouverte">Découverte</a>
+<a href="/code/plus.html" data-i18n="header.nav.plus">Plus</a>
+</nav>
+
+
+<!-- BOUTONS AUTH DESKTOP -->
+<div class="auth-buttons">
+<a href="/code/identification.html" class="btn-login" data-i18n="header.auth.login">Connexion</a>
+<a href="/code/identification.html" class="btn-signup" data-i18n="header.auth.signup">S'inscrire</a>
+</div>
+
+
+
+<!-- MENU BURGER -->
+<button class="menu-toggle" aria-label="Ouvrir le menu">
+<i class="fas fa-bars"></i>
+</button>
+</div>
+</header>
+
+
+<!-- NAVIGATION MOBILE -->
+<nav class="mobile-nav">
+<button class="close-menu" aria-label="Fermer le menu">
+<i class="fas fa-times"></i>
+</button>
+<ul>
+<li><a href="logement.html" data-i18n="header.nav.logement">Logement</a></li>
+<li><a href="transport.html" data-i18n="header.nav.transport">Transport</a></li>
+<li><a href="decouverte.html" data-i18n="header.nav.decouverte">Découverte</a></li>
+<li><a href="/plus.html" data-i18n="header.nav.plus">Plus</a></li>
+<li><a href="/code/identification.html" data-i18n="header.auth.login">Connexion</a></li>
+<li><a href="/code/identification.html" data-i18n="header.auth.signup">S'inscrire</a></li>
+</ul>
+</nav>  
+
+
+    <!-- Hero Section -->
+    <section class="hero-discovery">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-i18n="discovery.hero.title">Découvrez le Sénégal</h1>
+                <p data-i18n="discovery.hero.subtitle">Explorez les trésors culturels, gastronomiques et naturels de cette terre d'accueil</p>
+                <div class="hero-badges">
+                    <span class="badge" data-i18n="discovery.hero.badges.gastronomy"><i class="fas fa-utensils"></i> Gastronomie</span>
+                    <span class="badge" data-i18n="discovery.hero.badges.heritage"><i class="fas fa-landmark"></i> Patrimoine</span>
+                    <span class="badge" data-i18n="discovery.hero.badges.culture"><i class="fas fa-music"></i> Culture</span>
+                    <span class="badge" data-i18n="discovery.hero.badges.nature"><i class="fas fa-umbrella-beach"></i> Nature</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Restaurants -->
+    <section id="restaurants" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="discovery.restaurants.title">Restaurants au Sénégal</h2>
+                <p data-i18n="discovery.restaurants.subtitle">Découvrez la gastronomie sénégalaise à travers nos meilleures adresses</p>
+            </div>
+            
+       >
+            
+            <div class="services-grid" id="restaurants-grid">
+                <!-- Les restaurants seront chargés dynamiquement depuis Firebase -->
+            </div>
+
+  <div class="voir-plus-container">
+    <a href="/code/restaurant.html" class="service-btn" data-i18n="discovery.restaurants.viewAllButton">
+        <i class="fas fa-arrow-right"></i>
+     les restaurants
+    </a>
+</div>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Lieux Incontournables -->
+    <section id="lieux-incontournables" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="discovery.places.title">Lieux Incontournables</h2>
+                <p data-i18n="discovery.places.subtitle">Visitez les sites emblématiques qui font la renommée du Sénégal</p>
+            </div>
+            
+        
+            
+            <div class="services-grid" id="lieux-grid">
+                <!-- Les lieux seront chargés dynamiquement depuis Firebase -->
+            </div>
+
+     <div class="voir-plus-container">
+    <a href="/code/lieux.html" class="service-btn" data-i18n="discovery.places.viewAllButton">
+        <i class="fas fa-arrow-right"></i>
+     lieux incontournables
+    </a>
+</div>
+        </div>
+    </section>
+
+    <!-- Section Festival & Événement -->
+    <section id="festivals-evenements" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="discovery.festivals.title">Festivals & Événements</h2>
+                <p data-i18n="discovery.festivals.subtitle">Vivez l'effervescence des festivals et événements culturels du Sénégal</p>
+            </div>
+            
+          
+            <div class="services-grid" id="evenements-grid">
+                <!-- Les événements seront chargés dynamiquement depuis Firebase -->
+            </div>
+
+         <div class="voir-plus-container">
+    <a href="/code/festival.html" class="service-btn" data-i18n="discovery.festivals.viewAllButton">
+        <i class="fas fa-arrow-right"></i>
+        les festivals-evenements
+    </a>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 data-i18n="discovery.newsletter.title">Restez informé</h2>
+                <p data-i18n="discovery.newsletter.subtitle">Recevez les dernières actualités sur les événements et lieux à découvrir au Sénégal</p>
+                <form class="newsletter-form">
+                    <input type="email" 
+                           placeholder="Votre adresse email" 
+                           required
+                           data-i18n-placeholder="discovery.newsletter.placeholder">
+                    <button type="submit" class="btn-primary" data-i18n="discovery.newsletter.button">S'abonner</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-i18n="footer.aboutTitle">Dalal Senegal</h3>
+                    <p data-i18n="discovery.footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.servicesTitle">Nos Services</h3>
+                    <ul>
+                        <li><a href="logement.html" data-i18n="footer.serviceFurnishedHousing">Logement meublé</a></li>
+                        <li><a href="transport.html" data-i18n="footer.serviceCarRental">Location voiture</a></li>
+                        <li><a href="decouverte.html" data-i18n="footer.serviceExcursions">Excursions</a></li>
+                        <li><a href="lieux.html" data-i18n="footer.serviceCustomTours">Circuits sur mesure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="discovery.footer.discoveryTitle">Découverte</h3>
+                    <ul>
+                        <li><a href="restaurants" data-i18n="discovery.footer.restaurants">Restaurants</a></li>
+                        <li><a href="lieux" data-i18n="discovery.footer.touristPlaces">Lieux touristiques</a></li>
+                        <li><a href="festival.html" data-i18n="discovery.footer.events">Événements</a></li>
+                        <li><a href="decouverte.html" data-i18n="discovery.footer.localGuides">Guides locaux</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.contactTitle">Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dalalsenegal.sn</li>
+                        <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2023 Dalal Senegal. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/script/global.js"></script>
+    <script type="module" src="/script/decouverte.js"></script>
+<script src="/script/dalalpro-translate.js"></script>
+
+</body>
+</html>

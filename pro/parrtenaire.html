@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Partenaire | Dalal Sénégal Pro</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #065f45;
+            --primary-dark: #054d38;
+            --primary-light: #1a7b5c;
+            --secondary: #E1C85C;
+            --secondary-dark: #c9af3f;
+            --accent: #3a7562;
+            --white: #ffffff;
+            --light-bg: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
+            --border-radius: 24px;
+            --border-radius-sm: 16px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--gray-800);
+            line-height: 1.5;
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255,255,255,0.9);
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .back-btn {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-btn:hover {
+            transform: translateX(-4px);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+
+        /* ===== SECTIONS PRINCIPALES ===== */
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 48px;
+            border: 1px solid var(--gray-200);
+        }
+        .hero-section h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .hero-section p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== BOUTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            line-height: 1;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 6px 14px rgba(6, 95, 66, 0.25);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(6, 95, 66, 0.3);
+        }
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        .btn-secondary:hover {
+            background: var(--gray-100);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-block {
+            width: 100%;
+        }
+        .btn-loading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ===== CARTES PROFESSIONNELLES ===== */
+        .professionals-section {
+            margin: 60px 0;
+        }
+        .professionals-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius-sm);
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 12px;
+        }
+        .card p {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ===== FORMULAIRES ===== */
+        .form-section {
+            max-width: 480px;
+            margin: 0 auto 40px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+        .form-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .form-header p {
+            color: var(--gray-600);
+        }
+        .form-header .back-btn {
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: transparent;
+            border: none;
+            color: var(--gray-600);
+            padding: 4px 8px;
+        }
+        .form-header .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 1px solid var(--gray-300);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background: var(--white);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 95, 66, 0.1);
+        }
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 42px;
+            color: var(--gray-500);
+            font-size: 1.1rem;
+        }
+        .password-hint {
+            margin-top: 6px;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        .password-hint a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .password-hint a:hover {
+            text-decoration: underline;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input {
+            width: auto;
+            padding: 0;
+        }
+        .link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        .form-footer {
+            margin-top: 24px;
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+        .form-footer a {
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== SECTION CONFIRMATION ===== */
+        .confirmation-container {
+            text-align: center;
+            padding: 16px 0;
+        }
+        .confirmation-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(145deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: white;
+            font-size: 2.5rem;
+        }
+        .confirmation-message {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            margin-bottom: 28px;
+        }
+        .confirmation-message span {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .confirmation-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+        .confirmation-note {
+            background: var(--gray-100);
+            border-radius: 12px;
+            padding: 16px;
+            border-left: 4px solid var(--secondary);
+            color: var(--gray-700);
+            text-align: left;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(145deg, var(--primary), var(--accent));
+            color: white;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+        .footer-logo h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .footer-logo span {
+            color: var(--secondary);
+        }
+        .footer-logo p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        .footer-contact h3, .footer-social h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--secondary);
+        }
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        .social-icons a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 32px auto 0;
+            padding: 20px 24px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-section { padding: 40px 24px; }
+            .hero-section h2 { font-size: 1.8rem; }
+            .action-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; }
+            .form-section { margin: 0 16px; }
+        }
+        @media (max-width: 480px) {
+            .header-content { padding: 12px 16px; }
+            .logo { font-size: 1.2rem; }
+            .hero-section h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="header-content">
+        <button class="back-btn" onclick="window.history.back();">
+            <i class="fas fa-arrow-left"></i> Retour
+        </button>
+        
+    </div>
+</header>
+
+<!-- Section principale avec boutons d'accès -->
+<main class="main-content">
+    <section class="hero-section">
+        <h2>Développez votre activité touristique</h2>
+        <p>Rejoignez notre plateforme exclusive réservée aux professionnels et bénéficiez d'outils adaptés à vos besoins.</p>
+        
+        <div class="action-buttons">
+            <button id="inscriptionBtn" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Devenir partenaire
+            </button>
+            <button id="connexionBtn" class="btn btn-secondary">
+                <i class="fas fa-sign-in-alt"></i> Connexion
+            </button>
+        </div>
+    </section>
+
+    <!-- Section "Destiné aux professionnels" -->
+    <section class="professionals-section">
+        <h2>Destiné aux professionnels</h2>
+        <p class="section-subtitle">Notre plateforme est conçue pour différents types de services et offres</p>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Location saisonnière</h3>
+                <p>Proposez vos logements pour les vacanciers et maximisez votre visibilité.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <h3>Transport</h3>
+                <p>Offrez vos services de transport et facilitez les déplacements des clients.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-umbrella-beach"></i>
+                </div>
+                <h3>Tourisme</h3>
+                <p>Partagez vos offres touristiques et activités pour enrichir l’expérience des visiteurs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulaire d'inscription -->
+    <section id="inscriptionSection" class="form-section hidden">
+        <div class="form-header">
+            <button class="back-btn" id="backFromInscription">
+                <i class="fas fa-arrow-left"></i> Retour
+            </button>
+            <h2>Devenir partenaire</h2>
+            <p>Créez votre compte professionnel en quelques étapes</p>
+        </div>
+        
+        <form id="inscriptionForm">
+            <div class="form-group">
+                <label for="inscriptionEmail">Email professionnel</label>
+                <input type="email" id="inscriptionEmail" required placeholder="vous@votresociete.com">
+                <div class="input-icon"><i class="fas fa-envelope"></i></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="inscriptionPassword">Mot de passe</label>
+                <input type="password" id="inscriptionPassword" required placeholder="Minimum 6 caractères">
+                <div class="input-icon"><i class="fas fa-lock"></i></div>
+                <div class="password-hint">Le mot de passe doit contenir au moins 6 caractères</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirmer le mot de passe</label>
+                <input type="password" id="confirmPassword" required placeholder="Répétez votre mot de passe">
+                <div class="input-icon"><i class="fas fa-lock"></i></div>
+            </div>
+            
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">J'accepte les <a href="#" class="link">conditions générales</a> et la <a href="#" class="link">politique de confidentialité</a></label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block" id="inscriptionSubmitBtn">
+                <span class="btn-text">Créer mon compte</span>
+                <span class="btn-loading hidden">
+                    <i class="fas fa-spinner fa-spin"></i> Création en cours...
+                </span>
+            </button>
+            
+            <div class="form-footer">
+                <p>Déjà partenaire ? <a href="#" id="switchToConnexion">Se connecter</a></p>
+            </div>
+        </form>
+    </section>
+
+    <!-- Formulaire de connexion -->
+    <section id="connexionSection" class="form-section hidden">
+        <div class="form-header">
+            <button class="back-btn" id="backFromConnexion">
+                <i class="fas fa-arrow-left"></i> Retour
+            </button>
+            <h2>Espace partenaire</h2>
+            <p>Accédez à votre compte professionnel</p>
+        </div>
+        
+        <form id="connexionForm">
+            <div class="form-group">
+                <label for="connexionEmail">Email</label>
+                <input type="email" id="connexionEmail" required placeholder="vous@votresociete.com">
+                <div class="input-icon"><i class="fas fa-envelope"></i></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="connexionPassword">Mot de passe</label>
+                <input type="password" id="connexionPassword" required placeholder="Votre mot de passe">
+                <div class="input-icon"><i class="fas fa-lock"></i></div>
+                <div class="password-hint">
+                    <a href="#" id="resetPasswordLink">Mot de passe oublié ?</a>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block" id="connexionSubmitBtn">
+                <span class="btn-text">Se connecter</span>
+                <span class="btn-loading hidden">
+                    <i class="fas fa-spinner fa-spin"></i> Connexion en cours...
+                </span>
+            </button>
+            
+            <div class="form-footer">
+                <p>Pas encore partenaire ? <a href="#" id="switchToInscription">Devenir partenaire</a></p>
+            </div>
+        </form>
+    </section>
+
+    <!-- Section de confirmation d'envoi d'email -->
+    <section id="confirmationSection" class="form-section hidden">
+        <div class="confirmation-container">
+            <div class="confirmation-icon">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            
+            <h2>Vérifiez votre email</h2>
+            
+            <p class="confirmation-message">
+                Un email de vérification a été envoyé à <span id="userEmail"></span>.
+                Veuillez cliquer sur le lien dans cet email pour activer votre compte.
+            </p>
+            
+            <div class="confirmation-actions">
+                <button class="btn btn-secondary" id="resendEmailBtn">
+                    <i class="fas fa-redo"></i> Renvoyer l'email
+                </button>
+                <button class="btn btn-primary" id="goToLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Aller à la connexion
+                </button>
+            </div>
+            
+            <div class="confirmation-note">
+                <p><i class="fas fa-lightbulb"></i> <strong>Astuce :</strong> Vérifiez vos spams si vous ne voyez pas l'email.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <h2>Dalal <span>senegal</span></h2>
+            <p>Plateforme de partenariat professionnel</p>
+        </div>
+        
+        <div class="footer-contact">
+            <h3>Contact</h3>
+            <p><i class="fas fa-envelope"></i> dalalcontact@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +221 78 570 29 16</p>
+        </div>
+        
+        <div class="footer-social">
+            <h3>Suivez-nous</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2023 PartnerPro. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<!-- Script Firebase (inchangé) -->
+<script>
+    // Configuration Firebase
+    const firebaseConfig = {
+        apiKey: "AIzaSyCC0iZPmkXnziS-mN0HDJXGnvbXcQ_qWGw",
+        authDomain: "studio-6360464294-56d02.firebaseapp.com",
+        projectId: "studio-6360464294-56d02",
+        storageBucket: "studio-6360464294-56d02.firebasestorage.app",
+        messagingSenderId: "528522157907",
+        appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // Éléments DOM (inchangés)
+    const inscriptionBtn = document.getElementById('inscriptionBtn');
+    const connexionBtn = document.getElementById('connexionBtn');
+    const inscriptionSection = document.getElementById('inscriptionSection');
+    const connexionSection = document.getElementById('connexionSection');
+    const confirmationSection = document.getElementById('confirmationSection');
+    const heroSection = document.querySelector('.hero-section');
+    const professionalsSection = document.querySelector('.professionals-section');
+    
+    const inscriptionForm = document.getElementById('inscriptionForm');
+    const connexionForm = document.getElementById('connexionForm');
+    
+    const backFromInscription = document.getElementById('backFromInscription');
+    const backFromConnexion = document.getElementById('backFromConnexion');
+    
+    const switchToConnexion = document.getElementById('switchToConnexion');
+    const switchToInscription = document.getElementById('switchToInscription');
+    
+    const resendEmailBtn = document.getElementById('resendEmailBtn');
+    const goToLoginBtn = document.getElementById('goToLoginBtn');
+    const resetPasswordLink = document.getElementById('resetPasswordLink');
+    
+    let currentUserEmail = '';
+
+    // Fonctions (inchangées)
+    function hideAllForms() {
+        [inscriptionSection, connexionSection, confirmationSection].forEach(s => s.classList.add('hidden'));
+        heroSection.classList.add('hidden');
+        professionalsSection.classList.add('hidden');
+    }
+    function showMainSections() {
+        [inscriptionSection, connexionSection, confirmationSection].forEach(s => s.classList.add('hidden'));
+        heroSection.classList.remove('hidden');
+        professionalsSection.classList.remove('hidden');
+        inscriptionForm.reset();
+        connexionForm.reset();
+    }
+    function toggleLoading(btnId, isLoading) {
+        const btn = document.getElementById(btnId);
+        btn.querySelector('.btn-text').classList.toggle('hidden', isLoading);
+        btn.querySelector('.btn-loading').classList.toggle('hidden', !isLoading);
+        btn.disabled = isLoading;
+    }
+    function handleAuthError(error) {
+        let msg = 'Une erreur est survenue.';
+        switch(error.code) {
+            case 'auth/email-already-in-use': msg = 'Cet email est déjà utilisé.'; break;
+            case 'auth/invalid-email': msg = 'Email invalide.'; break;
+            case 'auth/weak-password': msg = 'Mot de passe trop faible.'; break;
+            case 'auth/user-not-found': msg = 'Aucun compte avec cet email.'; break;
+            case 'auth/wrong-password': msg = 'Mot de passe incorrect.'; break;
+            default: msg = error.message;
+        }
+        alert('Erreur : ' + msg);
+    }
+
+    // Écouteurs (inchangés)
+    inscriptionBtn.addEventListener('click', () => {
+        hideAllForms();
+        inscriptionSection.classList.remove('hidden');
+        inscriptionSection.classList.add('fade-in');
+    });
+    connexionBtn.addEventListener('click', () => {
+        hideAllForms();
+        connexionSection.classList.remove('hidden');
+        connexionSection.classList.add('fade-in');
+    });
+    backFromInscription.addEventListener('click', showMainSections);
+    backFromConnexion.addEventListener('click', showMainSections);
+    switchToConnexion.addEventListener('click', (e) => {
+        e.preventDefault();
+        hideAllForms();
+        connexionSection.classList.remove('hidden');
+        connexionSection.classList.add('fade-in');
+    });
+    switchToInscription.addEventListener('click', (e) => {
+        e.preventDefault();
+        hideAllForms();
+        inscriptionSection.classList.remove('hidden');
+        inscriptionSection.classList.add('fade-in');
+    });
+    resendEmailBtn.addEventListener('click', () => {
+        const user = auth.currentUser;
+        if (user) user.sendEmailVerification().then(() => alert('Email renvoyé.'));
+    });
+    goToLoginBtn.addEventListener('click', () => {
+        hideAllForms();
+        connexionSection.classList.remove('hidden');
+        connexionSection.classList.add('fade-in');
+    });
+    resetPasswordLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('connexionEmail').value.trim();
+        if (!email) return alert('Saisissez votre email.');
+        auth.sendPasswordResetEmail(email)
+            .then(() => alert('Email de réinitialisation envoyé.'))
+            .catch(handleAuthError);
+    });
+
+    inscriptionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('inscriptionEmail').value.trim();
+        const pwd = document.getElementById('inscriptionPassword').value;
+        const cpwd = document.getElementById('confirmPassword').value;
+        if (pwd !== cpwd) return alert('Les mots de passe ne correspondent pas.');
+        if (pwd.length < 6) return alert('6 caractères minimum.');
+        toggleLoading('inscriptionSubmitBtn', true);
+        auth.createUserWithEmailAndPassword(email, pwd)
+            .then(cred => cred.user.sendEmailVerification())
+            .then(() => {
+                currentUserEmail = email;
+                hideAllForms();
+                confirmationSection.classList.remove('hidden');
+                confirmationSection.classList.add('fade-in');
+                document.getElementById('userEmail').textContent = email;
+                inscriptionForm.reset();
+            })
+            .catch(handleAuthError)
+            .finally(() => toggleLoading('inscriptionSubmitBtn', false));
+    });
+
+    connexionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('connexionEmail').value.trim();
+        const pwd = document.getElementById('connexionPassword').value;
+        toggleLoading('connexionSubmitBtn', true);
+        auth.signInWithEmailAndPassword(email, pwd)
+            .then(cred => {
+                if (!cred.user.emailVerified) {
+                    auth.signOut();
+                    alert('Veuillez vérifier votre email avant de vous connecter.');
+                    currentUserEmail = email;
+                    hideAllForms();
+                    confirmationSection.classList.remove('hidden');
+                    confirmationSection.classList.add('fade-in');
+                    document.getElementById('userEmail').textContent = email;
+                    return;
+                }
+                window.location.href = 'dashboard.html';
+            })
+            .catch(handleAuthError)
+            .finally(() => toggleLoading('connexionSubmitBtn', false));
+    });
+
+    auth.onAuthStateChanged(async user => {
+        if (!user) return;
+        await user.reload();
+        if (user.emailVerified) window.location.href = '#';
+    });
+</script>
+<!-- Scripts de traduction (conservés) -->
+<script src="dalalpro-translate.js"></script>
+<script src="global.js"></script>
+</body>
+</html>

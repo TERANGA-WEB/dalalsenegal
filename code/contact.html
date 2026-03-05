@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact · Dalal Sénégal</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIABLES (unifiées) ===== */
+        :root {
+            --primary: #065f45;
+            --primary-dark: #054d38;
+            --primary-light: #1a7b5c;
+            --secondary: #E1C85C;
+            --secondary-dark: #c9af3f;
+            --accent: #3a7562;
+            --white: #ffffff;
+            --light-bg: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
+            --border-radius: 24px;
+            --border-radius-sm: 16px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--gray-800);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255,255,255,0.9);
+            transition: var(--transition);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo-img {
+            height: 50px;
+            width: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        .logo-img:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        .nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 99;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(145deg, var(--primary), var(--accent));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--secondary);
+            margin-bottom: 16px;
+        }
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            padding: 40px 0 80px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto 60px;
+        }
+        .contact-card {
+            background: var(--white);
+            border-radius: var(--border-radius-sm);
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: var(--gray-800);
+        }
+        .contact-card p {
+            color: var(--gray-600);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .contact-card a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* Social cards */
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .social-card {
+            background: var(--white);
+            border-radius: 60px;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--gray-800);
+        }
+        .social-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        .social-card i {
+            font-size: 1.5rem;
+        }
+        .social-card span {
+            font-weight: 500;
+        }
+        .whatsapp { color: #25D366; }
+        .facebook { color: #1877F2; }
+        .instagram { color: #E4405F; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(145deg, var(--primary), var(--accent));
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .footer-logo img {
+            height: 50px;
+            width: auto;
+            filter: brightness(0) invert(1); /* rend le logo blanc si besoin, mais vous pouvez laisser l'original */
+        }
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .footer-about p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 16px;
+        }
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 12px;
+        }
+        .footer-contact i {
+            color: var(--secondary);
+            width: 20px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--white);
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+                padding: 80px 24px 24px;
+                transition: var(--transition);
+                z-index: 100;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-overlay.active {
+                display: block;
+            }
+            .hero h1 { font-size: 2.5rem; }
+            .logo-img { height: 40px; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .logo-img { height: 35px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <img src="https://imagesend.fr/uploads/20260304/b65dacf3269782ee326d565e9f35d991466d6146.png" alt="Dalal Sénégal" class="logo-img">
+                </a>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html" class="active">Contact</a></li>
+                        <li><a href="partenaire.html">Devenir partenaire</a></li>
+                    </ul>
+                </div>
+                <div class="nav-overlay" id="navOverlay"></div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Contactez-nous</h1>
+            <p>Une question ? Une réservation ? Notre équipe est à votre écoute.</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Téléphone 1 -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Téléphone</h3>
+                    <p><a href="tel:+221785702916">+221 78 570 29 16</a></p>
+                    <p><a href="tel:+221778917321">+221 77 891 73 21</a></p>
+                </div>
+                <!-- Email -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:senegalolympiquestay@gmail.com">senegalolympiquestay@gmail.com</a></p>
+                    <p><a href="mailto:Boubscapital@gmail.com">Boubscapital@gmail.com</a></p>
+                </div>
+                <!-- WhatsApp & Réseaux -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p><a href="https://wa.me/221785702916" target="_blank">+221 78 570 29 16</a></p>
+                    <p><a href="https://wa.me/221778917321" target="_blank">+221 77 891 73 21</a></p>
+                </div>
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div class="social-grid">
+                <a href="#" class="social-card" target="_blank">
+                    <i class="fab fa-whatsapp whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="#" class="social-card" target="_blank">
+                    <i class="fab fa-facebook facebook"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="#" class="social-card" target="_blank">
+                    <i class="fab fa-instagram instagram"></i>
+                    <span>Instagram</span>
+                </a>
+            </div>
+
+            <!-- Note de disponibilité -->
+            <p style="text-align: center; margin-top: 40px; color: var(--gray-600);">
+                <i class="fas fa-clock" style="color: var(--secondary);"></i> Disponible 7j/7 de 9h à 20h
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="logodalal.jpg" alt="Dalal Sénégal">
+                        <span>Dalal Sénégal</span>
+                    </div>
+                    <p>Plateforme digitale de référence pour la digitalisation des services touristiques au Sénégal.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="partenaire.html">Devenir partenaire</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-phone"></i> +221 78 570 29 16</p>
+                    <p><i class="fas fa-envelope"></i> senegalolympiquestay@gmail.com</p>
+                    <p><i class="fab fa-whatsapp"></i> +221 78 570 29 16</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Dalal Sénégal. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.getElementById('navLinks');
+        const overlay = document.getElementById('navOverlay');
+
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                overlay.classList.toggle('active');
+                const icon = menuBtn.querySelector('i');
+                if (icon) {
+                    icon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+                }
+            });
+        }
+
+        overlay.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            overlay.classList.remove('active');
+            const icon = menuBtn?.querySelector('i');
+            if (icon) icon.className = 'fas fa-bars';
+        });
+
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                overlay.classList.remove('active');
+                const icon = menuBtn?.querySelector('i');
+                if (icon) icon.className = 'fas fa-bars';
+            });
+        });
+
+        // Effet header au scroll
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.boxShadow = 'var(--shadow)';
+            } else {
+                header.style.boxShadow = 'var(--shadow-sm)';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="description.pageTitle">Description · Dalal Sénégal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIABLES (conservées) ===== */
+        :root {
+            --primary: #065f42;
+            --primary-dark: #044a33;
+            --primary-light: #1a7b5c;
+            --secondary: #E1C85C;
+            --secondary-dark: #c9af3f;
+            --accent: #3a7562;
+            --white: #ffffff;
+            --light-bg: #f4f7fb;
+            --gray-100: #f0f3f7;
+            --gray-200: #e9edf2;
+            --gray-300: #d0d7de;
+            --gray-600: #4b5565;
+            --gray-700: #2d3a4a;
+            --gray-800: #1a2634;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
+            --border-radius: 24px;
+            --border-radius-sm: 16px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--gray-800);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER simplifié ===== */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 24px;
+        }
+        .logo img {
+            height: 44px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        /* ===== BOUTON RETOUR ===== */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 24px 0 28px;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--white);
+            padding: 8px 18px;
+            border-radius: 40px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+        .back-btn:hover {
+            transform: translateX(-4px);
+            color: var(--primary);
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== CARTE PRINCIPALE ===== */
+        .detail-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 48px;
+        }
+
+        /* Image avec overlay soigné */
+        .detail-image-container {
+            position: relative;
+            height: 440px;
+            overflow: hidden;
+            background: var(--gray-200);
+        }
+        .detail-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .detail-image-container:hover .detail-image {
+            transform: scale(1.02);
+        }
+        .detail-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            color: white;
+            padding: 32px 32px 24px;
+        }
+        .detail-overlay h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        .detail-type {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary-dark);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* ===== CONTENU ===== */
+        .detail-content {
+            padding: 32px;
+        }
+
+        /* Boutons d'action raffinés */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            cursor: pointer;
+            background: transparent;
+            line-height: 1;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 6px 14px rgba(6, 95, 66, 0.25);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(6, 95, 66, 0.3);
+        }
+        .btn-outline {
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: #fafcfc;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-large {
+            padding: 14px 36px;
+            font-size: 1rem;
+        }
+
+        /* Galerie photos */
+        .gallery-section {
+            margin: 48px 0;
+        }
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+        }
+        .gallery-item {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        /* Description */
+        .content-section {
+            margin: 40px 0;
+        }
+        .detail-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--gray-700);
+            background: var(--gray-100);
+            padding: 24px 28px;
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--secondary);
+        }
+
+        /* Grille d'infos (cartes modernes) */
+        .detail-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--white);
+            padding: 18px 20px;
+            border-radius: 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        .info-item:hover {
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+        .info-item i {
+            font-size: 1.6rem;
+            color: var(--primary);
+            width: 36px;
+            text-align: center;
+        }
+        .info-item .info-label {
+            font-weight: 500;
+            color: var(--gray-600);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .info-item .info-value {
+            font-weight: 600;
+            color: var(--gray-800);
+            font-size: 1.1rem;
+            margin-top: 4px;
+        }
+
+        /* Carte */
+        .map-section {
+            margin: 40px 0;
+        }
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+        }
+
+        /* Avis stylisés */
+        .reviews-section {
+            margin-top: 48px;
+        }
+        .reviews-grid {
+            background: linear-gradient(145deg, var(--gray-100), var(--white));
+            padding: 32px;
+            text-align: center;
+            border-radius: 28px;
+            color: var(--gray-700);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+        }
+        .reviews-grid i {
+            margin: 0 2px;
+        }
+        .reviews-grid p {
+            margin-top: 16px;
+            font-weight: 500;
+        }
+
+        /* ===== MODALES ===== */
+        /* Galerie modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+        .close-modal {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            color: white;
+            font-size: 40px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: 0.2s;
+            background: transparent;
+            border: none;
+            line-height: 1;
+        }
+        .close-modal:hover {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        /* Auth modal (design professionnel) */
+        .auth-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+        .auth-modal {
+            background: var(--white);
+            border-radius: 32px;
+            max-width: 400px;
+            width: 90%;
+            padding: 32px 24px;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            animation: modalFade 0.3s;
+        }
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .close-auth-modal {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: var(--gray-100);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .close-auth-modal:hover {
+            background: var(--gray-200);
+            color: var(--primary);
+        }
+        .auth-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+        .auth-modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--gray-800);
+            text-align: center;
+        }
+        .auth-modal-text {
+            text-align: center;
+            color: var(--gray-600);
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+        .auth-modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .auth-modal-footer {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            text-align: center;
+        }
+
+        /* ===== FOOTER (identique, conservé) ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+        .footer-column h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            letter-spacing: 0.3px;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        .footer-column a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-column a:hover {
+            color: var(--secondary);
+            padding-left: 6px;
+        }
+        .social-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .detail-image-container { height: 320px; }
+            .detail-overlay h1 { font-size: 2rem; }
+            .action-buttons { flex-direction: column; }
+            .btn { width: 100%; }
+            .detail-info { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .detail-overlay h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html" class="logo">
+            <img src="https://imagesend.fr/uploads/20260304/b65dacf3269782ee326d565e9f35d991466d6146.png" alt="Logo Dalal Sénégal" data-i18n-alt="header.logoAlt">
+        </a>
+        <!-- Navigation supprimée -->
+    </div>
+</header>
+
+<div class="container">
+    <a href="javascript:history.back()" class="back-btn" data-i18n="description.backButton">
+        <i class="fas fa-arrow-left"></i> Retour à la liste
+    </a>
+
+    <div class="detail-section">
+        <div class="detail-image-container">
+            <img id="detailImage" src="" alt="" class="detail-image">
+            <div class="detail-overlay">
+                <h1 id="detailTitle">Titre</h1>
+                <span id="detailType" class="detail-type"></span>
+            </div>
+        </div>
+
+        <div class="detail-content">
+            <div class="action-buttons"> 
+                <a href="form-reserve.html" class="btn btn-primary btn-large visit-btn" data-i18n="description.reserveButton"> 
+                    <i class="fas fa-calendar-check"></i> Réserver maintenant
+                </a>
+                <button class="btn btn-outline" data-i18n="description.shareButton">
+                    <i class="fas fa-share-alt"></i> Localisation
+                </button>            
+                <button class="btn btn-outline" data-i18n="description.addToFavoritesButton">
+                    <i class="far fa-heart"></i> Ajouter aux favoris
+                </button>
+            </div>
+
+            <div class="gallery-section" id="gallerySection" style="display: none;">
+                <h3 class="section-title" data-i18n="description.galleryTitle">Galerie Photos</h3>
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title" data-i18n="description.descriptionTitle">Description</h3>
+                <p id="detailDescription" class="detail-description"></p>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title" data-i18n="description.detailsTitle">Informations détaillées</h3>
+                <div class="detail-info" id="detailInfo"></div>
+            </div>
+
+            <div class="map-section">
+                <h3 class="section-title" data-i18n="description.locationTitle">Localisation</h3>
+                <div class="map-container">
+                    <iframe id="locationMap" width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div class="reviews-section">
+                <h3 class="section-title" data-i18n="description.reviewsTitle">Avis clients</h3>
+                <div class="reviews-grid" id="reviewsGrid">
+                    <i class="fas fa-star" style="color: var(--secondary);"></i>
+                    <i class="fas fa-star" style="color: var(--secondary);"></i>
+                    <i class="fas fa-star" style="color: var(--secondary);"></i>
+                    <i class="fas fa-star" style="color: var(--secondary);"></i>
+                    <i class="fas fa-star-half-alt" style="color: var(--secondary);"></i>
+                    <p>4.7/5 basé sur 128 avis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modale galerie -->
+<div class="modal" id="galleryModal">
+    <button class="close-modal">&times;</button>
+    <img class="modal-content" id="modalImage" src="" alt="">
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 data-i18n="footer.aboutTitle">Dalal Pro</h3>
+                <p data-i18n="footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3 data-i18n="footer.servicesTitle">Nos Services</h3>
+                <ul>
+                    <li><a href="logement.html" data-i18n="footer.serviceFurnishedHousing">Logement meublé</a></li>
+                    <li><a href="transport.html" data-i18n="footer.serviceCarRental">Location voiture</a></li>
+                    <li><a href="decouverte.html" data-i18n="footer.serviceExcursions">Excursions</a></li>
+                    <li><a href="lieux.html" data-i18n="footer.serviceCustomTours">Circuits sur mesure</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3 data-i18n="footer.contactTitle">Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@dalalpro.sn</li>
+                    <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p data-i18n="footer.copyright">&copy; 2023 Dalal Pro. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script>
+    // Configuration Firebase
+    const firebaseConfig = {
+        apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+        authDomain: "studio-6360464294-56d02.firebaseapp.com",
+        projectId: "studio-6360464294-56d02",
+        storageBucket: "studio-6360464294-56d02.appspot.com",
+        messagingSenderId: "528522157907",
+        appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get("id");
+
+    if (id) verifierCollection(id);
+    else console.error("Aucun ID dans l'URL");
+
+    async function verifierCollection(id) {
+        const collections = [
+            { name: "immobiliers", type: "logement" },
+            { name: "vehicules", type: "transport" },
+            { name: "restaurants", type: "restaurant" },
+            { name: "lieux", type: "lieu" },
+            { name: "festivals", type: "festival" }
+        ];
+        for (const col of collections) {
+            const docSnap = await db.collection(col.name).doc(id).get();
+            if (docSnap.exists) {
+                afficherDetails(docSnap.data(), col.type);
+                return;
+            }
+        }
+        console.error("Document introuvable");
+    }
+
+    function afficherDetails(data, type) {
+        document.getElementById("detailTitle").textContent = data.nom || data.titre || "Sans titre";
+        document.getElementById("detailDescription").textContent = data.description || "";
+        document.getElementById("detailImage").src = data.photos?.[0] || "/image/default.jpg";
+
+        const infoDiv = document.getElementById("detailInfo");
+        let infoHTML = '';
+        switch(type) {
+            case "logement":
+                infoHTML = `
+                    <div class="info-item"><i class="fas fa-bed"></i><div><span class="info-label">Chambres</span><div class="info-value">${data.chambres || 0}</div></div></div>
+                    <div class="info-item"><i class="fas fa-bath"></i><div><span class="info-label">Salles de bain</span><div class="info-value">${data['salles-bain'] || data.salleBain || 0}</div></div></div>
+                    <div class="info-item"><i class="fas fa-arrows-alt"></i><div><span class="info-label">Surface</span><div class="info-value">${data.surface || "N/A"} m²</div></div></div>
+                    <div class="info-item"><i class="fas fa-tag"></i><div><span class="info-label">Prix</span><div class="info-value">${Number(data.prix || 0).toLocaleString()} FCFA / jour</div></div></div>
+                `;
+                document.getElementById("detailType").textContent = data.typeBien || "";
+                break;
+            case "transport":
+                infoHTML = `
+                    <div class="info-item"><i class="fas fa-users"></i><div><span class="info-label">Capacité</span><div class="info-value">${data.capacite || "N/A"}</div></div></div>
+                    <div class="info-item"><i class="fas fa-gas-pump"></i><div><span class="info-label">Carburant</span><div class="info-value">${data.carburant || "N/A"}</div></div></div>
+                    <div class="info-item"><i class="fas fa-cog"></i><div><span class="info-label">Boîte</span><div class="info-value">${data.boite || data.transmission || "N/A"}</div></div></div>
+                    <div class="info-item"><i class="fas fa-tag"></i><div><span class="info-label">Prix</span><div class="info-value">${Number(data.prix || 0).toLocaleString()} FCFA / jour</div></div></div>
+                `;
+                document.getElementById("detailType").textContent = data.categorie || "";
+                break;
+            default: // restaurant, lieu, festival
+                infoHTML = `
+                    <div class="info-item"><i class="fas fa-utensils"></i><div><span class="info-label">Nom</span><div class="info-value">${data.nom || "N/A"}</div></div></div>
+                    <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><span class="info-label">Adresse</span><div class="info-value">${data.adresse || data.localisation || "N/A"}</div></div></div>
+                    <div class="info-item"><i class="fas fa-star"></i><div><span class="info-label">Note</span><div class="info-value">${data.note || "N/A"}</div></div></div>
+                    ${data.prix ? `<div class="info-item"><i class="fas fa-tag"></i><div><span class="info-label">Prix</span><div class="info-value">${Number(data.prix).toLocaleString()} FCFA</div></div></div>` : ''}
+                `;
+                break;
+        }
+        infoDiv.innerHTML = infoHTML;
+
+        // Gestion du bouton Réserver : mise à jour du href avec l'ID
+        const reserveBtn = document.querySelector(".visit-btn");
+        if (reserveBtn) {
+            if (type === "restaurant" || type === "lieu" || type === "festival") {
+                reserveBtn.style.display = "none";
+            } else {
+                reserveBtn.style.display = "inline-flex";
+                // On met à jour le href pour inclure l'ID (fonctionne même avec clic droit)
+                reserveBtn.href = `form-reserve.html?id=${id}`;
+            }
+        }
+
+        // Galerie
+        if (data.photos && data.photos.length > 1) {
+            const gallerySection = document.getElementById("gallerySection");
+            const galleryGrid = document.getElementById("galleryGrid");
+            gallerySection.style.display = "block";
+            galleryGrid.innerHTML = "";
+            data.photos.forEach((photo, index) => {
+                if(index === 0) return;
+                const img = document.createElement("img");
+                img.src = photo;
+                img.alt = `Photo ${index+1}`;
+                img.className = "gallery-item";
+                img.addEventListener("click", () => {
+                    document.getElementById("modalImage").src = photo;
+                    document.getElementById("galleryModal").style.display = "flex";
+                });
+                galleryGrid.appendChild(img);
+            });
+        }
+
+        // Carte
+        if (data.map) document.getElementById("locationMap").src = data.map;
+    }
+
+    // Fermeture modale galerie
+    document.querySelector(".close-modal").addEventListener("click", () => {
+        document.getElementById("galleryModal").style.display = "none";
+    });
+
+    // ===== MODALE AUTH =====
+    function createAuthModal() {
+        const modalHTML = `
+            <div class="auth-modal-overlay" id="authModalOverlay">
+                <div class="auth-modal" id="authModal">
+                    <button class="close-auth-modal" id="closeAuthModal"><i class="fas fa-times"></i></button>
+                    <div class="auth-icon"><i class="fas fa-lock"></i></div>
+                    <h3 class="auth-modal-title" data-i18n="description.authRequired">Connexion requise</h3>
+                    <p class="auth-modal-text" data-i18n="description.authRequiredText">Vous devez être connecté pour ajouter aux favoris.</p>
+                    <div class="auth-modal-buttons">
+                        <a href="identification.html?action=signup" class="btn btn-primary auth-btn"><i class="fas fa-user-plus"></i> S'inscrire</a>
+                        <a href="identification.html?action=login" class="btn btn-outline auth-btn"><i class="fas fa-sign-in-alt"></i> Se connecter</a>
+                    </div>
+                    <p class="auth-modal-footer" data-i18n="description.authFooter">C'est rapide et gratuit !</p>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+    }
+
+    function isUserLoggedIn() {
+        return !!(localStorage.getItem('userToken') || sessionStorage.getItem('userToken') || localStorage.getItem('userData'));
+    }
+
+    function handleAddToFavorites() {
+        const favoriteBtn = document.querySelector('[data-i18n="description.addToFavoritesButton"]');
+        if (favoriteBtn) {
+            favoriteBtn.addEventListener('click', function(e) {
+                if (!isUserLoggedIn()) {
+                    document.getElementById('authModalOverlay').style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    console.log('Ajout favoris (utilisateur connecté)');
+                }
+            });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        createAuthModal();
+        const overlay = document.getElementById('authModalOverlay');
+        const closeBtn = document.getElementById('closeAuthModal');
+        closeBtn.addEventListener('click', () => {
+            overlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        handleAddToFavorites();
+
+        // Partage
+        const shareBtn = document.querySelector('[data-i18n="description.shareButton"]');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', async () => {
+                const url = window.location.href;
+                const title = document.getElementById('detailTitle')?.textContent || 'Découvrez cette offre';
+                try {
+                    if (navigator.share) {
+                        await navigator.share({ title, text: 'Via Dalal Sénégal', url });
+                    } else {
+                        await navigator.clipboard.writeText(url);
+                        alert('Lien copié !');
+                    }
+                } catch (error) { console.error(error); }
+            });
+        }
+    });
+</script>
+</body>
+</html>
